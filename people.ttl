@@ -2457,7 +2457,8 @@
 :person:PourciauS
     a foaf:Person ;
     foaf:givenname "Sarah" ;
-    foaf:surname "Pourciau" .
+    foaf:surname "Pourciau" ;
+    foaf:workInfoHomepage <https://scholars.duke.edu/person/sarah.pourciau> .
 
 :person:PriestleyM
     a foaf:Person ;
