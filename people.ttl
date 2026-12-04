@@ -2454,6 +2454,11 @@
     foaf:surname "Possati" ;
     foaf:workInfoHomepage <https://research.tudelft.nl/en/persons/lm-possati> .
 
+:person:PourciauS
+    a foaf:Person ;
+    foaf:givenname "Sarah" ;
+    foaf:surname "Pourciau" .
+
 :person:PriestleyM
     a foaf:Person ;
     foaf:givenname "Mark" ;

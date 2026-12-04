@@ -3840,6 +3840,26 @@
     ] ;
     bibo:doi "10.1007/s10699-022-09878-6" .
 
+:reading:PourciauWeatherby2026
+    a :Reading, bibo:AcademicArticle ;
+    owl:sameAs <https://doi.org/10.1215/0094033X-12578243> ;
+    dc:title "Symbolic Throughput: On the Semiotics of Reasoning in Models and Humans" ;
+    bibo:shortTitle "Symbolic Throughput" ;
+    dc:creator :person:PourciauS, :person:WeatherbyL ;
+    bibo:authorList (
+        :person:PourciauS
+        :person:WeatherbyL
+    ) ;
+    dc:isPartOf [
+        a bibo:Issue ;
+        dc:date "2026" ;
+        dc:isPartOf :journal:NewGermanCritique ;
+        bibo:issue "3" ;
+        bibo:volume "53"
+    ] ;
+    bibo:pages "37-68" ;
+    bibo:doi "10.1215/0094033X-12578243" .
+
 :reading:PrykeAllen2000
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1080/030851400360497> ;

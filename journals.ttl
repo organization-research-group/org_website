@@ -444,6 +444,12 @@
     foaf:homepage <https://www.nature.com/nathumbehav/> ;
     bibo:issn "2397-3374" .
 
+:journal:NewGermanCritique
+    a bibo:Journal ;
+    dc:title "New German Critique" ;
+    foaf:homepage <https://read.dukeupress.edu/new-german-critique> ;
+    bibo:issn "0094-033X", "1558-1462" .
+
 :journal:NewLeftReview
     a bibo:Journal ;
     dc:title "New Left Review" ;
