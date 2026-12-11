@@ -486,7 +486,8 @@
         :meeting:2026-11-20,
         :meeting:2026-11-27,
         :meeting:2026-12-04,
-        :meeting:2026-12-11 .
+        :meeting:2026-12-11,
+        :meeting:2026-12-18 .
 
 :meeting:2015-07-24
     a :Meeting ;
@@ -6970,6 +6971,19 @@
         time:hasBeginning [
             a time:Instant ;
             time:inXSDDateTimeStamp "2026-12-11T10:00:00-05:00"^^xsd:dateTimeStamp
+        ]
+    ] ;
+    :schedule (
+        [ dc:description "No meeting." ]
+    ) .
+
+:meeting:2026-12-18
+    a :Meeting ;
+    lode:atTime [
+        a time:Interval ;
+        time:hasBeginning [
+            a time:Instant ;
+            time:inXSDDateTimeStamp "2026-12-18T10:00:00-05:00"^^xsd:dateTimeStamp
         ]
     ] ;
     lode:involved :reading:PourciauWeatherby2026 ;
