@@ -2787,7 +2787,9 @@
 :person:ShoemakerT
     a foaf:Person ;
     foaf:givenname "Tyler" ;
-    foaf:surname "Shoemaker" .
+    foaf:surname "Shoemaker" ;
+    foaf:homepage <https://tylershoemaker.info> ;
+    foaf:workInfoHomepage <https://artsci.tamu.edu/english/contact/profiles/tyler-shoemaker.html> .
 
 :person:Shubina
     a foaf:Person ;
