@@ -2784,6 +2784,11 @@
     foaf:surname "Shiose" ;
     foaf:homepage <http://designinnovation.jp/people/introduction/shiose.html> .
 
+:person:ShoemakerT
+    a foaf:Person ;
+    foaf:givenname "Tyler" ;
+    foaf:surname "Shoemaker" .
+
 :person:Shubina
     a foaf:Person ;
     foaf:givenname "Anna" ;

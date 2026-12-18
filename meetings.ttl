@@ -487,7 +487,10 @@
         :meeting:2026-11-27,
         :meeting:2026-12-04,
         :meeting:2026-12-11,
-        :meeting:2026-12-18 .
+        :meeting:2026-12-18,
+        :meeting:2026-12-25,
+        :meeting:2027-01-01,
+        :meeting:2027-01-08 .
 
 :meeting:2015-07-24
     a :Meeting ;
@@ -6989,4 +6992,44 @@
     lode:involved :reading:PourciauWeatherby2026 ;
     :schedule (
         :reading:PourciauWeatherby2026
+    ) .
+
+:meeting:2026-12-25
+    a :Meeting ;
+    lode:atTime [
+        a time:Interval ;
+        time:hasBeginning [
+            a time:Instant ;
+            time:inXSDDateTimeStamp "2026-12-25T10:00:00-05:00"^^xsd:dateTimeStamp
+        ]
+    ] ;
+    :schedule (
+        [ dc:description "No meeting." ]
+    ) .
+
+:meeting:2027-01-01
+    a :Meeting ;
+    lode:atTime [
+        a time:Interval ;
+        time:hasBeginning [
+            a time:Instant ;
+            time:inXSDDateTimeStamp "2027-01-01T10:00:00-05:00"^^xsd:dateTimeStamp
+        ]
+    ] ;
+    :schedule (
+        [ dc:description "No meeting." ]
+    ) .
+
+:meeting:2027-01-08
+    a :Meeting ;
+    lode:atTime [
+        a time:Interval ;
+        time:hasBeginning [
+            a time:Instant ;
+            time:inXSDDateTimeStamp "2027-01-08T10:00:00-05:00"^^xsd:dateTimeStamp
+        ]
+    ] ;
+    lode:involved :reading:Shoemaker2026 ;
+    :schedule (
+        :reading:Shoemaker2026
     ) .

@@ -4406,6 +4406,24 @@
     bibo:presentedAt :conference:COLIS10 ;
     bibo:reproducedIn :proceedings:COLIS10 .
 
+:reading:Shoemaker2026
+    a :Reading, bibo:AcademicArticle ;
+    owl:sameAs <https://doi.org/10.1215/0094033X-12578295> ;
+    dc:title "Good Old-Fashioned Reading" ;
+    dc:creator :person:ShoemakerT ;
+    bibo:authorList (
+        :person:ShoemakerT
+    ) ;
+    dc:isPartOf [
+        a bibo:Issue ;
+        dc:date "2026" ;
+        dc:isPartOf :journal:NewGermanCritique ;
+        bibo:issue "3" ;
+        bibo:volume "53"
+    ] ;
+    bibo:pages "139-160" ;
+    bibo:doi "10.1215/0094033X-12578295" .
+
 :reading:Siegert2014
     # TODO: Should translator go into CSL JSON?
     a :Reading, bibo:Book ;
