@@ -65,16 +65,17 @@ make add_missing_entities  # Find and append missing RDF entity definitions
 
 ## Dev Server (Sprite)
 
-The site is served via a persistent Sprite service named `org-site` on port 8080,
-already configured to serve `dist/`. After building, restart it to pick up changes:
+The site is served via a persistent Sprite service named `http` on port 8080
+(`npx serve -l 8080 dist`), which serves the Sprite URL. After building, restart it
+to pick up changes:
 
 ```bash
 make all
-sprite-env services stop org-site && sprite-env services start org-site
+sprite-env services restart http
 ```
 
-Do **not** create a new service — one is already registered with `--http-port 8080`.
-Use `sprite-env services list` to check status.
+Do **not** create a new service: `http` is already registered with `--http-port 8080`.
+Use `sprite-env services get http` to check status and find its URL.
 
 ## Platform Notes
 
