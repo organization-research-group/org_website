@@ -57,23 +57,22 @@ export function renderMeeting({ bibliography, entities }: Grist) {
     const renderScheduleItem = async (
       item: Meeting["schedule"][number],
     ): Promise<Element> => {
-      const bibItem = bibliography[item.$node.value];
-
       let ret;
 
-      if (bibItem) {
+      if (item.$shape === "NoteShape") {
+        ret = `<div>${item.description}</div>`;
+      } else {
         // Trim start and end tags of bibliography
-        const html = bibItem.split("\n").slice(1, -1).join("\n");
+        const html = bibliography[item.$node.value]
+          .split("\n")
+          .slice(1, -1)
+          .join("\n");
 
         // Make the address at the end clickable
         ret = html.replace(
           /(https?:\/\/\S+)<\/div>/,
           '<a href="$1">$1</a></div>',
         );
-      } else if (item.$shape === "NoteShape") {
-        ret = `<div>${item.description}</div>`;
-      } else {
-        ret = '<p style="background-color: red;">Missing citation</p>';
       }
 
       return new Promise((resolve, reject) =>
