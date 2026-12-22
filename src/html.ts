@@ -214,7 +214,7 @@ export function renderDirectory(grist) {
       R.map(({ uri, label, weeks = [], homepage }) =>
         h("div#" + uri.split("#")[1], [
           h("h3", label),
-          homepage && h("a.external", { href: homepage.id }, "Homepage"),
+          homepage && h("a.external", { href: homepage }, "Homepage"),
           h(
             "ul",
             weeks.map((week) =>

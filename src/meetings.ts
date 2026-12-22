@@ -1,6 +1,6 @@
 import * as R from 'ramda'
 import { rdfListToArray } from 'org-n3-utils'
-import { definitions as entityDefs } from './entities.ts'
+import { shapes } from './entities.ts'
 import { expandNS, getFirstObject, makeSubgraphFrom } from './rdf.ts'
 
 function getMeetingDate(store, meetingURI) {
@@ -56,7 +56,7 @@ export async function generate(store) {
     })
 
     // Then add all matching entities from the subgraph
-    Array.from(entityDefs.keys()).forEach(entityType => {
+    shapes.flatMap(shape => shape.targetClasses).forEach(entityType => {
       subgraph.getSubjects(expandNS('rdf:type'), entityType).forEach(entity => {
         add(entity)
       })
