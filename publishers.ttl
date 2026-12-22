@@ -8,7 +8,6 @@
 @prefix lode: <http://linkedevents.org/ontology/> .
 @prefix orcid: <http://orcid.org/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix viaf: <http://viaf.org/viaf/> .
@@ -16,8 +15,8 @@
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 :Publisher
-    a rdf:Class ;
-    rdfs:isSubClassOf foaf:Organization .
+    a rdfs:Class ;
+    rdfs:subClassOf foaf:Organization .
 
 :publisher:ACL
     a :Publisher ;
