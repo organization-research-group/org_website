@@ -84,6 +84,12 @@
     dc:date "June 12-15, 2023" ;
     foaf:homepage <https://facctconference.org/2023/> .
 
+:conference:HICSS2011
+    a bibo:Conference ;
+    dc:title "2011 44th Hawaii International Conference on System Sciences" ;
+    address:localityName "Kauai, Hawaii" ;
+    dc:date "January 4-7, 2011" .
+
 :conference:Hypertext1991
     a bibo:Conference ;
     dc:title "The third annual ACM conference on Hypertext" ;

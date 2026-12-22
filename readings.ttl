@@ -1770,10 +1770,7 @@
     bibo:reproducedIn :proceedings:HICSS2011 ;
     bibo:pages "1-10" ;
     bibo:doi "10.1109/HICSS.2011.455" ;
-    bibo:presentedAt [
-        dc:title "2011 44th Hawaii International Conference on System Sciences" ;
-        a bibo:Conference
-    ] .
+    bibo:presentedAt :conference:HICSS2011 .
 
 :reading:Geiger2021
     a :Reading, bibo:AcademicArticle ;
