@@ -1,15 +1,27 @@
 import { timeFormat } from "d3-time-format";
 import toHyperscript from "html2hscript";
 import h from "hyperscript";
-import { Util } from "n3";
 import pretty from "pretty";
-import * as R from "ramda";
+import type { Entity } from "./entities.ts";
+import type { Meeting } from "./meetings.ts";
 
-function zeroPad(num) {
+export interface Grist {
+  bibliography: Record<string, string>;
+  meetings: Meeting[];
+  entities: Record<string, Entity>;
+}
+
+interface EntityLink {
+  fragment: string | undefined;
+  roles: Set<string>;
+  label: string;
+}
+
+function zeroPad(num: number) {
   return num.toString().padStart(2, "0");
 }
 
-function renderEntity(val, key) {
+function renderEntity(val: EntityLink[], key: string) {
   if (!val.length) return "";
 
   return h("div", [
@@ -28,8 +40,8 @@ function renderEntity(val, key) {
   ]);
 }
 
-function renderLinks(links) {
-  if (!links.length) return null;
+function renderLinks(links: readonly string[]) {
+  if (!links.length) return [];
 
   return h("div", [
     h("h4", "Links posted in meeting"),
@@ -40,9 +52,11 @@ function renderLinks(links) {
   ]);
 }
 
-export function renderMeeting({ bibliography, entities }) {
-  return async (meeting) => {
-    const renderScheduleItem = async (item) => {
+export function renderMeeting({ bibliography, entities }: Grist) {
+  return async (meeting: Meeting) => {
+    const renderScheduleItem = async (
+      item: Meeting["schedule"][number],
+    ): Promise<Element> => {
       const bibItem = bibliography[item.$node.value];
 
       let ret;
@@ -77,21 +91,25 @@ export function renderMeeting({ bibliography, entities }) {
       meeting.schedule.map(renderScheduleItem),
     );
 
-    const entitiesHTML = R.pipe(
-      R.map(({ id, roles }) => {
-        const entity = entities[id];
+    const entityLinks = meeting.entities.map(({ id, roles }) => {
+      const entity = entities[id];
 
-        return {
-          roles,
-          categoryLabel: entity.categoryLabel,
-          label: entity.label,
-          fragment: R.last(id.split("#")),
-        };
-      }),
-      R.groupBy(R.prop("categoryLabel")),
-      R.mapObjIndexed(renderEntity),
-      R.values,
-    )(meeting.entities);
+      return {
+        roles,
+        categoryLabel: entity.categoryLabel,
+        label: entity.label,
+        fragment: id.split("#")[1],
+      };
+    });
+
+    const linksByCategory = Map.groupBy(
+      entityLinks,
+      (link) => link.categoryLabel,
+    );
+
+    const entitiesHTML = [...linksByCategory].map(([categoryLabel, links]) =>
+      renderEntity(links, categoryLabel),
+    );
 
     const linksHTML = renderLinks(meeting.links);
 
@@ -113,7 +131,7 @@ export function renderMeeting({ bibliography, entities }) {
   };
 }
 
-export async function renderMain(grist) {
+export async function renderMain(grist: Grist) {
   const meetings = await Promise.all(
     grist.meetings.slice(0, 6).map(renderMeeting(grist)),
   );
@@ -173,74 +191,63 @@ export async function renderMain(grist) {
   );
 }
 
-export function renderDirectory(grist) {
-  const entitiesWithWeeks = R.transduce(
-    R.map(
-      R.pipe(
-        (meeting) =>
-          meeting.entities.map((entity) => ({
-            meetingURI: meeting.uri,
-            entity: entity.id,
-          })),
-        R.groupBy(R.prop("entity")),
-        R.map(
-          R.applySpec({
-            weeks: R.map(R.prop("meetingURI")),
-          }),
-        ),
-      ),
+export function renderDirectory(grist: Grist) {
+  const weeksByEntity: Record<string, string[]> = {};
+
+  grist.meetings.forEach((meeting) => {
+    meeting.entities.forEach(({ id }) => {
+      (weeksByEntity[id] ??= []).push(meeting.uri);
+    });
+  });
+
+  const entitiesByType = Map.groupBy(
+    Object.values(grist.entities).filter(
+      ({ node }) => node.termType === "NamedNode",
     ),
-    R.mergeDeepWith(R.concat),
-    grist.entities,
-    grist.meetings,
+    ({ categoryLabel }) => categoryLabel,
   );
 
-  const htmlByType = R.pipe(
-    R.values,
-    R.filter(({ node }) => Util.isNamedNode(node)),
-    R.groupBy(R.prop("categoryLabel")),
-    R.map(R.sortBy(R.prop("uri"))),
-    // FIXME: weeks should always be populated
-    R.map(
-      R.map(({ uri, label, weeks = [], homepage }) =>
+  const renderType = (categoryLabel: string) =>
+    (entitiesByType.get(categoryLabel) ?? [])
+      .toSorted((a, b) => (a.uri < b.uri ? -1 : 1))
+      .map(({ uri, node, label, homepage }) =>
         h("div#" + uri.split("#")[1], [
           h("h3", label),
           homepage && h("a.external", { href: homepage }, "Homepage"),
           h(
             "ul",
-            weeks.map((week) =>
+            // FIXME: weeks should always be populated
+            (weeksByEntity[node.value] ?? []).map((week) =>
               h("li", [h("a", { href: week }, week.split(":")[1])]),
             ),
           ),
         ]),
-      ),
-    ),
-  )(entitiesWithWeeks);
+      );
 
   return renderPage(
     h("section#index", [
-      h("div", [h("h2", "People"), htmlByType.People]),
+      h("div", [h("h2", "People"), renderType("People")]),
 
-      h("div", [h("h2", "Journals"), htmlByType.Journals]),
+      h("div", [h("h2", "Journals"), renderType("Journals")]),
 
       h("div", [
         h("h2", "Conferences"),
-        htmlByType.Conferences,
+        renderType("Conferences"),
 
         h("h2", "Publishers"),
-        htmlByType.Publishers,
+        renderType("Publishers"),
       ]),
     ]),
   );
 }
 
-export async function renderArchive(grist) {
+export async function renderArchive(grist: Grist) {
   const meetings = await Promise.all(grist.meetings.map(renderMeeting(grist)));
 
   return renderPage(h("section", meetings));
 }
 
-function renderPage(page) {
+function renderPage(page: Element) {
   const now = new Date(),
     lastUpdated = `${now.getFullYear()}-${zeroPad(now.getMonth() + 1)}-${zeroPad(now.getDate())}`;
 
@@ -261,9 +268,9 @@ function renderPage(page) {
         h("header", [
           h(
             "h1",
-            [].concat(
+            [
               "The ",
-              "Organization Research Group".split("").map((letter) => {
+              ..."Organization Research Group".split("").map((letter) => {
                 let classNames = "";
 
                 if (letter.match(/[ORG]/)) classNames += ".org-firstletter";
@@ -277,7 +284,7 @@ function renderPage(page) {
                   return letter;
                 }
               }),
-            ),
+            ],
           ),
 
           h("nav", [

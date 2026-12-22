@@ -1,8 +1,8 @@
-import { renderMeeting } from './html.ts'
+import { renderMeeting, type Grist } from './html.ts'
 
 const BASE_URL = 'https://orgorgorgorgorg.org/'
 
-export async function renderFeed(grist) {
+export async function renderFeed(grist: Grist) {
   const meetings = await Promise.all(
     grist.meetings.slice(0, 10).map(renderMeeting(grist)))
 
