@@ -26,7 +26,6 @@
     "org-n3-utils": "^2.0.1",
     "pretty": "^2.0.0",
     "ramda": "^0.25.0",
-    "tar-stream": "^1.5.4",
-    "union-type": "^0.4.0"
+    "tar-stream": "^1.5.4"
   }
 }
