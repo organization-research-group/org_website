@@ -22,17 +22,78 @@
 
 #-- Shapes for general schedule
 
+:GroupShape
+    a sh:NodeShape ;
+    rdfs:label "Group" ;
+    sh:targetSubjectsOf org:meeting ;
+    sh:property [
+        sh:path org:meeting ;
+        sh:name "meeting" ;
+        sh:class org:Meeting ;
+        sh:nodeKind sh:IRI
+    ] .
+
 :MeetingShape
     a sh:NodeShape ;
     rdfs:label "ORG meeting" ;
     sh:targetClass org:Meeting ;
     sh:class org:Meeting ;
     sh:property [
+        sh:path ( lode:atTime time:hasBeginning time:inXSDDateTimeStamp ) ;
+        sh:name "date" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTimeStamp
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath org:meeting ] ;
+        sh:name "group" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ;
+    sh:property [
+        sh:path org:schedule ;
+        sh:name "schedule" ;
+        sh:maxCount 1 ;
+        sh:property [
+            sh:path ( [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+            sh:minCount 1 ;
+            sh:or (
+                :ReadingShape
+                # A note has no class, and is told from a reading by having no name.
+                [ sh:node :NoteShape ; sh:nodeKind sh:BlankNode ]
+            )
+        ]
+    ] ;
+    sh:property [
+        sh:path org:postedLinks ;
+        sh:name "posted links" ;
+        sh:maxCount 1 ;
+        sh:property [
+            sh:path ( [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI
+        ]
+    ] ;
+    sh:property [
         sh:path lode:involved ;
         sh:or ( :ReadingShape :PersonShape )
     ] ;
-    sh:ignoredProperties ( rdf:type skos:editorialNote lode:atTime org:schedule org:postedLinks ) ;
+    # The path to the date is not a predicate of the meeting, so sh:closed does not count it.
+    sh:ignoredProperties ( rdf:type skos:editorialNote lode:atTime ) ;
     sh:closed true .
+
+# A schedule entry that is not a reading, such as "No meeting.".
+:NoteShape
+    a sh:NodeShape ;
+    rdfs:label "Note in a schedule" ;
+    sh:property [
+        sh:path dc:description ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] .
 
 #-- Shapes for types of readings
 
