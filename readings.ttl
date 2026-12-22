@@ -23,6 +23,14 @@
     a rdfs:Class ;
     rdfs:subClassOf bibo:Document .
 
+:BlogPost
+    a rdfs:Class ;
+    rdfs:subClassOf bibo:Article .
+
+:Blog
+    a rdfs:Class ;
+    rdfs:subClassOf bibo:Website .
+
 :reading:Abbate2017
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1080/24701475.2017.1305836> ;

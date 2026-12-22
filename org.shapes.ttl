@@ -110,6 +110,7 @@
         :AcademicArticleShape
         :BookShape
         :BookSectionShape
+        :BlogPostShape
         :ConferencePaperShape
         :LectureShape
         :ReportShape
@@ -176,6 +177,24 @@
     sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
+:BlogPostShape
+    a sh:NodeShape ;
+    rdfs:label "Blog post" ;
+    rdfs:comment "An article in a web journal is a bibo:AcademicArticle." ;
+    sh:targetClass org:BlogPost ;
+    sh:class org:BlogPost ;
+    sh:property
+        :SameAs ,
+        :Title ,
+        :ShortTitle ,
+        :AuthorList ,
+        [ sh:path bibo:authorList ; sh:minCount 1 ] ,
+        :Datestring ,
+        :InBlog ,
+        :URI ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
+    sh:closed true .
+
 :ConferencePaperShape
     a sh:NodeShape ;
     rdfs:label "Conference paper" ;
@@ -230,6 +249,17 @@
     sh:closed true .
 
 #-- Auxiliary node shapes
+
+:BlogShape
+    a sh:NodeShape ;
+    rdfs:label "Blog" ;
+    sh:targetClass org:Blog ;
+    sh:class org:Blog ;
+    sh:property
+        :Title ,
+        :Homepage ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
+    sh:closed true .
 
 :ConferenceShape
     a sh:NodeShape ;
@@ -413,6 +443,14 @@
     sh:path foaf:homepage ;
     sh:name "homepage" ;
     sh:nodeKind sh:IRI .
+
+:InBlog
+    sh:path dc:isPartOf ;
+    sh:name "in blog" ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+    sh:node :BlogShape ;
+    sh:nodeKind sh:BlankNode .
 
 :InBook
     sh:name "in book" ;
