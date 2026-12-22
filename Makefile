@@ -56,5 +56,12 @@ add_meeting:
 	@python3 bin/add_meeting
 
 .PHONY: check
-check: graph.ttl
+check: check_types check_graph
+
+.PHONY: check_types
+check_types: node_modules
+	node_modules/.bin/tsc
+
+.PHONY: check_graph
+check_graph: graph.ttl
 	shacl v -s shape.ttl -d $< --text
