@@ -1,21 +1,10 @@
-"use strict";
-
-const R = require("ramda"),
-  h = require("hyperscript"),
-  toHyperscript = require("html2hscript"),
-  { timeFormat } = require("d3-time-format"),
-  pretty = require("pretty"),
-  {
-    Util: { isNamedNode },
-  } = require("n3"),
-  { getFirstObjectLiteral } = require("./rdf");
-
-module.exports = {
-  renderMain,
-  renderArchive,
-  renderDirectory,
-  renderMeeting,
-};
+import { timeFormat } from "d3-time-format";
+import toHyperscript from "html2hscript";
+import h from "hyperscript";
+import { Util } from "n3";
+import pretty from "pretty";
+import * as R from "ramda";
+import { getFirstObjectLiteral } from "./rdf.js";
 
 function zeroPad(num) {
   return num.toString().padStart(2, "0");
@@ -52,7 +41,7 @@ function renderLinks(links) {
   ]);
 }
 
-function renderMeeting({ store, bibliography, entities }) {
+export function renderMeeting({ store, bibliography, entities }) {
   return async (meeting) => {
     const renderScheduleItem = async ($scheduleItem) => {
       const bibItem = bibliography[$scheduleItem.id];
@@ -133,7 +122,7 @@ function renderMeeting({ store, bibliography, entities }) {
   };
 }
 
-async function renderMain(grist) {
+export async function renderMain(grist) {
   const meetings = await Promise.all(
     grist.meetings.slice(0, 6).map(renderMeeting(grist)),
   );
@@ -193,7 +182,7 @@ async function renderMain(grist) {
   );
 }
 
-function renderDirectory(grist) {
+export function renderDirectory(grist) {
   const entitiesWithWeeks = R.transduce(
     R.map(
       R.pipe(
@@ -217,7 +206,7 @@ function renderDirectory(grist) {
 
   const htmlByType = R.pipe(
     R.values,
-    R.filter(({ node }) => isNamedNode(node)),
+    R.filter(({ node }) => Util.isNamedNode(node)),
     R.groupBy(R.prop("categoryLabel")),
     R.map(R.sortBy(R.prop("uri"))),
     // FIXME: weeks should always be populated
@@ -254,7 +243,7 @@ function renderDirectory(grist) {
   );
 }
 
-async function renderArchive(grist) {
+export async function renderArchive(grist) {
   const meetings = await Promise.all(grist.meetings.map(renderMeeting(grist)));
 
   return renderPage(h("section", meetings));

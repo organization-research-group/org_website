@@ -1,13 +1,12 @@
-"use strict";
+import { Cite } from '@citation-js/core'
+import '@citation-js/plugin-csl'
+import citeproc from 'citeproc'
+import * as N3 from 'n3'
+import { rdfListToArray, findOne } from 'org-n3-utils'
+import * as R from 'ramda'
+import { expandNS, isType, getDCContainer, getFirstObjectLiteral } from './rdf.js'
 
-const N3 = require('n3')
-    , R = require('ramda')
-    , { Cite } = require('@citation-js/core')
-    , { DateParser } = require('citeproc')
-    , { rdfListToArray, findOne } = require('org-n3-utils')
-    , { expandNS, isType, getDCContainer, getFirstObjectLiteral } = require('./rdf')
-
-require('@citation-js/plugin-csl')
+const { DateParser } = citeproc
 
 const bibRDFTypes = {
   'bibo:BookSection': cslConverter(bookSection),
@@ -18,7 +17,7 @@ const bibRDFTypes = {
   ':Lecture': cslConverter(lecture),
 }
 
-exports.generate = function getBibEntries(store) {
+export function generate(store) {
   return Object.entries(bibRDFTypes).reduce((acc, [ type, fn ]) => {
     const items = {}
 

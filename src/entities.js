@@ -1,9 +1,7 @@
-"use strict";
+import * as R from 'ramda'
+import { expandNS, getFirstObject, getFirstObjectLiteral } from './rdf.js'
 
-const R = require('ramda')
-    , { expandNS, getFirstObject, getFirstObjectLiteral } = require('./rdf')
-
-const entityDefs = exports.definitions = new Map([
+export const definitions = new Map([
   [expandNS('foaf:Person'), {
     categoryLabel: 'People',
     label: (store, term) => ([
@@ -37,10 +35,10 @@ const entityDefs = exports.definitions = new Map([
   }],
 ])
 
-exports.generate = function getEntities(store, meetings) {
+export function generate(store, meetings) {
   const entities = {}
 
-  Array.from(entityDefs).forEach(([ typeNode, def ]) => {
+  Array.from(definitions).forEach(([ typeNode, def ]) => {
     store.getSubjects(expandNS('rdf:type'), typeNode).forEach(entityNode => {
       const entity = {
         uri: 'directory.html#' + entityNode.value.split('#')[1],

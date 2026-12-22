@@ -1,9 +1,7 @@
-"use strict";
-
-const R = require('ramda')
-    , { expandNS, getFirstObject, makeSubgraphFrom } = require('./rdf')
-    , { rdfListToArray } = require('org-n3-utils')
-    , entityDefs = require('./entities').definitions
+import * as R from 'ramda'
+import { rdfListToArray } from 'org-n3-utils'
+import { definitions as entityDefs } from './entities.js'
+import { expandNS, getFirstObject, makeSubgraphFrom } from './rdf.js'
 
 function getMeetingDate(store, meetingURI) {
   try {
@@ -20,7 +18,7 @@ function getMeetingDate(store, meetingURI) {
   }
 }
 
-exports.generate = async function getMeetings(store) {
+export async function generate(store) {
   const meetingNodes = store.getObjects(null, expandNS(':meeting'))
       , meetings = []
 

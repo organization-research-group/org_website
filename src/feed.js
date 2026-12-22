@@ -1,14 +1,8 @@
-"use strict";
-
-const { renderMeeting } = require('./html')
-
-module.exports = {
-  renderFeed,
-}
+import { renderMeeting } from './html.js'
 
 const BASE_URL = 'https://orgorgorgorgorg.org/'
 
-async function renderFeed(grist) {
+export async function renderFeed(grist) {
   const meetings = await Promise.all(
     grist.meetings.slice(0, 10).map(renderMeeting(grist)))
 

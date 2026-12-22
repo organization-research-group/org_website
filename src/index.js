@@ -1,16 +1,14 @@
-"use strict";
+import fs from 'node:fs'
+import path from 'node:path'
+import * as N3 from 'n3'
+import tar from 'tar-stream'
+import * as bibliography from './bibliography.js'
+import * as entities from './entities.js'
+import { renderFeed } from './feed.js'
+import { renderArchive, renderDirectory, renderMain } from './html.js'
+import * as meetings from './meetings.js'
 
-const fs = require('fs')
-    , path = require('path')
-    , N3 = require('n3')
-    , tar = require('tar-stream')
-    , bibliography = require('./bibliography')
-    , meetings = require('./meetings')
-    , entities = require('./entities')
-    , { renderArchive, renderDirectory, renderMain } = require('./html')
-    , { renderFeed } = require('./feed')
-
-const GRAPH_FILE = path.join(__dirname, '..', 'graph.ttl')
+const GRAPH_FILE = path.join(import.meta.dirname, '..', 'graph.ttl')
 
 createWebsiteArchive()
   .catch(err => {

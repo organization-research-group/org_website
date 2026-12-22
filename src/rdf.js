@@ -1,11 +1,9 @@
-"use strict";
+import * as R from 'ramda'
+import * as N3 from 'n3'
+import ns from 'lov-ns'
+import { findOne, nsExpander } from 'org-n3-utils'
 
-const R = require('ramda')
-    , N3 = require('n3')
-    , ns = require('lov-ns')
-    , { findOne, nsExpander } = require('org-n3-utils')
-
-const expandNS = nsExpander({
+export const expandNS = nsExpander({
   '': 'http://orgorgorgorgorg.org/graph#',
   address: 'http://schemas.talis.com/2005/address/schema#',
   orcid: 'http://orcid.org/',
@@ -23,17 +21,17 @@ const expandNS = nsExpander({
   xsd: ns.xsd,
 })
 
-function isType(store, type, uri) {
+export const isType = R.curry(function isType(store, type, uri) {
   return store.some(R.T, uri, expandNS('rdf:type'), type)
-}
+})
 
-function getDCContainer(store, uri) {
+export const getDCContainer = R.curry(function getDCContainer(store, uri) {
   const container = findOne(store, uri, expandNS('dc:isPartOf'))
 
   return container && container.object
-}
+})
 
-function getFirstObject(store, s, p) {
+export function getFirstObject(store, s, p) {
   if (typeof p === 'string') {
     p = expandNS(p)
   }
@@ -43,7 +41,7 @@ function getFirstObject(store, s, p) {
   return statement ? statement.object : null
 }
 
-function getFirstObjectLiteral(store, s, p) {
+export function getFirstObjectLiteral(store, s, p) {
   const object = getFirstObject(store, s, p)
 
   if (!object || !N3.Util.isLiteral(object)) return null
@@ -56,7 +54,7 @@ function getFirstObjectLiteral(store, s, p) {
 // statements in the original graph where the given nodes are subjects. The
 // original graph is then re-traversed to find all the statements where those
 // objects are subjects, and so on, until all matching statements are exhausted.
-function makeSubgraphFrom(store, nodes) {
+export const makeSubgraphFrom = R.curry(function makeSubgraphFrom(store, nodes) {
   const newStore = new N3.Store()
       , subjs = [...[].concat(nodes)]
 
@@ -78,13 +76,4 @@ function makeSubgraphFrom(store, nodes) {
   }
 
   return newStore
-}
-
-module.exports = {
-  expandNS,
-  makeSubgraphFrom: R.curry(makeSubgraphFrom),
-  getFirstObject,
-  getFirstObjectLiteral,
-  isType: R.curry(isType),
-  getDCContainer: R.curry(getDCContainer),
-}
+})
