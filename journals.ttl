@@ -305,7 +305,7 @@
     bibo:issn "2470-1475" .
 
 :journal:InternetHistories:1:1-2
-    a bibo:issue ;
+    a bibo:Issue ;
     dc:date "2017" ;
     dc:isPartOf :journal:InternetHistories ;
     bibo:volume "1" ;
@@ -355,7 +355,7 @@
     bibo:issn "0022-0418" .
 
 :journal:JIT
-    a bibo:journal ;
+    a bibo:Journal ;
     dc:title "Journal of Information Technology" ;
     foaf:homepage <https://link.springer.com/journal/41265> ;
     bibo:issn "1466-4437" .

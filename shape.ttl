@@ -26,6 +26,7 @@
     a sh:NodeShape ;
     rdfs:label "ORG meeting" ;
     sh:targetClass org:Meeting ;
+    sh:class org:Meeting ;
     sh:property [
         sh:path lode:involved ;
         sh:or (
@@ -47,6 +48,7 @@
     a sh:NodeShape ;
     rdfs:label "Academic article" ;
     sh:targetClass bibo:AcademicArticle ;
+    sh:class bibo:AcademicArticle ;
     sh:property
         :SameAs ,
         :Title ,
@@ -64,6 +66,7 @@
     a sh:NodeShape ;
     rdfs:label "Book" ;
     sh:targetClass bibo:Book ;
+    sh:class bibo:Book ;
     sh:property
         :SameAs ,
         :Title ,
@@ -87,6 +90,7 @@
     a sh:NodeShape ;
     rdfs:label "Book section" ;
     sh:targetClass bibo:BookSection ;
+    sh:class bibo:BookSection ;
     sh:property
         :SameAs ,
         :Title ,
@@ -104,6 +108,7 @@
     a sh:NodeShape ;
     rdfs:label "Conference paper" ;
     sh:targetClass org:ConferencePaper ;
+    sh:class org:ConferencePaper ;
     sh:property
         :SameAs ,
         :Title ,
@@ -121,6 +126,7 @@
     a sh:NodeShape ;
     rdfs:label "Lecture" ;
     sh:targetClass org:Lecture ;
+    sh:class org:Lecture ;
     sh:property
         :SameAs ,
         :Title ,
@@ -138,6 +144,7 @@
     a sh:NodeShape ;
     rdfs:label "Report" ;
     sh:targetClass bibo:Report ;
+    sh:class bibo:Report ;
     sh:property
         :SameAs ,
         :Title ,
@@ -157,6 +164,7 @@
     a sh:NodeShape ;
     rdfs:label "Conference shape" ;
     sh:targetClass bibo:Conference ;
+    sh:class bibo:Conference ;
     sh:property
         :Title ,
         :Place ,
@@ -169,6 +177,7 @@
     a sh:NodeShape ;
     rdfs:label "Edited volume" ;
     sh:targetClass bibo:EditedBook ;
+    sh:class bibo:EditedBook ;
     sh:property
         :SameAs ,
         :Title ,
@@ -189,6 +198,7 @@
     a sh:NodeShape ;
     rdfs:label "A journal, with published volumes and issues" ;
     sh:targetClass bibo:Journal ;
+    sh:class bibo:Journal ;
     sh:property
         :Title ,
         :ShortTitle ,
@@ -201,6 +211,7 @@
     a sh:NodeShape ;
     rdfs:label "A journal issue" ;
     sh:targetClass bibo:Issue ;
+    sh:class bibo:Issue ;
     sh:property
         :Datestring ,
         :InJournal ,
@@ -216,6 +227,7 @@
     a sh:NodeShape ;
     rdfs:label "A person" ;
     sh:targetClass foaf:Person ;
+    sh:class foaf:Person ;
     sh:property
         :SameAs ,
         :GivenName ,
@@ -232,6 +244,7 @@
     a sh:NodeShape ;
     rdfs:label "Conference proceedings" ;
     sh:targetClass bibo:Proceedings ;
+    sh:class bibo:Proceedings ;
     sh:property
         :Title ,
         :Datestring ,
@@ -249,6 +262,7 @@
     a sh:NodeShape ;
     rdfs:label "Publisher shape" ;
     sh:targetClass org:Publisher ;
+    sh:class org:Publisher ;
     sh:property
         :SingleName ,
         :Place ;
