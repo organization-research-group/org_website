@@ -1,240 +1,139 @@
-import { Cite } from '@citation-js/core'
+import { Cite, type CSL, type CSLName } from '@citation-js/core'
 import '@citation-js/plugin-csl'
-import citeproc from 'citeproc'
-import * as N3 from 'n3'
-import { rdfListToArray, findOne } from 'org-n3-utils'
-import * as R from 'ramda'
-import { expandNS, isType, getDCContainer, getFirstObjectLiteral } from './rdf.ts'
+import type { Store } from 'n3'
+import {
+  ReadingShape,
+  type AcademicArticleShape,
+  type BookSectionShape,
+  type BookShape,
+  type ConferencePaperShape,
+  type LectureShape,
+  type PersonShape,
+  type ReportShape,
+} from '../org.shapes.ttl'
 
-const { DateParser } = citeproc
+export function generate(store: Store) {
+  const citations: Record<string, string> = {}
 
-const bibRDFTypes = {
-  'bibo:BookSection': cslConverter(bookSection),
-  'bibo:AcademicArticle': cslConverter(academicArticle),
-  'bibo:Book': cslConverter(book),
-  'bibo:Report': cslConverter(report),
-  ':ConferencePaper': cslConverter(conferencePaper),
-  ':Lecture': cslConverter(lecture),
-}
-
-export function generate(store) {
-  return Object.entries(bibRDFTypes).reduce((acc, [ type, fn ]) => {
-    const items = {}
-
-    store.getSubjects(expandNS('rdf:type'), expandNS(type)).forEach($bibItem => {
-      let csl
-
-      try {
-        csl = fn(store, $bibItem)
-      } catch (e) {
-        console.error(`Error error converting ${$bibItem.id} to CSL`)
-        throw e;
-      }
-
-      const html = new Cite(csl).format('bibliography', {
-        format: 'html',
-        lang: 'en-US',
-        template: 'apa',
-      })
-
-      items[$bibItem.id] = { html, csl }
+  ReadingShape.all(store).forEach(reading => {
+    citations[reading.$node.value] = new Cite(toCSL(reading)).format('bibliography', {
+      format: 'html',
+      lang: 'en-US',
+      template: 'apa',
     })
+  })
 
-    return { ...acc, ...items }
-  }, {})
+  return citations
 }
 
+function toCSL(reading: ReadingShape): CSL {
+  switch (reading.$shape) {
+  case 'AcademicArticleShape': return academicArticle(reading)
+  case 'BookShape': return book(reading)
+  case 'BookSectionShape': return bookSection(reading)
+  case 'ConferencePaperShape': return conferencePaper(reading)
+  case 'LectureShape': return lecture(reading)
+  case 'ReportShape': return report(reading)
+  }
+}
 
-
-function bookSection(store, uri) {
-  const $chapter = uri
-      , $book = getDCContainer(store, $chapter)
-
-  const [ $publisher ] = store
-    .getObjects($book, expandNS('dc:publisher'))
-    .filter(isType(store, expandNS(':Publisher')))
+function academicArticle(article: AcademicArticleShape): CSL {
+  const issue = article.inIssue
 
   return {
-    cslType: 'chapter',
-    agentListFields: ['author', 'editor'],
-    dateFields: ['issued'],
-    fields: {
-      title: [$chapter, 'dc:title'],
-      page: [$chapter, 'bibo:pages'],
-      URL: [$chapter, 'bibo:uri'],
-      DOI: [[$chapter, 'bibo:doi'], [$book, 'bibo:doi']],
-      author: [$chapter, 'bibo:authorList'],
-      'container-title': [$book, 'dc:title'],
-      issued: [$book, 'dc:date'],
-      editor: [$book, 'bibo:editorList'],
-      publisher: [$publisher, 'foaf:name'],
-      'publisher-place': [$publisher, 'address:localityName'],
-    },
+    ...common(article),
+    type: 'article-journal',
+    page: article.pageRange,
+    URL: article.uri,
+    DOI: article.doi[0],
+    'container-title': issue.inJournal.title,
+    issued: { raw: issue.date },
+    volume: issue.volume,
+    issue: issue.issue,
   }
 }
 
-function lecture(store, uri) {
-  const $lecture = uri
+function book(book: BookShape): CSL {
+  return {
+    ...common(book),
+    ...publishedBy(book.publisher[0]),
+    type: 'book',
+    URL: book.uri,
+    DOI: book.doi[0],
+    editor: agents(book.editorList),
+    issued: { raw: book.date },
+  }
+}
+
+function bookSection(section: BookSectionShape): CSL {
+  const book = section.inBook
 
   return {
-    cslType: 'book', // Whatever, as long as all the fields are in there.
-    agentListFields: ['author'],
-    dateFields: ['event-date', 'issued'],
-    fields: {
-      title: [$lecture, 'dc:title'],
-      URL: [$lecture, 'bibo:uri'],
-      DOI: [$lecture, 'bibo:doi'],
-      author: [$lecture, 'bibo:authorList'],
-      medium: [$lecture, 'dc:format'],
-
-      'event-date': [$lecture, 'dc:created'],
-      issued: [$lecture, 'dc:issued'],
-    },
+    ...common(section),
+    ...publishedBy(book.publisher[0]),
+    type: 'chapter',
+    page: section.pageRange,
+    DOI: section.doi[0] ?? book.doi[0],
+    'container-title': book.title,
+    editor: agents(book.editorList),
+    issued: { raw: book.date },
   }
 }
 
-
-function academicArticle(store, uri) {
-  const $article = uri
-      , $issue = getDCContainer(store, $article)
-      , $journal = getDCContainer(store, $issue)
+function conferencePaper(paper: ConferencePaperShape): CSL {
+  const proceedings = paper.inProceedings
 
   return {
-    cslType: 'article-journal',
-    agentListFields: ['author'],
-    dateFields: ['issued'],
-    fields: {
-      title: [$article, 'dc:title'],
-      page: [$article, 'bibo:pages'],
-      URL: [$article, 'bibo:uri'],
-      DOI: [$article, 'bibo:doi'],
-      author: [$article, 'bibo:authorList'],
-      'container-title': [$journal, 'dc:title'],
-      issued: [
-        [$article, 'dc:date'],
-        [$issue, 'dc:date'],
-      ],
-      volume: [$issue, 'bibo:volume'],
-      issue: [$issue, 'bibo:issue'],
-    },
+    ...common(paper),
+    ...publishedBy(proceedings.publisher[0]),
+    type: 'paper-conference',
+    page: paper.pageRange,
+    DOI: paper.doi[0],
+    'container-title': proceedings.title,
+    issued: { raw: proceedings.date },
   }
 }
 
-function book(store, uri) {
-  const $book = uri
-
-  const [ $publisher ] = store
-    .getObjects($book, expandNS('dc:publisher'))
-
+function lecture(lecture: LectureShape): CSL {
   return {
-    cslType: 'book',
-    agentListFields: ['author', 'editor'],
-    dateFields: ['issued'],
-    fields: {
-      title: [$book, 'dc:title'],
-      page: [$book, 'bibo:pages'],
-      URL: [$book, 'bibo:uri'],
-      DOI: [$book, 'bibo:doi'],
-      author: [$book, 'bibo:authorList'],
-      editor: [$book, 'bibo:editorList'],
-      issued: [$book, 'dc:date'],
-      publisher: [$publisher, 'foaf:name'],
-      'publisher-place': [$publisher, 'address:localityName'],
-    },
+    ...common(lecture),
+    type: 'book', // Whatever, as long as all the fields are in there.
+    URL: lecture.uri,
+    medium: lecture.format[0],
+    'event-date': { raw: lecture.creationDate },
+    issued: { raw: lecture.issuedDate },
   }
 }
 
-function conferencePaper(store, uri) {
-  const $paper = uri
-      , $proceedings = findOne(store, $paper, expandNS('bibo:reproducedIn'), null).object
-      , $publisher = findOne(store, $proceedings, expandNS('dc:publisher'), null).object
-
+function report(report: ReportShape): CSL {
   return {
-    cslType: 'paper-conference',
-    agentListFields: ['author'],
-    dateFields: ['issued'],
-    fields: {
-      title: [$paper, 'dc:title'],
-      'container-title': [$proceedings, 'dc:title'],
-      publisher: [$publisher, 'foaf:name'],
-      'publisher-place': [$publisher, 'address:localityName'],
-      page: [$paper, 'bibo:pages'],
-      URL: [$paper, 'bibo:uri'],
-      DOI: [$paper, 'bibo:doi'],
-      author: [$paper, 'bibo:authorList'],
-      issued: [$proceedings, 'dc:date'],
-    },
+    ...common(report),
+    type: 'report',
+    URL: report.uri,
+    DOI: report.doi[0],
+    issued: { raw: report.date },
   }
 }
 
-
-function report(store, uri) {
-  const $report = uri
-
+function common({ $node, title, authorList }: ReadingShape) {
   return {
-    cslType: 'report',
-    agentListFields: ['author'],
-    dateFields: ['issued'],
-    fields: {
-      title: [$report, 'dc:title'],
-      URL: [$report, 'bibo:uri'],
-      DOI: [$report, 'bibo:doi'],
-      author: [$report, 'bibo:authorList'],
-      issued: [$report, 'dc:date'],
-    },
+    id: $node.value.replace(/.*:/, ''),
+    title,
+    author: agents(authorList),
   }
 }
 
-function cslConverter(fn) {
-  return (store, $bibItem) => {
-    const def = fn(store, $bibItem)
+function agents(people: readonly PersonShape[] = []): CSLName[] {
+  return people.map(({ givenName, surname, suffixName }) => ({
+    given: givenName,
+    family: surname,
+    suffix: suffixName,
+  }))
+}
 
-    const csl = {
-      id: R.last($bibItem.id.split(':')),
-      type: def.cslType,
-    }
-
-    // Populate all the CSL fields
-    Object.entries(def.fields).forEach(([cslKey, paths]) => {
-      if (!Array.isArray(paths[0])) paths = [paths]
-
-      for (const [ s, p ] of paths) {
-        const [ $cslValue ] = store.getObjects(s, expandNS(p))
-
-        if ($cslValue) {
-          csl[cslKey] = $cslValue;
-          break;
-        }
-      }
-    })
-
-    // Convert agent fields to arrays of CSL agent objects
-    def.agentListFields.forEach(cslKey => {
-      if (!csl[cslKey]) {
-        csl[cslKey] = []
-        return
-      }
-
-      csl[cslKey] = rdfListToArray(store, csl[cslKey]).map($agent => {
-        const get = term => getFirstObjectLiteral(store, $agent, expandNS(term))
-
-        return R.filter(R.identity, {
-          name: get('foaf:name'),
-          given: get('foaf:givenname'),
-          family: get('foaf:surname'),
-          suffix: get('bibo:suffixName'),
-        })
-      })
-    })
-
-    // Convert everything else (hopefully?) to literals
-    Object.entries(csl).forEach(([k, v]) => {
-      if (N3.Util.isLiteral(v)) csl[k] = v.value
-    })
-
-    // Then parse the date into the CSL date format
-    csl.issued = DateParser.parseDateToArray(csl.issued)
-
-    return csl
-  }
+// A journal can be a publisher as well, and is left out of the citation.
+function publishedBy(publisher: BookShape['publisher'][number]) {
+  return publisher.$shape === 'PublisherShape'
+    ? { publisher: publisher.name, 'publisher-place': publisher.place }
+    : {}
 }

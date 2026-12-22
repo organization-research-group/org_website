@@ -50,7 +50,7 @@ export function renderMeeting({ store, bibliography, entities }) {
 
       if (bibItem) {
         // Trim start and end tags of bibliography
-        const html = bibItem.html.split("\n").slice(1, -1).join("\n");
+        const html = bibItem.split("\n").slice(1, -1).join("\n");
 
         // Make the address at the end clickable
         ret = html.replace(

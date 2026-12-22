@@ -7,16 +7,6 @@ declare module 'org-n3-utils' {
   export function rdfListToArray(store: Store, head: Term): Quad_Object[]
 }
 
-declare module 'citeproc' {
-  const citeproc: {
-    DateParser: {
-      /** To a CSL date. Throws if there is no text. */
-      parseDateToArray(text: string): unknown
-    }
-  }
-  export default citeproc
-}
-
 declare module 'html2hscript' {
   /** Writes HTML as the source of calls to `h`. */
   export default function toHyperscript(
