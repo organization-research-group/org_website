@@ -446,11 +446,14 @@
     bibo:doi "10.1215/9781478022664" .
 
 :volume:Vismann2008
-    # FIXME: No author/editor?
     a bibo:Book ;
     bibo:isbn13 "9780804751506" ;
     dc:date "2008" ;
     dc:title "Files: Law and Media Technology" ;
+    dc:creator :person:VismannC ;
+    bibo:authorList (
+        :person:VismannC
+    ) ;
     dc:publisher :publisher:SUP ;
     bibo:translator :person:WinthropYoungG .
 

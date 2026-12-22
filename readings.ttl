@@ -275,6 +275,8 @@
 :reading:Arawjo2020
     a :Reading, :ConferencePaper ;
     owl:sameAs <http://doi.org/10.1145/3313831.3376731> ;
+    dc:title "To Write Code: The Cultural Fabrication of Programming Notation and Practice" ;
+    bibo:shortTitle "To Write Code" ;
     dc:creator :person:ArawjoI ;
     bibo:authorList (
         :person:ArawjoI
@@ -1629,6 +1631,7 @@
 :reading:Gabriel2014
     a :Reading, :ConferencePaper ;
     owl:sameAs <http://doi.org/10.1145/2661136.2661155> ;
+    dc:title "I Throw Itching Powder at Tulips" ;
     dc:creator :person:GabrielR ;
     bibo:authorList (
         :person:GabrielR
@@ -2523,6 +2526,10 @@
         a bibo:Book ;
         dc:title "Endless Intervals: Cinema, Psychology, and Semiotechnics around 1900" ;
         bibo:shortTitle "Endless Intervals" ;
+        dc:creator :person:KirkwoodJ ;
+        bibo:authorList (
+            :person:KirkwoodJ
+        ) ;
         dc:date "2022" ;
         dc:publisher :publisher:UMP ;
         bibo:isbn13 "9781517912543", "9781517912536"
@@ -2539,6 +2546,10 @@
         a bibo:Book ;
         dc:title "Endless Intervals: Cinema, Psychology, and Semiotechnics around 1900" ;
         bibo:shortTitle "Endless Intervals" ;
+        dc:creator :person:KirkwoodJ ;
+        bibo:authorList (
+            :person:KirkwoodJ
+        ) ;
         dc:date "2022" ;
         dc:publisher :publisher:UMP ;
         bibo:isbn13 "9781517912543", "9781517912536"
@@ -2844,6 +2855,10 @@
     dc:isPartOf [
         a bibo:Book ;
         dc:title "Magnifica Humanitas" ;
+        dc:creator :person:LeoXIV ;
+        bibo:authorList (
+            :person:LeoXIV
+        ) ;
         dc:date "2026" ;
         dc:publisher :publisher:HolySee ;
         bibo:uri "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
@@ -3352,12 +3367,20 @@
 :reading:Mrazek2002a
     a :Reading, bibo:BookSection ;
     dc:title "Language as Asphalt" ;
+    dc:creator :person:MrazekR ;
+    bibo:authorList (
+        :person:MrazekR
+    ) ;
     dc:isPartOf :volume:Mrazek2002 ;
     bibo:pages "1–42" .
 
 :reading:Mrazek2002b
     a :Reading, bibo:BookSection ;
     dc:title "Let Us Become Radio Mechanics" ;
+    dc:creator :person:MrazekR ;
+    bibo:authorList (
+        :person:MrazekR
+    ) ;
     dc:isPartOf :volume:Mrazek2002 ;
     bibo:pages "161–192" .
 
@@ -3976,6 +3999,10 @@
     dc:isPartOf [
         a bibo:Book ;
         dc:title "Machineries of Similarity and Difference" ;
+        dc:creator :person:RibesD ;
+        bibo:authorList (
+            :person:RibesD
+        ) ;
         dc:date "2026" ;
         dc:publisher :publisher:MIT ;
         bibo:isbn13 "9780262553599", "9780262385091"
