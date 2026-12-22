@@ -78,7 +78,7 @@
     ] ;
     sh:property [
         sh:path lode:involved ;
-        sh:or ( :ReadingShape :PersonShape )
+        sh:node :ReadingShape
     ] ;
     # The path to the date is not a predicate of the meeting, so sh:closed does not count it.
     sh:ignoredProperties ( rdf:type skos:editorialNote lode:atTime ) ;
