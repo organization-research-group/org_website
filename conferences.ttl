@@ -70,6 +70,13 @@
     dc:date "June 4-8 2016" ;
     foaf:homepage <http://www.dis2016.org/> .
 
+:conference:DIS2017
+    a bibo:Conference ;
+    dc:title "Designing Interactive Systems 2017" ;
+    address:localityName "Edinburgh, Scotland" ;
+    dc:date "June 10-14, 2017" ;
+    foaf:homepage <http://web.archive.org/web/20170607043040/http://dis2017.org:80/> .
+
 :conference:FACCT23
     a bibo:Conference ;
     dc:title "FAccT '23: the 2023 ACM Conference on Fairness, Accountability, and Transparency" ;

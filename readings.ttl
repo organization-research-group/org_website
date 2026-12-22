@@ -285,10 +285,20 @@
     bibo:doi "10.1145/3313831.3376731" .
 
 :reading:Askey2017
-    a :Reading ;
+    a :Reading, bibo:Report ;
     owl:sameAs <https://doi.org/10.18665/sr.303501> ;
     dc:title "Finding a Way from the Margins to the Middle: Library Information Technology, Leadership, and Culture" ;
-    bibo:doi "https://doi.org/10.18665/sr.303501" .
+    dc:creator :person:AskeyD, :person:HinchliffeL ;
+    bibo:authorList (
+        :person:AskeyD
+        :person:HinchliffeL
+    ) ;
+    dc:date "2017-05-18" ;
+    bibo:issuer [
+        a foaf:Organization ;
+        foaf:name "Ithaka S+R"
+    ] ;
+    bibo:doi "10.18665/sr.303501" .
 
 :reading:Baez2013
     a :Reading, bibo:AcademicArticle ;
@@ -3792,8 +3802,15 @@
     bibo:doi "10.1177/03063127261424496" .
 
 :reading:Poitou1997
-    a :Reading ;
-    skos:editorialNote "FIXME: Update the details of this entry. Added automatically for meeting on 2017-06-30" .
+    a :Reading, bibo:BookSection ;
+    dc:title "Building a collective knowledge management system: knowledge-editing versus knowledge-eliciting techniques" ;
+    bibo:shortTitle "Building a collective knowledge management system" ;
+    dc:creator :person:PoitouJ ;
+    bibo:authorList (
+        :person:PoitouJ
+    ) ;
+    dc:isPartOf :volume:Bowker1997 ;
+    bibo:pages "235-256" .
 
 :reading:Polt2019
     a :Reading, bibo:Book ;
@@ -5309,8 +5326,24 @@
     dc:publisher :publisher:Verso .
 
 :reading:Wakkary2017
-    a :Reading ;
-    skos:editorialNote "FIXME: Update the details of this entry. Added automatically for meeting on 2017-06-23" .
+    a :Reading, :ConferencePaper ;
+    owl:sameAs <http://doi.org/10.1145/3064663.3064734> ;
+    dc:title "Morse Things: A Design Inquiry into the Gap Between Things and Us" ;
+    bibo:shortTitle "Morse Things" ;
+    dc:creator :person:WakkaryR, :person:OogjesD, :person:HauserS, :person:LinH, :person:CaoC, :person:MaL, :person:DuelT ;
+    bibo:authorList (
+        :person:WakkaryR
+        :person:OogjesD
+        :person:HauserS
+        :person:LinH
+        :person:CaoC
+        :person:MaL
+        :person:DuelT
+    ) ;
+    bibo:reproducedIn :proceedings:DIS2017 ;
+    bibo:presentedAt :conference:DIS2017 ;
+    bibo:pages "503-514" ;
+    bibo:doi "10.1145/3064663.3064734" .
 
 :reading:Waldstein2008
     a :Reading, bibo:BookSection ;

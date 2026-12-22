@@ -148,6 +148,11 @@
     foaf:name "Kluwer Academic" ;
     address:localityName "New York" .
 
+:publisher:LEA
+    a :Publisher ;
+    foaf:name "Lawrence Erlbaum Associates" ;
+    address:localityName "Mahwah, New Jersey" .
+
 :publisher:MIT
     a :Publisher ;
     foaf:name "MIT Press" ;
