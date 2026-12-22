@@ -1,4 +1,4 @@
-import { renderMeeting } from './html.js'
+import { renderMeeting } from './html.ts'
 
 const BASE_URL = 'https://orgorgorgorgorg.org/'
 

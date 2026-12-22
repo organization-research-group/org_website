@@ -2,11 +2,11 @@ import fs from 'node:fs'
 import path from 'node:path'
 import * as N3 from 'n3'
 import tar from 'tar-stream'
-import * as bibliography from './bibliography.js'
-import * as entities from './entities.js'
-import { renderFeed } from './feed.js'
-import { renderArchive, renderDirectory, renderMain } from './html.js'
-import * as meetings from './meetings.js'
+import * as bibliography from './bibliography.ts'
+import * as entities from './entities.ts'
+import { renderFeed } from './feed.ts'
+import { renderArchive, renderDirectory, renderMain } from './html.ts'
+import * as meetings from './meetings.ts'
 
 const GRAPH_FILE = path.join(import.meta.dirname, '..', 'graph.ttl')
 

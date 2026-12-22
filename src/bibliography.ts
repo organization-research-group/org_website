@@ -4,7 +4,7 @@ import citeproc from 'citeproc'
 import * as N3 from 'n3'
 import { rdfListToArray, findOne } from 'org-n3-utils'
 import * as R from 'ramda'
-import { expandNS, isType, getDCContainer, getFirstObjectLiteral } from './rdf.js'
+import { expandNS, isType, getDCContainer, getFirstObjectLiteral } from './rdf.ts'
 
 const { DateParser } = citeproc
 

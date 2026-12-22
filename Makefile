@@ -9,7 +9,7 @@ UPLOAD_PATH ?= /home/ptgolden/apps/org_home/
 STATIC_DEPS = org.css graph.ttl org.js
 
 # Files that generate the tarball
-SITE_SCRIPTS := $(wildcard src/*js)
+SITE_SCRIPTS := $(wildcard src/*.ts)
 
 GRAPH_FILES := conferences.ttl journals.ttl meetings.ttl people.ttl proceedings.ttl publishers.ttl readings.ttl volumes.ttl
 

@@ -1,7 +1,7 @@
 import * as R from 'ramda'
 import { rdfListToArray } from 'org-n3-utils'
-import { definitions as entityDefs } from './entities.js'
-import { expandNS, getFirstObject, makeSubgraphFrom } from './rdf.js'
+import { definitions as entityDefs } from './entities.ts'
+import { expandNS, getFirstObject, makeSubgraphFrom } from './rdf.ts'
 
 function getMeetingDate(store, meetingURI) {
   try {

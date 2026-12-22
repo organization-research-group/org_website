@@ -1,5 +1,5 @@
 import * as R from 'ramda'
-import { expandNS, getFirstObject, getFirstObjectLiteral } from './rdf.js'
+import { expandNS, getFirstObject, getFirstObjectLiteral } from './rdf.ts'
 
 export const definitions = new Map([
   [expandNS('foaf:Person'), {

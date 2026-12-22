@@ -4,7 +4,7 @@ import h from "hyperscript";
 import { Util } from "n3";
 import pretty from "pretty";
 import * as R from "ramda";
-import { getFirstObjectLiteral } from "./rdf.js";
+import { getFirstObjectLiteral } from "./rdf.ts";
 
 function zeroPad(num) {
   return num.toString().padStart(2, "0");
