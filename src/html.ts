@@ -4,7 +4,6 @@ import h from "hyperscript";
 import { Util } from "n3";
 import pretty from "pretty";
 import * as R from "ramda";
-import { getFirstObjectLiteral } from "./rdf.ts";
 
 function zeroPad(num) {
   return num.toString().padStart(2, "0");
@@ -41,10 +40,10 @@ function renderLinks(links) {
   ]);
 }
 
-export function renderMeeting({ store, bibliography, entities }) {
+export function renderMeeting({ bibliography, entities }) {
   return async (meeting) => {
-    const renderScheduleItem = async ($scheduleItem) => {
-      const bibItem = bibliography[$scheduleItem.id];
+    const renderScheduleItem = async (item) => {
+      const bibItem = bibliography[item.$node.value];
 
       let ret;
 
@@ -57,18 +56,10 @@ export function renderMeeting({ store, bibliography, entities }) {
           /(https?:\/\/\S+)<\/div>/,
           '<a href="$1">$1</a></div>',
         );
+      } else if (item.$shape === "NoteShape") {
+        ret = `<div>${item.description}</div>`;
       } else {
-        const description = getFirstObjectLiteral(
-          store,
-          $scheduleItem,
-          "dc:description",
-        );
-
-        if (description) {
-          ret = `<div>${description}</div>`;
-        } else {
-          ret = '<p style="background-color: red;">Missing citation</p>';
-        }
+        ret = '<p style="background-color: red;">Missing citation</p>';
       }
 
       return new Promise((resolve, reject) =>
@@ -87,14 +78,14 @@ export function renderMeeting({ store, bibliography, entities }) {
     );
 
     const entitiesHTML = R.pipe(
-      R.map(({ term, roles }) => {
-        const entity = entities[term.id];
+      R.map(({ id, roles }) => {
+        const entity = entities[id];
 
         return {
           roles,
           categoryLabel: entity.categoryLabel,
           label: entity.label,
-          fragment: R.last(term.id.split("#")),
+          fragment: R.last(id.split("#")),
         };
       }),
       R.groupBy(R.prop("categoryLabel")),
@@ -107,7 +98,7 @@ export function renderMeeting({ store, bibliography, entities }) {
     return h(
       "div.meeting",
       {
-        id: meeting.node.id.split("#")[1],
+        id: meeting.node.value.split("#")[1],
       },
       [
         h("h3.meeting--date", timeFormat("%A, %B %e, %Y")(meeting.date)),
@@ -189,7 +180,7 @@ export function renderDirectory(grist) {
         (meeting) =>
           meeting.entities.map((entity) => ({
             meetingURI: meeting.uri,
-            entity: entity.term.id,
+            entity: entity.id,
           })),
         R.groupBy(R.prop("entity")),
         R.map(

@@ -26,10 +26,9 @@ async function createWebsiteArchive() {
       .on('end', resolve))
 
   const grist = {
-    store,
-    bibliography: await bibliography.generate(store),
-    meetings: await meetings.generate(store),
-    entities: await entities.generate(store),
+    bibliography: bibliography.generate(store),
+    meetings: meetings.generate(store),
+    entities: entities.generate(store),
   }
 
   const mill = tar.pack()

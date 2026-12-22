@@ -1,84 +1,74 @@
-import * as R from 'ramda'
+import type { Store, Term } from 'n3'
 import { rdfListToArray } from 'org-n3-utils'
+import { MeetingShape } from '../org.shapes.ttl'
 import { shapes } from './entities.ts'
-import { expandNS, getFirstObject, makeSubgraphFrom } from './rdf.ts'
+import { makeSubgraphFrom } from './rdf.ts'
 
-function getMeetingDate(store, meetingURI) {
-  try {
-    const [ interval ] = store.getObjects(meetingURI, expandNS('lode:atTime'))
-        , [ beginning ] = store.getObjects(interval, expandNS('time:hasBeginning'))
-        , [ dateStamp ] = store.getObjects(beginning, expandNS('time:inXSDDateTimeStamp'))
+const BIBO = 'http://purl.org/ontology/bibo/'
+    , RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
 
-    return new Date(dateStamp.value)
+type ScheduleItem = NonNullable<MeetingShape['schedule']>[number]
 
-  } catch (e) {
-    throw new Error(
-      `Triples for meeting time of ${meetingURI.value} are incorrectly defined.`
-    )
-  }
+// Something in the directory that the schedule of a meeting leads to
+export interface MeetingEntity {
+  id: string;
+  roles: Set<string>;
 }
 
-export async function generate(store) {
-  const meetingNodes = store.getObjects(null, expandNS(':meeting'))
-      , meetings = []
+export interface Meeting {
+  uri: string;
+  node: MeetingShape['$node'];
+  date: Date;
+  schedule: readonly ScheduleItem[];
+  links: readonly string[];
+  entities: MeetingEntity[];
+}
 
-  await Promise.all(meetingNodes.map(async meetingNode => {
-    const scheduleNode = getFirstObject(store, meetingNode, ':schedule')
-        , schedule = rdfListToArray(store, scheduleNode)
-        , subgraph = await makeSubgraphFrom(store, schedule)
-        , entities = new Map()
+export function generate(store: Store): Meeting[] {
+  const meetings = MeetingShape.all(store).map(meeting => {
+    const { $node, date, schedule = [], postedLinks = []} = meeting
 
-    const add = (entityTerm, role) => {
-      if (!entities.has(entityTerm.id)) {
-        entities.set(entityTerm.id, {
-          term: entityTerm,
-          roles: new Set()
-        })
-      }
-
-      if (role) {
-        entities.get(entityTerm.id).roles.add(role)
-      }
-    }
-
-    // Add authors one at a time (to preserve order), from authorList predicate
-    subgraph.getObjects(null, expandNS('bibo:authorList')).forEach(listNode => {
-      rdfListToArray(subgraph, listNode).forEach(author => {
-        add(author, 'author')
-      })
-    })
-
-    // Then add editors from editorList predicate
-    subgraph.getObjects(null, expandNS('bibo:editorList')).forEach(listNode => {
-      rdfListToArray(subgraph, listNode).forEach(editor => {
-        add(editor, 'editor')
-      })
-    })
-
-    // Then add all matching entities from the subgraph
-    shapes.flatMap(shape => shape.targetClasses).forEach(entityType => {
-      subgraph.getSubjects(expandNS('rdf:type'), entityType).forEach(entity => {
-        add(entity)
-      })
-    })
-
-    let links = []
-
-    const linksNode = getFirstObject(store, meetingNode, ':postedLinks')
-
-    if (linksNode) {
-      links = rdfListToArray(store, linksNode).map(linkNode => linkNode.id)
-    }
-
-    meetings.push({
-      links,
-      uri: 'archive.html#' + meetingNode.value.split('#')[1],
-      node: meetingNode,
+    return {
+      uri: 'archive.html#' + $node.value.split('#')[1],
+      node: $node,
+      date,
       schedule,
-      date: getMeetingDate(store, meetingNode),
-      entities: [...entities.values()],
-    })
-  }))
+      links: postedLinks,
+      entities: getEntities(store, schedule),
+    }
+  })
 
-  return R.sortBy(d => d.date.getTime(), meetings).reverse()
+  return meetings.toSorted((a, b) => b.date.getTime() - a.date.getTime())
+}
+
+// The path from a reading to an entity depends on the kind of reading, so
+// this follows the graph from the schedule to whatever it leads to.
+function getEntities(store: Store, schedule: readonly ScheduleItem[]) {
+  const subgraph = makeSubgraphFrom(store, schedule.map(item => item.$node))
+      , entities = new Map<string, MeetingEntity>()
+
+  const add = (term: Term, role?: string) => {
+    const entity = entities.get(term.value) ?? { id: term.value, roles: new Set() }
+
+    if (role) entity.roles.add(role)
+
+    entities.set(term.value, entity)
+  }
+
+  // Add authors one at a time (to preserve order), from authorList predicate
+  subgraph.getObjects(null, BIBO + 'authorList', null).forEach(listNode => {
+    rdfListToArray(subgraph, listNode).forEach(author => add(author, 'author'))
+  })
+
+  // Then add editors from editorList predicate
+  subgraph.getObjects(null, BIBO + 'editorList', null).forEach(listNode => {
+    rdfListToArray(subgraph, listNode).forEach(editor => add(editor, 'editor'))
+  })
+
+  // Then add all matching entities from the subgraph
+  shapes.flatMap(shape => shape.targetClasses).forEach(entityType => {
+    subgraph.getSubjects(RDF + 'type', entityType, null).forEach(entity => add(entity))
+  })
+
+  return [...entities.values()]
 }
