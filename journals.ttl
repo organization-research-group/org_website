@@ -205,11 +205,6 @@
     foaf:homepage <https://link.springer.com/journal/10699> ;
     bibo:issn "1572-8471" .
 
-:journal:FabianOffertBlog
-    a bibo:Journal ;
-    dc:title "Fabian Offert → Blog" ;
-    foaf:homepage <https://zentralwerkstatt.squarespace.com/blog/> .
-
 :journal:FirstMonday
     a bibo:Journal ;
     dc:title "First Monday" ;
@@ -220,11 +215,6 @@
     a bibo:Journal ;
     dc:title "Le foucaldien" ;
     foaf:homepage <https://foucaldien.net> .
-
-:journal:GoogleDevelopersBlog
-    a bibo:Journal ;
-    dc:title "Google Developers Blog" ;
-    foaf:homepage <https://developers.googleblog.com> .
 
 :journal:HCI
     a bibo:Journal ;

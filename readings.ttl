@@ -3220,15 +3220,16 @@
     bibo:doi "10.1353/tech.2014.0031" .
 
 :reading:Offert2017
-    a :Reading , bibo:AcademicArticle ;
+    a :Reading, :BlogPost ;
     dc:title "Intuition and Epistemology of High-Dimensional Vector Space" ;
     bibo:authorList (
       :person:OffertF
     ) ;
+    dc:date "2017-02-20" ;
     dc:isPartOf [
-        a bibo:Issue ;
-        dc:date "2017-02-20" ;
-        dc:isPartOf :journal:FabianOffertBlog
+        a :Blog ;
+        dc:title "Fabian Offert → Blog" ;
+        foaf:homepage <https://zentralwerkstatt.squarespace.com/blog/>
     ] ;
     bibo:uri "https://zentralwerkstatt.squarespace.com/blog/vsm" .
 
@@ -3298,7 +3299,7 @@
     bibo:isbn13 "9780822324669" .
 
 :reading:Packer2018
-    a :Reading, bibo:AcademicArticle ;
+    a :Reading, :BlogPost ;
     dc:title "Text embedding models contain bias. Here's why that matters." ;
     bibo:authorList (
       :person:PackerB
@@ -3306,10 +3307,11 @@
       :person:GuajardoCespedesM
       :person:MitchellM
     ) ;
+    dc:date "2018-04-13" ;
     dc:isPartOf [
-        a bibo:Issue ;
-        dc:date "2018-04-13" ;
-        dc:isPartOf :journal:GoogleDevelopersBlog
+        a :Blog ;
+        dc:title "Google Developers Blog" ;
+        foaf:homepage <https://developers.googleblog.com>
     ] ;
     bibo:uri "https://developers.googleblog.com/2018/04/text-embedding-models-contain-bias.html" .
 
