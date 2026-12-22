@@ -10,6 +10,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix viaf: <http://viaf.org/viaf/> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -244,8 +245,8 @@
     bibo:doi "10.1017/9781108593014" .
 
 :reading:Apel1981
-    # FIXME: reprint?
     a :Reading, bibo:Book ;
+    skos:editorialNote "FIXME: reprint?" ;
     dc:title "Charles Peirce: From Pragmatism to Pragmaticism" ;
     dc:creator :person:OttoApelK ;
     bibo:authorList (
@@ -353,8 +354,6 @@
         a bibo:Issue ;
         dc:date "2023" ;
         dc:isPartOf :journal:TCS
-        # bibo:issue "" ;
-        # bibo:volume ""
     ] ;
     bibo:pages "1-16" ;
     bibo:doi "10.1177/02632764221140825" .
@@ -1806,8 +1805,8 @@
     bibo:uri "http://journals.lub.lu.se/ojs/index.php/pjos/article/view/8822" .
 
 :reading:Gibson1979
-    # FIXME: make this a chapter, not the whole book
     a :Reading, bibo:Book ;
+    skos:editorialNote "FIXME: make this a chapter, not the whole book" ;
     owl:sameAs <http://doi.org/10.4324/9781315740218> ;
     dc:title "The ecological approach to visual perception" ;
     dc:creator :person:GibsonJ ;
@@ -2195,9 +2194,9 @@
     bibo:doi "10.1002/asi.23250" .
 
 :reading:Holmes2002
-    # FIXME: Metadata here could definitely be amended/cleaned up... Kind of a
-    # confusing case.
-    a :Reading, bibo:AcademicArticle ; # FIXME: This is a web journal, maybe not an "Academic" journal?
+    a :Reading, bibo:AcademicArticle ;
+    skos:editorialNote "FIXME: Metadata here could definitely be amended/cleaned up... Kind of a confusing case." ,
+        "FIXME: This is a web journal, maybe not an \"Academic\" journal?" ;
     dc:title "The flexible personality: For a new cultural critique" ;
     dc:creator :person:HolmesB ;
     bibo:authorList (
@@ -3354,8 +3353,8 @@
     bibo:pages "161–192" .
 
 :reading:Nancy2000
-    # FIXME: Make this a chapter out of the book
     a :Reading, bibo:Book ;
+    skos:editorialNote "FIXME: Make this a chapter out of the book" ;
     owl:sameAs <https://www.worldcat.org/oclc/1170551908> ;
     dc:title "Being singular plural" ;
     dc:creator :person:NancyJ ;
@@ -3791,9 +3790,8 @@
     bibo:doi "10.1177/03063127261424496" .
 
 :reading:Poitou1997
-    # FIXME: Update the details of this entry.
-    # Added automatically for meeting on 2017-06-30
-    a :Reading .
+    a :Reading ;
+    skos:editorialNote "FIXME: Update the details of this entry. Added automatically for meeting on 2017-06-30" .
 
 :reading:Polt2019
     a :Reading, bibo:Book ;
@@ -3896,8 +3894,8 @@
     bibo:doi "10.1177/03063127211010972" .
 
 :reading:Radio2021
-    #FIXME: preprint?
     a :Reading, bibo:AcademicArticle ;
+    skos:editorialNote "FIXME: preprint?" ;
     owl:sameAs <http://doi.org/10.1108/JD-02-2021-0037> ;
     dc:title "The trajectory of linked data in late capitalism" ;
     dc:creator :person:RadioE, :person:KalwaraJ ;
@@ -5301,8 +5299,6 @@
     bibo:uri "https://doi.org/10.1515/semi.1982.42.1.25" .
 
 :reading:Voss2024
-    # FILLME: Update the details of this entry.
-    # Added automatically for meeting on 2024-11-22
     a :Reading , bibo:Book ;
     dc:title "Systems Ultra: Making Sense of Technology in a Complex World" ;
     dc:creator :person:VossG ;
@@ -5311,9 +5307,8 @@
     dc:publisher :publisher:Verso .
 
 :reading:Wakkary2017
-    # FIXME: Update the details of this entry.
-    # Added automatically for meeting on 2017-06-23
-    a :Reading .
+    a :Reading ;
+    skos:editorialNote "FIXME: Update the details of this entry. Added automatically for meeting on 2017-06-23" .
 
 :reading:Waldstein2008
     a :Reading, bibo:BookSection ;

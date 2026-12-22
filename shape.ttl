@@ -1,6 +1,7 @@
 @prefix : <http://orgorgorgorgorg.org/shape#> .
 @prefix org: <http://orgorgorgorgorg.org/graph#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 @prefix address: <http://schemas.talis.com/2005/address/schema#> .
 @prefix bibo: <http://purl.org/ontology/bibo/> .
@@ -15,6 +16,9 @@
 @prefix viaf: <http://viaf.org/viaf/> .
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Any entry can have a skos:editorialNote that says what is still to be settled
+# about it.
 
 #-- Shapes for general schedule
 
@@ -34,7 +38,7 @@
             :PersonShape
         )
     ] ;
-    sh:ignoredProperties ( rdf:type lode:atTime org:schedule org:postedLinks ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote lode:atTime org:schedule org:postedLinks ) ;
     sh:closed true .
 
 #-- Shapes for types of readings
@@ -53,7 +57,7 @@
         :PageRange ,
         :URI ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :BookShape
@@ -76,7 +80,7 @@
         :ISBN13 ,
         :URI ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :BookSectionShape
@@ -93,7 +97,7 @@
         :PageRange ,
         :InBook ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :ConferencePaperShape
@@ -110,7 +114,7 @@
         :InProceedings ,
         :PresentedAt ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :LectureShape
@@ -127,7 +131,7 @@
         :Issued ,
         :Format ,
         :URI ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :ReportShape
@@ -144,7 +148,7 @@
         :Issuer ,
         :URI ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 #-- Auxiliary node shapes
@@ -158,7 +162,7 @@
         :Place ,
         :Datestring ,
         :Homepage ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :EditedVolumeShape
@@ -178,7 +182,7 @@
         :ISBN13 ,
         :URI ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :JournalShape
@@ -190,7 +194,7 @@
         :ShortTitle ,
         :Homepage ,
         :ISSN ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :JournalIssueShape
@@ -205,7 +209,7 @@
         :Issue ,
         :URI ,
         :Volume ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :PersonShape
@@ -221,7 +225,7 @@
         :Homepage ,
         :Page ,
         :WorkHomepage ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :ProceedingsShape
@@ -238,7 +242,7 @@
         :ISBN13 ,
         :URI ,
         :Publisher ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :PublisherShape
@@ -248,7 +252,7 @@
     sh:property
         :SingleName ,
         :Place ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 
@@ -393,7 +397,7 @@
         sh:property
             :SingleName ,
             :URI ;
-        sh:ignoredProperties ( rdf:type ) ;
+        sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
         sh:closed true
     ] ;
     sh:nodeKind sh:BlankNodeOrIRI .

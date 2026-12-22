@@ -10,6 +10,7 @@
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix viaf: <http://viaf.org/viaf/> .
 @prefix wd: <http://www.wikidata.org/entity/> .
@@ -552,6 +553,7 @@
 
 :meeting:2015-09-04
     a :Meeting ;
+    skos:editorialNote "Chapters [[ FIXME ]]" ;
     lode:atTime [
         a time:Interval ;
         time:hasBeginning [
@@ -815,6 +817,7 @@
 
 :meeting:2016-07-01
     a :Meeting ;
+    skos:editorialNote "FIXME: chapters" ;
     lode:atTime [
         a time:Interval ;
         time:hasBeginning [
