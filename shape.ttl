@@ -285,20 +285,17 @@
 :DOI
     sh:path bibo:doi ;
     sh:name "DOI" ;
-    sh:optional true ;
     sh:datatype xsd:string .
 
 :Edition
     sh:path bibo:edition ;
     sh:name "edition" ;
     sh:maxCount 1 ;
-    sh:optional true ;
     sh:datatype xsd:string .
 
 :Editor
     sh:path bibo:editor ;
     sh:name "editor" ;
-    sh:optional true ;
     sh:node :PersonShape ;
     sh:nodeKind sh:IRI .
 
@@ -315,7 +312,6 @@
 :Format
     sh:path dc:format ;
     sh:name "format" ;
-    sh:optional true ;
     sh:datatype xsd:string .
 
 :GivenName
@@ -327,7 +323,6 @@
 :Homepage
     sh:path foaf:homepage ;
     sh:name "homepage" ;
-    sh:optional true ;
     sh:nodeKind sh:IRI .
 
 :InBook
@@ -380,21 +375,18 @@
     sh:path bibo:issue ;
     sh:name "issue" ;
     sh:maxCount 1 ;
-    sh:optional true ;
     sh:datatype xsd:string .
 
 :Issued
     sh:path dc:issued ;
     sh:name "issued date" ;
     sh:maxCount 1 ;
-    sh:optional true ;
     sh:datatype xsd:string .
 
 :Issuer
     sh:path bibo:issuer ;
     sh:name "issuer" ;
     sh:maxCount 1 ;
-    sh:optional true ;
     sh:node [
         a sh:NodeShape ;
         rdfs:label "Issuing organization" ;
@@ -409,7 +401,6 @@
 :Page
     sh:path foaf:page ;
     sh:name "page" ;
-    sh:optional true ;
     sh:nodeKind sh:IRI .
 
 :PageRange
@@ -434,7 +425,6 @@
 :Publisher
     sh:path dc:publisher ;
     sh:name "publisher" ;
-    sh:optional true ;
     sh:or (
         :PublisherShape
         :JournalShape
@@ -444,19 +434,16 @@
 :Publications
     sh:path foaf:publications ;
     sh:name "publiactions" ;
-    sh:optional true ;
     sh:nodeKind sh:IRI .
 
 :SameAs
     sh:path owl:sameAs ;
     sh:name "same as" ;
-    sh:optional true ;
     sh:nodeKind sh:IRI .
 
 :ShortTitle
     sh:path bibo:shortTitle ;
     sh:name "short title" ;
-    sh:optional true ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
@@ -469,7 +456,6 @@
 :SuffixName
     sh:path bibo:suffixName ;
     sh:name "suffix name" ;
-    sh:optional true ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
@@ -488,7 +474,6 @@
 :Translator
     sh:path bibo:translator ;
     sh:name "translator" ;
-    sh:optional true ;
     sh:node :PersonShape ;
     sh:nodeKind sh:IRI .
 
@@ -502,14 +487,12 @@
     sh:path bibo:volume ;
     sh:name "volume" ;
     sh:maxCount 1 ;
-    sh:optional true ;
     sh:datatype xsd:string .
 
 :WorkHomepage
     sh:path foaf:workInfoHomepage ;
     sh:name "homepage" ;
     sh:maxCount 1 ;
-    sh:optional true ;
     sh:nodeKind sh:IRI .
 
 
