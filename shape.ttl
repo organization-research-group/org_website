@@ -123,6 +123,7 @@
         :ShortTitle ,
         :Author ,
         :AuthorList ,
+        [ sh:path bibo:authorList ; sh:minCount 1 ] ,
         :InJournalIssue ,
         :PageRange ,
         :URI ,
@@ -144,6 +145,7 @@
         :AuthorList ,
         :Editor ,
         :EditorList ,
+        :AuthorOrEditor ,
         :Translator ,
         :Datestring ,
         :Publisher ,
@@ -165,6 +167,7 @@
         :ShortTitle ,
         :Author ,
         :AuthorList ,
+        [ sh:path bibo:authorList ; sh:minCount 1 ] ,
         :Translator ,
         :PageRange ,
         :InBook ,
@@ -183,6 +186,7 @@
         :ShortTitle ,
         :Author ,
         :AuthorList ,
+        [ sh:path bibo:authorList ; sh:minCount 1 ] ,
         :PageRange ,
         :InProceedings ,
         :PresentedAt ,
@@ -253,6 +257,7 @@
         :Edition ,
         :Editor ,
         :EditorList ,
+        [ sh:path bibo:editorList ; sh:minCount 1 ] ,
         :Datestring ,
         :Publisher ,
         :ISBN10 ,
@@ -356,6 +361,11 @@
         sh:node :PersonShape
     ] .
 
+:AuthorOrEditor
+    sh:path [ sh:alternativePath ( dc:creator bibo:editor ) ] ;
+    sh:name "author or editor" ;
+    sh:minCount 1 .
+
 :Created
     sh:path dc:created ;
     sh:name "creation date" ;
@@ -365,6 +375,7 @@
 :Datestring
     sh:path dc:date ;
     sh:name "date" ;
+    sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
@@ -414,6 +425,7 @@
 :InBook
     sh:name "in book" ;
     sh:path dc:isPartOf ;
+    sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:or (
         :BookShape
@@ -424,6 +436,7 @@
 :InJournalIssue
     sh:path dc:isPartOf ;
     sh:name "in issue" ;
+    sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:node :JournalIssueShape ;
     sh:nodeKind sh:BlankNodeOrIRI .
@@ -431,6 +444,7 @@
 :InJournal
     sh:path dc:isPartOf ;
     sh:name "in journal" ;
+    sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:node :JournalShape ;
     sh:nodeKind sh:IRI .
@@ -438,6 +452,7 @@
 :InProceedings
     sh:path bibo:reproducedIn ;
     sh:name "in proceedings" ;
+    sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:node :ProceedingsShape ;
     sh:nodeKind sh:BlankNodeOrIRI .
@@ -504,6 +519,7 @@
 :PresentedAt
     sh:path bibo:presentedAt ;
     sh:name "presented at" ;
+    sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:node :ConferenceShape ;
     sh:nodeKind sh:BlankNodeOrIRI .
@@ -511,6 +527,7 @@
 :Publisher
     sh:path dc:publisher ;
     sh:name "publisher" ;
+    sh:minCount 1 ;
     sh:or (
         :PublisherShape
         :JournalShape
@@ -548,12 +565,14 @@
 :Surname
     sh:path foaf:surname ;
     sh:name "surname" ;
+    sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
 :Title
     sh:path dc:title ;
     sh:name "title" ;
+    sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
