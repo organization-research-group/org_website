@@ -126,7 +126,6 @@
         :meeting:2018-06-01,
         :meeting:2018-06-08,
         :meeting:2018-06-15,
-        :meeting:2018-06-15,
         :meeting:2018-07-06,
         :meeting:2018-07-13,
         :meeting:2018-07-20,
@@ -208,7 +207,7 @@
         :meeting:2020-08-07,
         :meeting:2020-08-14,
         :meeting:2020-08-21,
-        :meeting:2020-08-21,
+        :meeting:2020-08-28,
         :meeting:2020-09-04,
         :meeting:2020-09-18,
         :meeting:2020-09-25,
@@ -269,7 +268,6 @@
         :meeting:2021-11-05,
         :meeting:2021-11-12,
         :meeting:2021-11-19,
-        :meeting:2021-11-19,
         :meeting:2021-11-26,
         :meeting:2021-12-03,
         :meeting:2021-12-10,
@@ -278,14 +276,14 @@
         :meeting:2022-01-28,
         :meeting:2022-02-04,
         :meeting:2022-02-11,
-        :meeting:2022-02-11,
+        :meeting:2022-02-18,
         :meeting:2022-02-25,
         :meeting:2022-03-04,
         :meeting:2022-03-11,
         :meeting:2022-04-08,
         :meeting:2022-04-15,
         :meeting:2022-04-29,
-        :meeting:2022-06-03,
+        :meeting:2022-06-01,
         :meeting:2022-06-03,
         :meeting:2022-06-10,
         :meeting:2022-06-17,
@@ -1965,20 +1963,6 @@
         :reading:Thomas2018
     ) .
 
-:meeting:2018-06-15
-    a :Meeting ;
-    lode:atTime [
-        a time:Interval ;
-        time:hasBeginning [
-            a time:Instant ;
-            time:inXSDDateTimeStamp "2018-06-15T11:00:00-05:00"^^xsd:dateTimeStamp
-        ]
-    ] ;
-    lode:involved :reading:Thomas2018 ;
-    :schedule (
-        :reading:Thomas2018
-    ) .
-
 :meeting:2018-07-06
     a :Meeting ;
     lode:atTime [
@@ -3116,13 +3100,13 @@
         <https://physics.nyu.edu/sokal/SocialText_reply_LF.pdf>
     ) .
 
-:meeting:2020-08-21
+:meeting:2020-08-28
     a :Meeting ;
     lode:atTime [
         a time:Interval ;
         time:hasBeginning [
             a time:Instant ;
-            time:inXSDDateTimeStamp "2020-08-21T11:30:00-05:00"^^xsd:dateTimeStamp
+            time:inXSDDateTimeStamp "2020-08-28T11:30:00-05:00"^^xsd:dateTimeStamp
         ]
     ] ;
     lode:involved :reading:Machlup1983 ;
@@ -4069,13 +4053,13 @@
         [ dc:description "No meeting." ]
     ) .
 
-:meeting:2022-02-11
+:meeting:2022-02-18
     a :Meeting ;
     lode:atTime [
         a time:Interval ;
         time:hasBeginning [
             a time:Instant ;
-            time:inXSDDateTimeStamp "2022-02-11T10:00:00-05:00"^^xsd:dateTimeStamp
+            time:inXSDDateTimeStamp "2022-02-18T10:00:00-05:00"^^xsd:dateTimeStamp
         ]
     ] ;
     lode:involved :reading:VonUexkull1982, :reading:WinthropYoung2010 ;
@@ -4167,6 +4151,19 @@
         :reading:Morozov2022
     ) .
 
+:meeting:2022-06-01
+    a :Meeting ;
+    lode:atTime [
+        a time:Interval ;
+        time:hasBeginning [
+            a time:Instant ;
+            time:inXSDDateTimeStamp "2022-06-01T10:00:00-04:00"^^xsd:dateTimeStamp
+        ]
+    ] ;
+    :schedule (
+        [ dc:description "No meeting." ]
+    ) .
+
 :meeting:2022-06-03
     a :Meeting ;
     lode:atTime [
@@ -4179,20 +4176,6 @@
     lode:involved :reading:West2022 ;
     :schedule (
         :reading:West2022
-    ) .
-
-:meeting:2022-06-03
-    a :Meeting ;
-    lode:atTime [
-        a time:Interval ;
-        time:hasBeginning [
-            a time:Instant ;
-            time:inXSDDateTimeStamp "2022-06-03T10:00:00-05:00"^^xsd:dateTimeStamp
-        ]
-    ] ;
-    lode:involved :reading:Wright2021 ;
-    :schedule (
-        :reading:Wright2021
     ) .
 
 :meeting:2022-06-10
