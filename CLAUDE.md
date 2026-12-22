@@ -27,7 +27,6 @@ anything it reports before building or committing.
 
 ```bash
 make add_meeting           # Interactive Python script to add a new meeting
-make add_missing_entities  # Find and append missing RDF entity definitions
 ```
 
 ## Architecture

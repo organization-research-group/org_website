@@ -55,10 +55,6 @@ $(SITE_TARBALL): $(STATIC_DEPS) $(SITE_SCRIPTS) node_modules | dist
 add_meeting:
 	@python3 bin/add_meeting
 
-.PHONY: add_missing_entities
-add_missing_entities: graph.ttl
-	bin/missing_entities
-
 .PHONY: check
 check: graph.ttl
 	shacl v -s shape.ttl -d $< --text
