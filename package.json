@@ -28,6 +28,7 @@
     "org-n3-utils": "^2.0.1",
     "pretty": "^2.0.0",
     "ramda": "^0.25.0",
+    "shacl-content-mapper": "file:../shacl-content-mapper/mapper",
     "tar-stream": "^1.5.4"
   },
   "devDependencies": {

@@ -10,5 +10,8 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
   },
-  "include": ["src/*.ts"]
+  "include": ["src/*.ts"],
+  "contentMappers": [
+    { "package": "shacl-content-mapper", "extensions": [".shapes.ttl"] }
+  ]
 }
