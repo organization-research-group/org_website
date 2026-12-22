@@ -351,6 +351,18 @@
     ) ;
     bibo:isbn13 "978-3-658-14679-5", "978-3-658-14681-8" .
 
+:volume:Kirkwood2022
+    a bibo:Book ;
+    dc:title "Endless Intervals: Cinema, Psychology, and Semiotechnics around 1900" ;
+    bibo:shortTitle "Endless Intervals" ;
+    dc:creator :person:KirkwoodJ ;
+    bibo:authorList (
+        :person:KirkwoodJ
+    ) ;
+    dc:date "2022" ;
+    dc:publisher :publisher:UMP ;
+    bibo:isbn13 "9781517912543", "9781517912536" .
+
 :volume:Kuiken2026
     a bibo:Book ;
     owl:sameAs <https://doi.org/10.1007/978-3-032-11631-4> ;

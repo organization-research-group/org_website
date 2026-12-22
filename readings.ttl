@@ -2516,44 +2516,28 @@
 
 :reading:Kirkwood2022intro
     a :Reading, bibo:BookSection ;
+    owl:sameAs <https://doi.org/10.5749/9781452968094-001> ;
     dc:title "Introduction: Signifying Nothings" ;
     bibo:shortTitle "Introduction" ;
     dc:creator :person:KirkwoodJ ;
     bibo:authorList (
         :person:KirkwoodJ
     ) ;
-    dc:isPartOf [
-        a bibo:Book ;
-        dc:title "Endless Intervals: Cinema, Psychology, and Semiotechnics around 1900" ;
-        bibo:shortTitle "Endless Intervals" ;
-        dc:creator :person:KirkwoodJ ;
-        bibo:authorList (
-            :person:KirkwoodJ
-        ) ;
-        dc:date "2022" ;
-        dc:publisher :publisher:UMP ;
-        bibo:isbn13 "9781517912543", "9781517912536"
-    ] .
+    dc:isPartOf :volume:Kirkwood2022 ;
+    bibo:pages "1-20" ;
+    bibo:doi "10.5749/9781452968094-001" .
 
 :reading:Kirkwood2022ch5
     a :Reading, bibo:BookSection ;
+    owl:sameAs <https://doi.org/10.5749/9781452968094-006> ;
     dc:title "The Cinema of Afflictions" ;
     dc:creator :person:KirkwoodJ ;
     bibo:authorList (
         :person:KirkwoodJ
     ) ;
-    dc:isPartOf [
-        a bibo:Book ;
-        dc:title "Endless Intervals: Cinema, Psychology, and Semiotechnics around 1900" ;
-        bibo:shortTitle "Endless Intervals" ;
-        dc:creator :person:KirkwoodJ ;
-        bibo:authorList (
-            :person:KirkwoodJ
-        ) ;
-        dc:date "2022" ;
-        dc:publisher :publisher:UMP ;
-        bibo:isbn13 "9781517912543", "9781517912536"
-    ] .
+    dc:isPartOf :volume:Kirkwood2022 ;
+    bibo:pages "135-168" ;
+    bibo:doi "10.5749/9781452968094-006" .
 
 :reading:Koch2018
     a :Reading, bibo:BookSection ;
