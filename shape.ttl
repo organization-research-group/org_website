@@ -29,20 +29,27 @@
     sh:class org:Meeting ;
     sh:property [
         sh:path lode:involved ;
-        sh:or (
-            :AcademicArticleShape
-            :BookShape
-            :BookSectionShape
-            :ConferencePaperShape
-            :LectureShape
-            :ReportShape
-            :PersonShape
-        )
+        sh:or ( :ReadingShape :PersonShape )
     ] ;
     sh:ignoredProperties ( rdf:type skos:editorialNote lode:atTime org:schedule org:postedLinks ) ;
     sh:closed true .
 
 #-- Shapes for types of readings
+
+# Whatever ORG can read. A new kind of reading is added here.
+:ReadingShape
+    a sh:NodeShape ;
+    rdfs:label "Reading" ;
+    sh:targetClass org:Reading ;
+    sh:class org:Reading ;
+    sh:or (
+        :AcademicArticleShape
+        :BookShape
+        :BookSectionShape
+        :ConferencePaperShape
+        :LectureShape
+        :ReportShape
+    ) .
 
 :AcademicArticleShape
     a sh:NodeShape ;
