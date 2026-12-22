@@ -68,4 +68,4 @@ lint: node_modules
 
 .PHONY: check_graph
 check_graph: graph.ttl
-	shacl v -s shape.ttl -d $< --text
+	shacl v -s org.shapes.ttl -d $< --text

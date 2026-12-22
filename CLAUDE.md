@@ -43,7 +43,7 @@ make add_meeting           # Interactive Python script to add a new meeting
 - `people.ttl`, `journals.ttl`, `conferences.ttl`, `publishers.ttl`,
   `volumes.ttl`, `proceedings.ttl` - Entity definitions
 - `graph.ttl` - Generated merged graph from all individual TTL files
-- `shape.ttl` - SHACL validation shapes
+- `org.shapes.ttl` - SHACL validation shapes
 
 **Processing Pipeline:** `src/` directory
 
