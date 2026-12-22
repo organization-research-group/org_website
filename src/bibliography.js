@@ -2,10 +2,12 @@
 
 const N3 = require('n3')
     , R = require('ramda')
-    , Cite = require('citation-js')
+    , { Cite } = require('@citation-js/core')
     , { DateParser } = require('citeproc')
     , { rdfListToArray, findOne } = require('org-n3-utils')
     , { expandNS, isType, getDCContainer, getFirstObjectLiteral } = require('./rdf')
+
+require('@citation-js/plugin-csl')
 
 const bibRDFTypes = {
   'bibo:BookSection': cslConverter(bookSection),
@@ -30,10 +32,10 @@ exports.generate = function getBibEntries(store) {
         throw e;
       }
 
-      const html = new Cite(csl).get({
-        type: 'html',
+      const html = new Cite(csl).format('bibliography', {
+        format: 'html',
         lang: 'en-US',
-        style: 'citation-apa',
+        template: 'apa',
       })
 
       items[$bibItem.id] = { html, csl }
@@ -60,7 +62,7 @@ function bookSection(store, uri) {
     fields: {
       title: [$chapter, 'dc:title'],
       page: [$chapter, 'bibo:pages'],
-      URI: [$chapter, 'bibo:uri'],
+      URL: [$chapter, 'bibo:uri'],
       DOI: [[$chapter, 'bibo:doi'], [$book, 'bibo:doi']],
       author: [$chapter, 'bibo:authorList'],
       'container-title': [$book, 'dc:title'],
@@ -81,7 +83,7 @@ function lecture(store, uri) {
     dateFields: ['event-date', 'issued'],
     fields: {
       title: [$lecture, 'dc:title'],
-      URI: [$lecture, 'bibo:uri'],
+      URL: [$lecture, 'bibo:uri'],
       DOI: [$lecture, 'bibo:doi'],
       author: [$lecture, 'bibo:authorList'],
       medium: [$lecture, 'dc:format'],
@@ -105,7 +107,7 @@ function academicArticle(store, uri) {
     fields: {
       title: [$article, 'dc:title'],
       page: [$article, 'bibo:pages'],
-      URI: [$article, 'bibo:uri'],
+      URL: [$article, 'bibo:uri'],
       DOI: [$article, 'bibo:doi'],
       author: [$article, 'bibo:authorList'],
       'container-title': [$journal, 'dc:title'],
@@ -132,7 +134,7 @@ function book(store, uri) {
     fields: {
       title: [$book, 'dc:title'],
       page: [$book, 'bibo:pages'],
-      URI: [$book, 'bibo:uri'],
+      URL: [$book, 'bibo:uri'],
       DOI: [$book, 'bibo:doi'],
       author: [$book, 'bibo:authorList'],
       editor: [$book, 'bibo:editorList'],
@@ -145,7 +147,6 @@ function book(store, uri) {
 
 function conferencePaper(store, uri) {
   const $paper = uri
-      , $conference = findOne(store, $paper, expandNS('bibo:presentedAt'), null).object
       , $proceedings = findOne(store, $paper, expandNS('bibo:reproducedIn'), null).object
       , $publisher = findOne(store, $proceedings, expandNS('dc:publisher'), null).object
 
@@ -156,12 +157,10 @@ function conferencePaper(store, uri) {
     fields: {
       title: [$paper, 'dc:title'],
       'container-title': [$proceedings, 'dc:title'],
-      'collection-title': [$conference, 'dc:title'],
-      'event-place': [$conference, 'address:localityName'],
       publisher: [$publisher, 'foaf:name'],
       'publisher-place': [$publisher, 'address:localityName'],
       page: [$paper, 'bibo:pages'],
-      URI: [$paper, 'bibo:uri'],
+      URL: [$paper, 'bibo:uri'],
       DOI: [$paper, 'bibo:doi'],
       author: [$paper, 'bibo:authorList'],
       issued: [$proceedings, 'dc:date'],
@@ -179,7 +178,7 @@ function report(store, uri) {
     dateFields: ['issued'],
     fields: {
       title: [$report, 'dc:title'],
-      URI: [$report, 'bibo:uri'],
+      URL: [$report, 'bibo:uri'],
       DOI: [$report, 'bibo:doi'],
       author: [$report, 'bibo:authorList'],
       issued: [$report, 'dc:date'],

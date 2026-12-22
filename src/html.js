@@ -61,29 +61,13 @@ function renderMeeting({ store, bibliography, entities }) {
 
       if (bibItem) {
         // Trim start and end tags of bibliography
-        let {
-          html,
-          csl: { URI },
-        } = bibItem;
+        const html = bibItem.html.split("\n").slice(1, -1).join("\n");
 
-        html = html.split("\n").slice(1, -1).join("\n");
-
-        // Make DOI links clickable
-        html = html.replace(
-          /(https:\/\/doi.org\/(.*?))<\/div>/,
-          (_, url, doi) =>
-            `<a href="${url}">doi:${doi.replace(/(\W)+/g, "<wbr>$1</wbr>")}</a></div>`,
+        // Make the address at the end clickable
+        ret = html.replace(
+          /(https?:\/\/\S+)<\/div>/,
+          '<a href="$1">$1</a></div>',
         );
-
-        // Add "Retrieved from" URL if available and there is no link in the citation
-        if (URI && !html.includes('<a href=')) {
-          const period = /[.!?](<\/\w+>)*<\/div>$/.test(html) ? '' : '.';
-          html =
-            html.slice(0, -6) +
-            `${period} Retrieved from <a href="${URI}">${URI}</a>.</div>`;
-        }
-
-        ret = html;
       } else {
         const description = getFirstObjectLiteral(
           store,
