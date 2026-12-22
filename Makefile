@@ -56,11 +56,15 @@ add_meeting:
 	@python3 bin/add_meeting
 
 .PHONY: check
-check: check_types check_graph
+check: check_types lint check_graph
 
 .PHONY: check_types
 check_types: node_modules
 	node_modules/.bin/tsc
+
+.PHONY: lint
+lint: node_modules
+	node_modules/.bin/eslint .
 
 .PHONY: check_graph
 check_graph: graph.ttl

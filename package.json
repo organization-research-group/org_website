@@ -31,13 +31,18 @@
     "tar-stream": "^1.5.4"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^5.10.0",
     "@types/d3-time-format": "^2.3.4",
     "@types/hyperscript": "^0.0.7",
     "@types/n3": "^1.26.6",
     "@types/node": "^22.0.0",
     "@types/pretty": "^2.0.3",
     "@types/tar-stream": "^1.6.7",
-    "typescript": "^7.1.2"
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "eslint": "^10.17.0",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "^8.77.0"
   },
   "overrides": {
     "org-n3-utils": {
