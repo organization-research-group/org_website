@@ -45,7 +45,7 @@ node_modules: package.json
 	npm ci
 
 $(SITE_TARBALL): $(STATIC_DEPS) $(SITE_SCRIPTS) node_modules | dist
-	node . > $@ || rm $@
+	node . > $@
 	$(TAR) --owner=0 --group=0 -r -f $@ $(STATIC_DEPS)
 
 
