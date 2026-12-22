@@ -22,10 +22,15 @@
     "html2hscript": "^1.0.6",
     "hyperscript": "^2.0.2",
     "lov-ns": "^1.1.1",
-    "n3": "^1.5.0",
+    "n3": "^2.13.12",
     "org-n3-utils": "^2.0.1",
     "pretty": "^2.0.0",
     "ramda": "^0.25.0",
     "tar-stream": "^1.5.4"
+  },
+  "overrides": {
+    "org-n3-utils": {
+      "n3": "$n3"
+    }
   }
 }
