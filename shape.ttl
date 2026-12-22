@@ -48,11 +48,12 @@
         :Title ,
         :ShortTitle ,
         :Author ,
+        :AuthorList ,
         :InJournalIssue ,
         :PageRange ,
         :URI ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type ) ;
     sh:closed true .
 
 :ArticleShape
@@ -65,10 +66,11 @@
         :ShortTitle ,
         :Datestring ,
         :Author ,
+        :AuthorList ,
         :Issuer ,
         :URI ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type ) ;
     sh:closed true .
 
 :BookShape
@@ -81,7 +83,9 @@
         :ShortTitle ,
         :Edition ,
         :Author ,
+        :AuthorList ,
         :Editor ,
+        :EditorList ,
         :Translator ,
         :Datestring ,
         :Publisher ,
@@ -89,7 +93,7 @@
         :ISBN13 ,
         :URI ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type ) ;
     sh:closed true .
 
 :BookSectionShape
@@ -101,11 +105,12 @@
         :Title ,
         :ShortTitle ,
         :Author ,
+        :AuthorList ,
         :Translator ,
         :PageRange ,
         :InBook ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type ) ;
     sh:closed true .
 
 :ConferencePaperShape
@@ -117,11 +122,12 @@
         :Title ,
         :ShortTitle ,
         :Author ,
+        :AuthorList ,
         :PageRange ,
         :InProceedings ,
         :PresentedAt ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type ) ;
     sh:closed true .
 
 :LectureShape
@@ -133,11 +139,12 @@
         :Title ,
         :ShortTitle ,
         :Author ,
+        :AuthorList ,
         :Created ,
         :Issued ,
         :Format ,
         :URI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type ) ;
     sh:closed true .
 
 #-- Auxiliary node shapes
@@ -164,13 +171,14 @@
         :ShortTitle ,
         :Edition ,
         :Editor ,
+        :EditorList ,
         :Datestring ,
         :Publisher ,
         :ISBN10 ,
         :ISBN13 ,
         :URI ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type ) ;
     sh:closed true .
 
 :JournalShape
@@ -193,10 +201,11 @@
         :Datestring ,
         :InJournal ,
         :Editor ,
+        :EditorList ,
         :Issue ,
         :URI ,
         :Volume ;
-    sh:ignoredProperties ( rdf:type bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type ) ;
     sh:closed true .
 
 :PersonShape
@@ -223,12 +232,13 @@
         :Title ,
         :Datestring ,
         :Editor ,
+        :EditorList ,
         :DOI ,
         :ISBN10 ,
         :ISBN13 ,
         :URI ,
         :Publisher ;
-    sh:ignoredProperties ( rdf:type bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type ) ;
     sh:closed true .
 
 :PublisherShape
@@ -249,6 +259,16 @@
     sh:name "author" ;
     sh:node :PersonShape ;
     sh:nodeKind sh:IRI .
+
+:AuthorList
+    sh:path bibo:authorList ;
+    sh:name "author list" ;
+    sh:maxCount 1 ;
+    sh:property [
+        sh:path ( [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+        sh:minCount 1 ;
+        sh:node :PersonShape
+    ] .
 
 :Created
     sh:path dc:created ;
@@ -280,6 +300,16 @@
     sh:optional true ;
     sh:node :PersonShape ;
     sh:nodeKind sh:IRI .
+
+:EditorList
+    sh:path bibo:editorList ;
+    sh:name "editor list" ;
+    sh:maxCount 1 ;
+    sh:property [
+        sh:path ( [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+        sh:minCount 1 ;
+        sh:node :PersonShape
+    ] .
 
 :Format
     sh:path dc:format ;
@@ -476,62 +506,21 @@
     sh:nodeKind sh:IRI .
 
 
-#-- SPARQL constraints
+#-- Lists
 
+# The list gives the order of the people that dc:creator or bibo:editor names.
 :AuthorListMatchShape
     a sh:NodeShape ;
-    sh:targetClass org:Reading ;
-    :unorderedPredicate dc:creator ;
-    :listPredicate bibo:authorList .
+    sh:targetSubjectsOf dc:creator , bibo:authorList ;
+    sh:property [
+        sh:path ( bibo:authorList [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+        sh:equals dc:creator
+    ] .
 
 :EditorListMatchShape
     a sh:NodeShape ;
-    sh:targetClass org:Reading ;
-    :unorderedPredicate bibo:editor ;
-    :listPredicate bibo:editorList .
-
-:ListMatchConstraintComponent
-	a sh:ConstraintComponent ;
-	rdfs:label "List exact match constraint component" ;
-	sh:parameter [
-		sh:path :unorderedPredicate ;
-		sh:name "unordered predicate" ;
-		sh:description "Unordered object predicate" ;
-	] ;
-	sh:parameter [
-		sh:path :listPredicate ;
-		sh:name "ordered list predicate" ;
-		sh:description "Ordered list predicate" ;
-	] ;
-	sh:labelTemplate "Unordered predicates and list must be an exact match between {?listPredicate} and {?unorderedPredicate}" ;
-	sh:nodeValidator
-        [
-            a sh:SPARQLSelectValidator ;
-            sh:prefixes [
-                sh:declare [
-                    sh:prefix "rdf" ;
-                    sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI
-                ]
-            ] ;
-            sh:message "{?missing} is not in both {?listPredicate} and {?unorderedPredicate}" ;
-            sh:select """
-SELECT ?missing ?listPredicate ?unorderedPredicate
-WHERE {
-    {
-        $this $listPredicate ?head .
-        ?head rdf:rest*/rdf:first ?missing
-        MINUS {
-            $this $unorderedPredicate ?missing
-        }
-    }
-    UNION
-    {
-        $this $unorderedPredicate ?missing
-        MINUS {
-            $this $listPredicate ?head .
-            ?head rdf:rest*/rdf:first ?missing
-        }
-    }
-}
-"""
-        ] .
+    sh:targetSubjectsOf bibo:editor , bibo:editorList ;
+    sh:property [
+        sh:path ( bibo:editorList [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+        sh:equals bibo:editor
+    ] .

@@ -5186,6 +5186,7 @@
         a bibo:Issue ;
         dc:date "2014/01/01" ;
         dc:isPartOf :journal:AdvancingDigitalHumanities ;
+        bibo:editor :person:ArthurP, :person:BodeK ;
         bibo:editorList (
             :person:ArthurP
             :person:BodeK
