@@ -686,7 +686,7 @@
 
 :reading:Bricken2023
     a :Reading , bibo:AcademicArticle ;
-    dc:title "Towards monosemanticity: decomposing language models with dictionary learnin" ;
+    dc:title "Towards monosemanticity: decomposing language models with dictionary learning" ;
     bibo:shortTitle "Towards monosemanticity" ;
     dc:creator :person:BrickenT , :person:TempletonA , :person:BatsonJ , :person:ChenB , :person:JermynA ;
     bibo:authorList (
@@ -784,7 +784,7 @@
 
 :reading:Buneman2008
     a :Reading, :ConferencePaper ;
-    owl:sameAs <http://doi.org/10.1215/17432197-2795741> ;
+    owl:sameAs <http://doi.org/10.1145/1376916.1376918> ;
     dc:title "Curated databases" ;
     dc:creator :person:BunemanP, :person:CheneyJ, :person:TanW, :person:VansummerenS ;
     bibo:authorList (
@@ -796,7 +796,7 @@
     bibo:reproducedIn :proceedings:PODS08 ;
     bibo:presentedAt :conference:PODS08 ;
     bibo:pages "1-12" ;
-    bibo:doi "10.1215/17432197-2795741" .
+    bibo:doi "10.1145/1376916.1376918" .
 
 :reading:Button1994
     a :Reading, bibo:AcademicArticle ;
@@ -2249,7 +2249,7 @@
     dc:publisher :publisher:UMP ;
     bibo:isbn13 "978-1-4529-4993-2" ;
     bibo:uri "https://muse.jhu.edu/book/45372" ;
-    bibo:doi "10.5749/minnesota/9780816695515.001.0001" .
+    bibo:doi "10.5749/minnesota/9780816698905.001.0001" .
 
 :reading:Hui2019ch4
     a :Reading, bibo:BookSection ;
@@ -3328,7 +3328,7 @@
     dc:isPartOf [
         a bibo:Issue ;
         dc:date "Mar/June 2019" ;
-        dc:isPartOf :journal:NLR ;
+        dc:isPartOf :journal:NewLeftReview ;
         bibo:issue "116/117"
     ] ;
     bibo:uri "https://newleftreview.org/issues/II116/articles/evgeny-morozov-digital-socialism" .
@@ -4002,20 +4002,8 @@
     bibo:authorList (
         :person:RibesD
     ) ;
-    bibo:reproducedIn [
-        a bibo:Proceedings ;
-        dc:title "Proceedings of the 2017 ACM Conference on Computer Supported Cooperative Work and Social Computing" ;
-        dc:date "2017" ;
-        dc:publisher :publisher:ACM ;
-        bibo:isbn13 "978-1-4503-4335-0"
-    ] ;
-    bibo:presentedAt [
-        a bibo:Conference ;
-        dc:title "Computer Supported Cooperative Work and Social Computing (CSCW ’17)" ;
-        address:localityName "Portland, OR" ;
-        dc:date "February 25–March 1, 2017" ;
-        foaf:homepage <http://cscw.acm.org/2017/>
-    ] ;
+    bibo:reproducedIn :proceedings:CSCW2017 ;
+    bibo:presentedAt :conference:CSCW2017 ;
     bibo:doi "10.1145/2998181.2998344" .
 
 :reading:Ribes2019
@@ -4395,10 +4383,10 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1145/3649468> ;
     dc:title "Envisioning Information Access Systems: What Makes for Good Tools and a Healthy Web?" ;
-    dc:creator :person:ShahC, :person:BenderEM ;
+    dc:creator :person:ShahC, :person:BenderE ;
     bibo:authorList (
         :person:ShahC
-        :person:BenderEM
+        :person:BenderE
     ) ;
     dc:isPartOf [
         a bibo:Issue ;
@@ -5534,16 +5522,9 @@
         dc:title "2016 IEEE International Symposium on Ethics in Engineering, Science, and Technology (ETHICS 2016)" ;
         dc:date "May 2016" ;
         dc:publisher :publisher:IEEE ;
-        bibo:isbn13 "9781509023189" ;
-        bibo:doi "10.1109/ETHICS.2016.7560055"
+        bibo:isbn13 "9781509023189"
     ] ;
-    bibo:presentedAt [
-        a bibo:Conference ;
-        dc:title "IEEE International Symposium on Ethics in Engineering, Science, and Technology, ETHICS 2016" ;
-        address:localityName "Vancouver, BC" ;
-        dc:date "13-14 May 2016" ;
-        foaf:homepage <http://sites.ieee.org/ethics-conference/>
-    ] ;
+    bibo:presentedAt :conference:ETHICS2016 ;
     bibo:doi "10.1109/ETHICS.2016.7560055" .
 
 :reading:Wobbrock2009

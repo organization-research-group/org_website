@@ -310,7 +310,7 @@
     a bibo:Book ;
     dc:title "Recursivity and Contingency" ;
     dc:date "2019" ;
-    dc:publisher :publisher:RL ;
+    dc:publisher :publisher:RowmanLittlefield ;
     dc:creator :person:HuiY ;
     bibo:authorList (
         :person:HuiY

@@ -432,12 +432,6 @@
     foaf:homepage <http://www.theminnesotareview.org> ;
     bibo:issn "0026-5667, 2157-4189" .
 
-:journal:NLR
-    a bibo:Journal ;
-    dc:title "New Left Review" ;
-    foaf:homepage <https://newleftreview.org/> ;
-    bibo:issn "0028-6060" .
-
 :journal:NatureHumanBehavior
     a bibo:Journal ;
     dc:title "Nature Human Behavior" ;

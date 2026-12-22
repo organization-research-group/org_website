@@ -218,11 +218,6 @@
     foaf:name "Psychology Press" ;
     address:localityName "New York" .
 
-:publisher:RL
-    a :Publisher ;
-    foaf:name "Rowman & Littlefield" ;
-    address:localityName "London" .
-
 :publisher:RSL
     a :Publisher ;
     foaf:name "Royal School of Librarianship" ;

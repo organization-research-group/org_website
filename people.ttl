@@ -262,12 +262,6 @@
     foaf:surname "Bender" ;
     foaf:workInfoHomepage <https://faculty.washington.edu/ebender/> .
 
-:person:BenderEM
-    a foaf:Person ;
-    foaf:givenname "Emily M." ;
-    foaf:surname "Bender" ;
-    foaf:homepage <https://faculty.washington.edu/ebender/> .
-
 :person:BenfordS
     a foaf:Person ;
     owl:sameAs viaf:21245837 ;
