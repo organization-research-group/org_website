@@ -109,6 +109,7 @@ function report(report: ReportShape): CSL {
   return {
     ...common(report),
     type: 'report',
+    publisher: report.issuer?.name,
     URL: report.uri,
     DOI: report.doi[0],
     issued: { raw: report.date },
