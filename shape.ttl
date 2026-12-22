@@ -36,6 +36,7 @@
 :MeetingShape
     a sh:NodeShape ;
     rdfs:label "ORG meeting" ;
+    rdfs:comment "Some entries mark dates when the group didn't meet." ;
     sh:targetClass org:Meeting ;
     sh:class org:Meeting ;
     sh:property [
@@ -78,6 +79,7 @@
     ] ;
     sh:property [
         sh:path lode:involved ;
+        sh:description "The set of readings on the schedule. Use org:schedule for notes and reading order." ;
         sh:node :ReadingShape
     ] ;
     # The path to the date is not a predicate of the meeting, so sh:closed does not count it.
@@ -90,6 +92,7 @@
     rdfs:label "Note in a schedule" ;
     sh:property [
         sh:path dc:description ;
+        sh:description "Schedule notes may contain HTML." ;
         sh:minCount 1 ;
         sh:maxCount 1 ;
         sh:datatype xsd:string
@@ -115,6 +118,7 @@
 :AcademicArticleShape
     a sh:NodeShape ;
     rdfs:label "Academic article" ;
+    rdfs:comment "The publication date belongs to the journal issue." ;
     sh:targetClass bibo:AcademicArticle ;
     sh:class bibo:AcademicArticle ;
     sh:property
@@ -159,6 +163,7 @@
 :BookSectionShape
     a sh:NodeShape ;
     rdfs:label "Book section" ;
+    rdfs:comment "The publication date, editors and publisher belong to the book." ;
     sh:targetClass bibo:BookSection ;
     sh:class bibo:BookSection ;
     sh:property
@@ -178,6 +183,7 @@
 :ConferencePaperShape
     a sh:NodeShape ;
     rdfs:label "Conference paper" ;
+    rdfs:comment "The publication date belongs to the proceedings. The conference has its own dates." ;
     sh:targetClass org:ConferencePaper ;
     sh:class org:ConferencePaper ;
     sh:property
@@ -235,6 +241,7 @@
 :ConferenceShape
     a sh:NodeShape ;
     rdfs:label "Conference shape" ;
+    rdfs:comment "Each edition of a conference has its own entry." ;
     sh:targetClass bibo:Conference ;
     sh:class bibo:Conference ;
     sh:property
@@ -270,6 +277,7 @@
 :JournalShape
     a sh:NodeShape ;
     rdfs:label "A journal, with published volumes and issues" ;
+    rdfs:comment "Includes preprint servers such as arXiv." ;
     sh:targetClass bibo:Journal ;
     sh:class bibo:Journal ;
     sh:property
@@ -348,12 +356,14 @@
 :Author
     sh:path dc:creator ;
     sh:name "author" ;
+    sh:description "Use bibo:authorList for citation order." ;
     sh:node :PersonShape ;
     sh:nodeKind sh:IRI .
 
 :AuthorList
     sh:path bibo:authorList ;
     sh:name "author list" ;
+    sh:description "The same authors as dc:creator, in citation order." ;
     sh:maxCount 1 ;
     sh:property [
         sh:path ( [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
@@ -369,12 +379,14 @@
 :Created
     sh:path dc:created ;
     sh:name "creation date" ;
+    sh:description "When the lecture was delivered." ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
 :Datestring
     sh:path dc:date ;
     sh:name "date" ;
+    sh:description "Dates can include seasons (Spring 2004) and ranges (July 5–10, 2020)." ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
@@ -393,12 +405,14 @@
 :Editor
     sh:path bibo:editor ;
     sh:name "editor" ;
+    sh:description "Use bibo:editorList for citation order." ;
     sh:node :PersonShape ;
     sh:nodeKind sh:IRI .
 
 :EditorList
     sh:path bibo:editorList ;
     sh:name "editor list" ;
+    sh:description "The same editors as bibo:editor, in citation order." ;
     sh:maxCount 1 ;
     sh:property [
         sh:path ( [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
@@ -481,6 +495,7 @@
 :Issued
     sh:path dc:issued ;
     sh:name "issued date" ;
+    sh:description "When the lecture was published." ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
@@ -542,6 +557,7 @@
 :SameAs
     sh:path owl:sameAs ;
     sh:name "same as" ;
+    sh:description "People usually link to ORCID, VIAF, Wikidata or DBLP. Works usually link to a DOI or a WorldCat record." ;
     sh:nodeKind sh:IRI .
 
 :ShortTitle
@@ -565,6 +581,7 @@
 :Surname
     sh:path foaf:surname ;
     sh:name "surname" ;
+    sh:description "If someone goes by a single name, put it here and omit foaf:givenname." ;
     sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
