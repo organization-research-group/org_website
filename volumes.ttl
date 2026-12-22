@@ -20,7 +20,6 @@
     dc:title "Handbook of the Philosophy of Science. Volume 8: Philosophy of Information" ;
     dc:date "2008" ;
     dc:publisher :publisher:Elsevier ;
-    bibo:editor :person:AdriaansP, :person:VanBenthemJ ;
     bibo:editorList (
         :person:AdriaansP
         :person:VanBenthemJ
@@ -34,7 +33,6 @@
   dc:title "New Ways of Analyzing Variation in English" ;
   dc:date "1973" ;
   dc:publisher :publisher:GUP ;
-  bibo:editor :person:BaileyCJ , :person:ShuyR ;
   bibo:editorList (
     :person:BaileyCJ
     :person:ShuyR
@@ -46,7 +44,6 @@
     dc:title "The Edinburgh Companion to Gilbert Simondon" ;
     dc:date "2025" ;
     dc:publisher :publisher:EdinburghUP ;
-    bibo:editor :person:BardinA, :person:FerrariM, :person:NonyA, :person:TentiG ;
     bibo:editorList (
         :person:BardinA
         :person:FerrariM
@@ -62,7 +59,6 @@
     dc:title "Art Worlds" ;
     dc:date "1982" ;
     dc:publisher :publisher:UCalP ;
-    dc:creator :person:BeckerH ;
     bibo:authorList (
         :person:BeckerH
     ) ;
@@ -73,7 +69,6 @@
     dc:title "Cultural Heritage Infrastructures in Digital Humanities" ;
     dc:date "2017" ;
     dc:publisher :publisher:Routledge ;
-    bibo:editor :person:BenardouA, :person:ChampionE, :person:DallasC, :person:HughesL ;
     bibo:editorList (
         :person:BenardouA
         :person:ChampionE
@@ -89,7 +84,6 @@
     dc:title "Creative Evolution" ;
     dc:date "2023" ;
     dc:publisher :publisher:Routledge ;
-    dc:creator :person:BergsonH ;
     bibo:authorList (
         :person:BergsonH
     ) ;
@@ -102,7 +96,6 @@
     dc:title "Non-knowledge digital cultures" ;
     dc:date "2018" ;
     dc:publisher :publisher:meson ;
-    bibo:editor :person:BodenM, :person:KochM, :person:LeekerM ;
     bibo:editorList (
         :person:BodenM
         :person:KochM
@@ -113,7 +106,6 @@
     a bibo:EditedBook ;
     owl:sameAs <http://doi.org/10.1007/978-3-030-84343-4> ;
     dc:title "Educational perspectives on mediality and subjectivation" ;
-    bibo:editor :person:BettingerP ;
     bibo:editorList (
         :person:BettingerP
     ) ;
@@ -126,7 +118,6 @@
     dc:title "The Philosophy of Artificial Life" ;
     dc:date "1996" ;
     dc:publisher :publisher:OUP ;
-    bibo:editor :person:BodenM ;
     bibo:editorList (
         :person:BodenM
     ) .
@@ -136,7 +127,6 @@
     dc:title "Studies in computer supported cooperative work" ;
     dc:date "1991" ;
     dc:publisher :publisher:NorthHollandPublishingCo ;
-    bibo:editor :person:BowersM, :person:BenfordS ;
     bibo:editorList (
         :person:BowersM
         :person:BenfordS
@@ -148,7 +138,6 @@
     dc:title "Social science, technical systems, and cooperative work: beyond the great divide" ;
     dc:date "1997" ;
     dc:publisher :publisher:LEA ;
-    bibo:editor :person:BowkerG, :person:StarS, :person:TurnerW, :person:GasserL ;
     bibo:editorList (
         :person:BowkerG
         :person:StarS
@@ -162,7 +151,6 @@
     dc:date "2015" ;
     dc:publisher :publisher:MIT ;
     dc:title "Boundary objects and beyond: working with Leigh Star" ;
-    bibo:editor :person:BowkerG, :person:TimmermansS, :person:ClarkeA, :person:BalkaE ;
     bibo:editorList (
         :person:BowkerG
         :person:TimmermansS
@@ -176,7 +164,6 @@
     dc:date "2004" ;
     dc:title "When Music Resists Meaning: The Major Writings of Herbert Brün" ;
     dc:publisher :publisher:WUP ;
-    bibo:editor :person:ChandraA ;
     bibo:editorList (
         :person:ChandraA
     ) .
@@ -187,7 +174,6 @@
     dc:title "Scenes of Attention" ;
     dc:date "2023" ;
     dc:publisher :publisher:ColumbiaUP ;
-    bibo:editor :person:BurnettDG , :person:SmithJEH ;
     bibo:editorList (
         :person:BurnettDG
         :person:SmithJEH
@@ -201,7 +187,6 @@
     dc:title "Scale: Discourse and Dimensions of Social Life" ;
     dc:date "2016" ;
     dc:publisher :publisher:UCalP ;
-    bibo:editor :person:CarrES, :person:LempertM ;
     bibo:editorList (
         :person:CarrES
         :person:LempertM
@@ -214,7 +199,6 @@
     dc:title "Science in the context of application: Methodological change, conceptual transformation, cultural reorientation" ;
     dc:date "2011" ;
     dc:publisher :publisher:Springer ;
-    bibo:editor :person:CarrierM, :person:NordmannA ;
     bibo:editorList (
         :person:CarrierM
         :person:NordmannA
@@ -226,7 +210,6 @@
     dc:date "2002" ;
     dc:title "Philosophy of Mental Representation" ;
     dc:publisher :publisher:OUP ;
-    bibo:editor :person:ClapinH ;
     bibo:editorList (
         :person:ClapinH
     ) .
@@ -239,7 +222,6 @@
     dc:date "2009" ;
     dc:title "Emergence and Embodiment: New Essays on Second-Order Systems Theory" ;
     dc:publisher :publisher:DUP ;
-    bibo:editor :person:ClarkeB, :person:HansenM ;
     bibo:editorList (
         :person:ClarkeB
         :person:HansenM
@@ -252,7 +234,6 @@
     bibo:shortTitle "Designs for the Pluriverse" ;
     dc:date "2018" ;
     dc:publisher :publisher:DUP ;
-    dc:creator :person:EscobarA ;
     bibo:authorList (
         :person:EscobarA
     ) .
@@ -260,7 +241,6 @@
 :volume:Garfinkel1986
     a bibo:EditedBook ;
     dc:title "Ethnomethodological studies of work" ;
-    bibo:editor :person:GarfinkelH ;
     bibo:editorList (
         :person:GarfinkelH
     ) ;
@@ -272,7 +252,6 @@
     dc:title "Directions in Sociolinguistics: The Ethnography of Communication" ;
     dc:date "1972" ;
     dc:publisher :publisher:HRW ;
-    bibo:editor :person:GumperzJ , :person:HymesD ;
     bibo:editorList (
         :person:GumperzJ
         :person:HymesD
@@ -284,7 +263,6 @@
     dc:title "Law, human agency and autonomic computing: the philosophy of law meets the philosophy of technology" ;
     dc:date "2011" ;
     dc:publisher :publisher:Routledge ;
-    bibo:editor :person:HildebrandtM, :person:RouvroyA ;
     bibo:editorList (
         :person:HildebrandtM
         :person:RouvroyA
@@ -296,7 +274,6 @@
     owl:sameAs <http://doi.org/10.1215/9781478013037> ;
     dc:title "Assembly codes: The logistics of media" ;
     bibo:shortTitle "Assembly codes" ;
-    bibo:editor :person:HockenberryM, :person:StarosielskiN, :person:ZiegerS ;
     bibo:editorList (
         :person:HockenberryM
         :person:StarosielskiN
@@ -311,7 +288,6 @@
     dc:title "Recursivity and Contingency" ;
     dc:date "2019" ;
     dc:publisher :publisher:RowmanLittlefield ;
-    dc:creator :person:HuiY ;
     bibo:authorList (
         :person:HuiY
     ) .
@@ -321,7 +297,6 @@
     dc:title "Cybernetics for the 21st Century Vol. 1: Epistemological Reconstruction" ;
     dc:date "2024" ;
     dc:publisher :publisher:Hanart ;
-    bibo:editor :person:HuiY ;
     bibo:editorList (
         :person:HuiY
     ) .
@@ -331,7 +306,6 @@
     dc:title "Deleuze and Ethics" ;
     dc:date "2011" ;
     dc:publisher :publisher:EdinburghUP ;
-    bibo:editor :person:JunN, :person:SmithD ;
     bibo:editorList (
         :person:JunN
         :person:SmithD
@@ -344,7 +318,6 @@
     dc:title "Information Cultures in the Digital Age" ;
     dc:date "2016" ;
     dc:publisher :publisher:SpringerFW ;
-    bibo:editor :person:KellyM, :person:BielbyJ ;
     bibo:editorList (
         :person:KellyM
         :person:BielbyJ
@@ -355,7 +328,6 @@
     a bibo:Book ;
     dc:title "Endless Intervals: Cinema, Psychology, and Semiotechnics around 1900" ;
     bibo:shortTitle "Endless Intervals" ;
-    dc:creator :person:KirkwoodJ ;
     bibo:authorList (
         :person:KirkwoodJ
     ) ;
@@ -370,7 +342,6 @@
     bibo:shortTitle "Rethinking Sensemaking" ;
     dc:date "2026" ;
     dc:publisher :publisher:Palgrave ;
-    dc:creator :person:KuikenB ;
     bibo:authorList (
         :person:KuikenB
     ) ;
@@ -382,7 +353,6 @@
     dc:title "Pragmatism Revisited" ;
     dc:date "2026" ;
     dc:publisher :publisher:CUP ;
-    bibo:editor :person:LaneR ;
     bibo:editorList (
         :person:LaneR
     ) .
@@ -393,7 +363,6 @@
     bibo:shortTitle "The study of information" ;
     dc:date "1983" ;
     dc:publisher :publisher:Wiley ;
-    bibo:editor :person:MachlupF, :person:MansfieldU ;
     bibo:editorList (
         :person:MachlupF
         :person:MansfieldU
@@ -405,7 +374,6 @@
     bibo:shortTitle "Engineers of Happy Land" ;
     dc:date "2002" ;
     dc:publisher :publisher:PUP ;
-    dc:creator :person:MrazekR ;
     bibo:authorList (
         :person:MrazekR
     ) ;
@@ -417,7 +385,6 @@
     bibo:shortTitle "The Mangle in Practice" ;
     dc:date "2008" ;
     dc:publisher :publisher:DUP ;
-    bibo:editor :person:PickeringA, :person:GuzikK ;
     bibo:editorList (
         :person:PickeringA
         :person:GuzikK
@@ -426,7 +393,6 @@
 :volume:Ruyer2023
     a bibo:Book ;
     dc:title "Cybernetics and the Origin of Information" ;
-    dc:creator :person:RuyerR ;
     bibo:authorList (
         :person:RuyerR
     ) ;
@@ -438,7 +404,6 @@
     dc:title "Ecologies of Knowledge: Work and Politics in Science and Technology" ;
     dc:date "1995" ;
     dc:publisher :publisher:SUNY ;
-    bibo:editor :person:StarS ;
     bibo:editorList (
         :person:StarS
     ) .
@@ -450,7 +415,6 @@
     dc:title "Kin: Thinking with Deborah Bird Rose" ;
     dc:publisher :publisher:DUP ;
     dc:date "2022" ;
-    bibo:editor :person:VanDoorenT, :person:ChrulewM ;
     bibo:editorList (
         :person:VanDoorenT
         :person:ChrulewM
@@ -462,7 +426,6 @@
     bibo:isbn13 "9780804751506" ;
     dc:date "2008" ;
     dc:title "Files: Law and Media Technology" ;
-    dc:creator :person:VismannC ;
     bibo:authorList (
         :person:VismannC
     ) ;
@@ -474,7 +437,6 @@
     dc:date "1968" ;
     dc:title "Purposive Systems" ;
     dc:publisher :publisher:Spartan ;
-    bibo:editor :person:VonFoersterH ;
     bibo:editorList (
         :person:VonFoersterH
     ) .
@@ -485,7 +447,6 @@
     dc:date "2002" ;
     dc:title "Understanding Systems: Conversations on Epistemology and Ethics" ;
     dc:publisher :publisher:Kluwer, :publisher:Plenum ;
-    dc:creator :person:VonFoersterH, :person:PoerksenB ;
     bibo:authorList (
         :person:VonFoersterH
         :person:PoerksenB
@@ -497,7 +458,6 @@
     dc:date "2010" ;
     dc:title "A forway into the worlds of Animals and Humans" ;
     dc:publisher :publisher:UMP ;
-    dc:creator :person:VonUexkull ;
     bibo:translator :person:ONeilJ ;
     bibo:authorList (
         :person:VonUexkull

@@ -54,7 +54,6 @@
     dc:title "Proceedings of the Second International Conference on Conceptions of Library and Information Science: Integration in Perspective" ;
     dc:date "1996" ;
     dc:publisher :publisher:RSL ;
-    bibo:editor :person:IngwersenP, :person:PorsN ;
     bibo:editorList (
         :person:IngwersenP
         :person:PorsN
@@ -72,7 +71,6 @@
     dc:title "Conceptual Basis of the Classification of Knowledge: Proceedings of the Ottawa Conference on the Conceptual Basis of the Classification of Knowledge" ;
     dc:date "1974" ;
     dc:publisher :publisher:Verlag ;
-    bibo:editor :person:WojciechowskiJ ;
     bibo:editorList (
         :person:WojciechowskiJ
     ) .

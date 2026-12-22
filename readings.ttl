@@ -27,7 +27,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1080/24701475.2017.1305836> ;
     dc:title "What and where is the Internet? (Re)defining Internet histories" ;
-    dc:creator :person:AbbateJ ;
     bibo:authorList (
         :person:AbbateJ
     ) ;
@@ -39,7 +38,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1109/MAHC.2015.68> ;
     dc:title "Toward a Hermeneutics of Data" ;
-    dc:creator :person:AckerA ;
     bibo:authorList (
         :person:AckerA
     ) ;
@@ -58,7 +56,6 @@
     owl:sameAs <http://doi.org/10.4324/9780203005057> ;
     dc:title "Artificial knowing: Gender and the thinking machine" ;
     bibo:shortTitle "Artificial knowing" ;
-    dc:creator :person:AdamA ;
     bibo:authorList (
         :person:AdamA
     ) ;
@@ -71,7 +68,6 @@
     owl:sameAs <http://doi.org/10.1080/01972243.1994.9960162> ;
     dc:title "Surveillance and capture: Two models of privacy" ;
     bibo:shortTitle "Surveillance and capture" ;
-    dc:creator :person:AgreP ;
     bibo:authorList (
         :person:AgreP
     ) ;
@@ -90,7 +86,6 @@
     owl:sameAs <http://doi.org/10.1007/BF01305840> ;
     dc:title "Accountability and discipline: A comment on Suchman and Winograd" ;
     bibo:shortTitle "Accountability and discipline" ;
-    dc:creator :person:AgreP ;
     bibo:authorList (
         :person:AgreP
     ) ;
@@ -102,7 +97,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/14614448251338277> ;
     dc:title "The conversational action test: detecting the artificial sociality of artificial intelligence" ;
-    dc:creator :person:AlbertS, :person:HousleyW, :person:SikvelandR, :person:StokoeE ;
     bibo:authorList (
         :person:AlbertS
         :person:HousleyW
@@ -123,7 +117,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1017/S0269889700002556> ;
     dc:title "Immanent  Truth" ;
-    dc:creator :person:AlcoffL ;
     bibo:authorList (
         :person:AlcoffL
     ) ;
@@ -142,7 +135,6 @@
     owl:sameAs <http://doi.org/10.1080/03085147.2015.1043793> ;
     dc:title "Life beyond big data: governing with little analytics" ;
     bibo:shortTitle "Life beyond big data" ;
-    dc:creator :person:AmooreL, :person:PiotukhV ;
     bibo:authorList (
         :person:AmooreL
         :person:PiotukhV
@@ -162,7 +154,6 @@
     owl:sameAs <https://doi.org/10.1215/9781478009276> ;
     dc:title "Cloud ethics: Algorithms and the attributes of ourselves and others" ;
     bibo:shortTitle "Cloud ethics" ;
-    dc:creator :person:AmooreL ;
     bibo:authorList (
         :person:AmooreL
     ) ;
@@ -174,7 +165,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1080/03085147.2025.2560177> ;
     dc:title "Politics of the prompt: Government in the age of generative AI" ;
-    dc:creator :person:AmooreL, :person:BennettSJ, :person:CampoloA, :person:JacobsenB, :person:RellaL ;
     bibo:authorList (
         :person:AmooreL
         :person:BennettSJ
@@ -196,7 +186,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1137/18M1183595> ;
     dc:title "The rankability of data" ;
-    dc:creator :person:AndersonP, :person:ChartierT, :person:LangvilleA ;
     bibo:authorList (
         :person:AndersonP
         :person:ChartierT
@@ -216,7 +205,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1007/s13347-018-0324-4> ;
     dc:title "Logic of subsumption, logic of invention: Marx, Marcuse, and Simondon" ;
-    dc:creator :person:AngusI ;
     bibo:authorList (
         :person:AngusI
     ) ;
@@ -234,7 +222,6 @@
     a :Reading, bibo:Book ;
     owl:sameAs <http://doi.org/10.1017/9781108593014> ;
     dc:title "Model Organisms" ;
-    dc:creator :person:AnkenyR, :person:LeonelliS ;
     bibo:authorList (
         :person:AnkenyR
         :person:LeonelliS
@@ -247,7 +234,6 @@
     a :Reading, bibo:Book ;
     skos:editorialNote "FIXME: reprint?" ;
     dc:title "Charles Peirce: From Pragmatism to Pragmaticism" ;
-    dc:creator :person:OttoApelK ;
     bibo:authorList (
         :person:OttoApelK
     ) ;
@@ -259,7 +245,6 @@
     a :Reading, bibo:AcademicArticle ;
     bibo:uri "http://computationalculture.net/learning-how-to-learn/" ;
     dc:title "Learning How to Learn: Abduction as the 'Missing Link' in Machine Learning" ;
-    dc:creator :person:ApprichC ;
     bibo:authorList (
         :person:ApprichC
     ) ;
@@ -276,7 +261,6 @@
     owl:sameAs <http://doi.org/10.1145/3313831.3376731> ;
     dc:title "To Write Code: The Cultural Fabrication of Programming Notation and Practice" ;
     bibo:shortTitle "To Write Code" ;
-    dc:creator :person:ArawjoI ;
     bibo:authorList (
         :person:ArawjoI
     ) ;
@@ -289,7 +273,6 @@
     a :Reading, bibo:Report ;
     owl:sameAs <https://doi.org/10.18665/sr.303501> ;
     dc:title "Finding a Way from the Margins to the Middle: Library Information Technology, Leadership, and Culture" ;
-    dc:creator :person:AskeyD, :person:HinchliffeL ;
     bibo:authorList (
         :person:AskeyD
         :person:HinchliffeL
@@ -305,7 +288,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1353/wsq.2013.0082> ;
     dc:title "Structurelessness 2.0" ;
-    dc:creator :person:BaezJ ;
     bibo:authorList (
         :person:BaezJ
     ) ;
@@ -317,7 +299,6 @@
     a :Reading, bibo:Report ;
     bibo:uri "https://arxiv.org/abs/2510.22162" ;
     dc:title "Surface Reading LLMs: Synthetic Text and its Styles" ;
-    dc:creator :person:BajohrH ;
     bibo:authorList (
         :person:BajohrH
     ) ;
@@ -326,7 +307,6 @@
 :reading:BakHerrie2025
     a :Reading, bibo:Book ;
     dc:title "Thinking Through Data: How Outliers, Aggregates, and Patterns Shape Perception" ;
-    dc:creator :person:BakHerrieM ;
     bibo:authorList (
         :person:BakHerrieM
     ) ;
@@ -339,7 +319,6 @@
     owl:sameAs <http://doi.org/10.1086/345321> ;
     dc:title "Posthumanist performativity: Toward an understanding of how matter comes to matter" ;
     bibo:shortTitle "Posthumanist performativity" ;
-    dc:creator :person:BaradK ;
     bibo:authorList (
         :person:BaradK
     ) ;
@@ -357,7 +336,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/02632764221140825> ;
     dc:title "Michael Serres and the philosophy of technology" ;
-    dc:creator :person:BarkerT ;
     bibo:authorList (
         :person:BarkerT
     ) ;
@@ -374,7 +352,6 @@
     owl:sameAs <http://doi.org/10.54195/technophany.23898> ;
     dc:title "On Relational Memory through Archaeology, Technics, and Organization" ;
     bibo:shortTitle "On Relational Memory" ;
-    dc:creator :person:BaruseviciusD ;
     bibo:authorList (
         :person:BaruseviciusD
     ) ;
@@ -390,7 +367,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1353/lib.2018.0002> ;
     dc:title "Concepts for the study of information embodiment" ;
-    dc:creator :person:BatesM ;
     bibo:authorList (
         :person:BatesM
     ) ;
@@ -408,7 +384,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1177/0952695119864237> ;
     dc:title "The political theology of entropy: A Katechon for the cybernetic age" ;
-    dc:creator :person:BatesD ;
     bibo:authorList (
         :person:BatesD
     ) ;
@@ -425,7 +400,6 @@
 :reading:Becker1982a
     a :Reading, bibo:BookSection ;
     dc:title "Art worlds and collective activity" ;
-    dc:creator :person:BeckerH ;
     bibo:authorList (
         :person:BeckerH
     ) ;
@@ -435,7 +409,6 @@
 :reading:Becker2023
     a :Reading , bibo:Book ;
     dc:title "Insolvent: How to Reorient Computing for Just Sustainability" ;
-    dc:creator :person:BeckerC ;
     bibo:authorList ( :person:BeckerC ) ;
     dc:date "2023" ;
     dc:publisher :publisher:MIT .
@@ -443,7 +416,6 @@
 :reading:Benardou2017
     a :Reading, bibo:BookSection ;
     dc:title "Introduction: a critique of digital practices and research infrastructures" ;
-    dc:creator :person:BenardouA, :person:ChampionE, :person:DallasC, :person:HughesL ;
     bibo:authorList (
         :person:BenardouA
         :person:ChampionE
@@ -457,7 +429,6 @@
     a :Reading, bibo:Report ;
     dc:title "Deep Adaptation: A Map for Navigating Climate Tragedy" ;
     dc:date "2018" ;
-    dc:creator :person:BendellJ ;
     bibo:authorList (
         :person:BendellJ
     ) ;
@@ -472,7 +443,6 @@
     a :Reading, :ConferencePaper ;
     owl:sameAs <http://doi.org/10.18653/v1/2020.acl-main.463> ;
     dc:title "Climbing towards NLU: On meaning, form, and understanding in the Age of Data" ;
-    dc:creator :person:BenderE, :person:KollerA ;
     bibo:authorList (
         :person:BenderE
         :person:KollerA
@@ -487,7 +457,6 @@
     owl:sameAs <http://doi.org/10.1007/978-3-319-98092-8> ;
     dc:title "A knowledge representation practionary: Guidelines based on Charles Saunders Peirce" ;
     bibo:shortTitle "A knowledge representation practionary" ;
-    dc:creator :person:BergmanM ;
     bibo:authorList (
         :person:BergmanM
     ) ;
@@ -499,7 +468,6 @@
     a :Reading , bibo:BookSection ;
     dc:title "The cinematographic mechanism of thought and the mechanistic illusion. A glance at the history of systems. Real becoming and false evolutionism" ;
     bibo:shortTitle "The cinematographic mechanism of thought and the mechanistic illusion" ;
-    dc:creator :person:BergsonH ;
     bibo:authorList (
         :person:BergsonH
     ) ;
@@ -509,7 +477,6 @@
 :reading:Berlant2011
     a :Reading , bibo:Book ;
     dc:title "Cruel Optimism" ;
-    dc:creator :person:BerlantL ;
     bibo:authorList ( :person:BerlantL ) ;
     dc:date "2011" ;
     dc:publisher :publisher:DUP .
@@ -517,7 +484,6 @@
 :reading:Bernard2018
     a :Reading, bibo:BookSection ;
     dc:title "The total archive: On the function of non-knowledge in digital cultures" ;
-    dc:creator :person:BernardA ;
     bibo:authorList (
         :person:BernardA
     ) ;
@@ -528,7 +494,6 @@
     a :Reading, :ConferencePaper ;
     owl:sameAs <http://doi.org/10.1145/122974.122999> ;
     dc:title "Architectures for volatile hypertext" ;
-    dc:creator :person:BernsteinM, :person:BolterJ, :person:JoyceM, :person:MylonasE ;
     bibo:authorList (
         :person:BernsteinM
         :person:BolterJ
@@ -544,7 +509,6 @@
     a :Reading, :ConferencePaper ;
     owl:sameAs <https://doi.org/10.1145/3240431.3240433> ;
     dc:title "Links: Exercises In Style" ;
-    dc:creator :person:BernsteinM ;
     bibo:authorList (
         :person:BernsteinM
     ) ;
@@ -557,7 +521,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/02632764221141804> ;
     dc:title "Bernard Stiegler and the Internation Project: An introduction" ;
-    dc:creator :person:BishopR ;
     bibo:authorList (
         :person:BishopR
     ) ;
@@ -575,7 +538,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1086/427303> ;
     dc:title "Note Taking as an Art of Transmission" ;
-    dc:creator :person:BlairA ;
     bibo:authorList (
         :person:BlairA
     ) ;
@@ -594,7 +556,6 @@
     owl:sameAs <http://doi.org/10.1007/BF01305851> ;
     dc:title "“Do Winograd and Flores have politics?”" ;
     bibo:shortTitle "“Do Winograd and Flores have politics?" ;
-    dc:creator :person:BogenD ;
     bibo:authorList (
         :person:BogenD
     ) ;
@@ -606,7 +567,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1057/s41303-017-0043-4> ;
     dc:title "The limits to language in doing systems design" ;
-    dc:creator :person:BolandR, :person:LyytinenK ;
     bibo:authorList (
         :person:BolandR
         :person:LyytinenK
@@ -624,7 +584,6 @@
 :reading:Bowers1991
     a :Reading, bibo:BookSection ;
     dc:title "The Janus Faces of Design: Some Critical Questions for CSCW" ;
-    dc:creator :person:BowersM ;
     bibo:authorList (
         :person:BowersM
     ) ;
@@ -635,7 +594,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1111/oli.12174> ;
     dc:title "The embarrassment of being human: A critique of new materialism and object-oriented ontology" ;
-    dc:creator :person:BoysenB ;
     bibo:authorList (
         :person:BoysenB
     ) ;
@@ -654,7 +612,6 @@
     owl:sameAs <http://doi.org/10.7551/mitpress/9780262029575.001.0001> ;
     dc:title "The stack: On software and sovereignty" ;
     bibo:shortTitle "The stack" ;
-    dc:creator :person:BrattonB ;
     bibo:authorList (
         :person:BrattonB
     ) ;
@@ -666,7 +623,6 @@
     a :Reading, bibo:AcademicArticle ;
     dc:title "Exploit Programming: From Buffer Overflows to “Weird Machines” and Theory of Computation" ;
     bibo:shortTitle "Exploit Programming" ;
-    dc:creator :person:BratusS, :person:LocastoM, :person:PattersonM, :person:SassamanL, :person:Shubina ;
     bibo:authorList (
         :person:BratusS
         :person:LocastoM
@@ -687,7 +643,6 @@
     a :Reading , bibo:AcademicArticle ;
     dc:title "Towards monosemanticity: decomposing language models with dictionary learning" ;
     bibo:shortTitle "Towards monosemanticity" ;
-    dc:creator :person:BrickenT , :person:TempletonA , :person:BatsonJ , :person:ChenB , :person:JermynA ;
     bibo:authorList (
     :person:BrickenT
     :person:TempletonA
@@ -707,7 +662,6 @@
     owl:sameAs <http://doi.org/10.18574/nyu/9781479820375.001.0001> ;
     dc:title "Distributed blackness: African American cybercultures" ;
     bibo:shortTitle "Distributed blackness" ;
-    dc:creator :person:BrockA ;
     bibo:authorList (
         :person:BrockA
     ) ;
@@ -719,7 +673,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.16995/lefou.74> ;
     dc:title "Genealogy of algorithms: Datafication as transvaluation" ;
-    dc:creator :person:BrowerV ;
     bibo:authorList (
         :person:BrowerV
     ) ;
@@ -735,7 +688,6 @@
 :reading:Brun2004a
     a :Reading, bibo:BookSection ;
     dc:title "Technology and the composer" ;
-    dc:creator :person:BrunH ;
     bibo:authorList (
         :person:BrunH
     ) ;
@@ -745,7 +697,6 @@
 :reading:Brun2004b
     a :Reading, bibo:BookSection ;
     dc:title "For anticommunication" ;
-    dc:creator :person:BrunH ;
     bibo:authorList (
         :person:BrunH
     ) ;
@@ -756,7 +707,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1177/0163443720914028> ;
     dc:title "Nothing to disconnect from? Being singular plural in an age of machine learning" ;
-    dc:creator :person:BucherT ;
     bibo:authorList (
         :person:BucherT
     ) ;
@@ -773,7 +723,6 @@
     a :Reading, :ConferencePaper ;
     owl:sameAs <https://people.ischool.berkeley.edu/~buckland/libarts.html> ;
     dc:title "The “liberal arts” of Library and Information Science and the research university environment" ;
-    dc:creator :person:BucklandM ;
     bibo:authorList (
         :person:BucklandM
     ) ;
@@ -785,7 +734,6 @@
     a :Reading, :ConferencePaper ;
     owl:sameAs <http://doi.org/10.1145/1376916.1376918> ;
     dc:title "Curated databases" ;
-    dc:creator :person:BunemanP, :person:CheneyJ, :person:TanW, :person:VansummerenS ;
     bibo:authorList (
         :person:BunemanP
         :person:CheneyJ
@@ -801,7 +749,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1007/BF01305842> ;
     dc:title "What's wrong with speech-act theory" ;
-    dc:creator :person:ButtonG ;
     bibo:authorList (
         :person:ButtonG
     ) ;
@@ -814,7 +761,6 @@
     owl:sameAs <http://doi.org/10.4324/9781003220794> ;
     dc:title "Ethnomethodology, conversational analysis and constructive analysis: On formal structures and practical action" ;
     bibo:shortTitle "Ethnomethodology, conversational analysis and constructive analysis" ;
-    dc:creator :person:ButtonG, :person:LynchM, :person:SharrockW ;
     bibo:authorList (
         :person:ButtonG
         :person:LynchM
@@ -828,7 +774,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/1527476420957267> ;
     dc:title "Decolonising “data colonialism”: Propositions for investigating the Realpolitik of today’s networked ecology" ;
-    dc:creator :person:CalzatiS ;
     bibo:authorList (
         :person:CalzatiS
     ) ;
@@ -844,7 +789,6 @@
     a :Reading, bibo:Book ;
     owl:sameAs <http://www.worldcat.org/oclc/916875318> ;
     dc:title "Knowledge of Life" ;
-    dc:creator :person:CanguilhemG ;
     bibo:authorList (
         :person:CanguilhemG
     ) ;
@@ -856,7 +800,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.48550/arXiv.2409.16022> ;
     dc:title "AI Can Be Cognitively Biased: An Exploratory Study on Threshold Priming in LLM-Based Batch Relevance Assessment" ;
-    dc:creator :person:ChenN , :person:LiuJ , :person:DongX , :person:LiuQ , :person:SakaiT , :person:WuXM ;
     bibo:authorList (
         :person:ChenN
         :person:LiuJ
@@ -876,7 +819,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1525/rep.2026.175.7.145> ;
     dc:title "Echoing Narcissus: Large Language Models and the Returns of Critical Theory" ;
-    dc:creator :person:ChunW, :person:CanuteM, :person:DonahueE, :person:DickS ;
     bibo:authorList (
         :person:ChunW
         :person:CanuteM
@@ -897,7 +839,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1353/elh.2016.0011> ;
     dc:title "Big Data as Drama" ;
-    dc:creator :person:ChunW ;
     bibo:authorList (
         :person:ChunW
     ) ;
@@ -916,7 +857,6 @@
     owl:sameAs <http://doi.org/10.1093/acprof:oso/9780199275267.001.0001> ;
     dc:title "The labyrinths of information: Challenging the wisdom of systems" ;
     bibo:shortTitle "The labyrinths of information" ;
-    dc:creator :person:CiborraC ;
     bibo:authorList (
         :person:CiborraC
     ) ;
@@ -928,7 +868,6 @@
 :reading:Clark1996
     a :Reading, bibo:BookSection ;
     dc:title "Happy Couplings: Emergence and Explanatory Interlock" ;
-    dc:creator :person:ClarkA ;
     bibo:authorList (
         :person:ClarkA
     ) ;
@@ -939,7 +878,6 @@
     a :Reading, bibo:BookSection ;
     owl:sameAs <https://doi.org/10.1215/9780822391388-001> ;
     dc:title "Introduction: Neocybernetic Emergence" ;
-    dc:creator :person:ClarkeB, :person:HansenM ;
     bibo:authorList (
         :person:ClarkeB
         :person:HansenM
@@ -952,7 +890,6 @@
     a :Reading, bibo:BookSection ;
     owl:sameAs <https://doi.org/10.1215/9780822391388-003> ;
     dc:title "Heinz von Foerster's Demons: The Emergence of Second-Order Systems Theory" ;
-    dc:creator :person:ClarkeB ;
     bibo:authorList (
         :person:ClarkeB
     ) ;
@@ -965,7 +902,6 @@
     owl:sameAs <https://doi.org/10.1073/pnas.2015370118> ;
     dc:title "Historical natural kinds and mineralogy: Systematizing contingency in the context of necessity" ;
     bibo:shortTitle "Historical natural kinds and mineralogy" ;
-    dc:creator :person:ClelandC, :person:HazenR, :person:MorrisonS ;
     bibo:authorList (
         :person:ClelandC
         :person:HazenR
@@ -983,7 +919,6 @@
 :reading:Collier2008
     a :Reading, bibo:BookSection ;
     dc:title "Information in biological systems" ;
-    dc:creator :person:CollierJ ;
     bibo:authorList (
         :person:CollierJ
     ) ;
@@ -997,7 +932,6 @@
     owl:sameAs <http://doi.org/10.24242/jclis.v1i1.30> ;
     dc:title "Four Theses for Critical Library and Information Studies: A Manifesto" ;
     bibo:shortTitle "Four Theses for Critical Library and Information Studies" ;
-    dc:creator :person:CopeJ ;
     bibo:authorList (
         :person:CopeJ
     ) ;
@@ -1014,7 +948,6 @@
     a :Reading, bibo:Book ;
     dc:title "Costs of connection: How data is colonizing human life and appropriating it for capitalism" ;
     bibo:shortTitle "Costs of connection" ;
-    dc:creator :person:CouldryN, :person:MejiasU ;
     bibo:authorList (
         :person:CouldryN
         :person:MejiasU
@@ -1027,7 +960,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1080/01972243.2021.1920081> ;
     dc:title "Numbers will not save us: Agonistic data practices" ;
-    dc:creator :person:CrooksR, :person:CurrieM ;
     bibo:authorList (
         :person:CrooksR
         :person:CurrieM
@@ -1046,7 +978,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1007/BF01305847> ;
     dc:title "Can speech acts walk the talk?" ;
-    dc:creator :person:CurtisB ;
     bibo:authorList (
         :person:CurtisB
     ) ;
@@ -1058,7 +989,6 @@
     a :Reading, bibo:Book ;
     owl:sameAs <http://doi.org/10.7551/mitpress/11805.001.0001> ;
     dc:title "Data Feminism" ;
-    dc:creator :person:DIgnazio, :person:KleinL ;
     bibo:authorList (
         :person:DIgnazio
         :person:KleinL
@@ -1071,7 +1001,6 @@
     a :Reading, bibo:Report ;
     bibo:uri "https://arxiv.org/abs/2603.10876" ;
     dc:title "An Extreme Multi-label Text Classification (XMTC) Library Dataset: What if we took \"Use of Practical AI in Digital Libraries\" seriously?" ;
-    dc:creator :person:DSouzaJ, :person:SadruddinS, :person:KahlerM, :person:SalfingerA, :person:ZaccagnaL, :person:IncittiF, :person:SnidaroL, :person:SuominenO ;
     bibo:authorList (
         :person:DSouzaJ
         :person:SadruddinS
@@ -1089,7 +1018,6 @@
     owl:sameAs <http://doi.org/10.1007/978-94-015-8624-5> ;
     dc:title "Abstraction and representation: Essays on the cultural evolution of thinking" ;
     bibo:shortTitle "4" ;
-    dc:creator :person:DamerowP ;
     bibo:authorList (
         :person:DamerowP
     ) ;
@@ -1101,7 +1029,6 @@
     a :Reading, bibo:BookSection ;
     owl:sameAs <http://doi.org/10.1007/978-3-030-84343-4_3> ;
     dc:title "School of data and shifting forms of political subjectivity" ;
-    dc:creator :person:DanderV, :person:MacgilchristF ;
     bibo:authorList (
         :person:DanderV
         :person:MacgilchristF
@@ -1113,7 +1040,6 @@
 :reading:Daston2017
     a :Reading, :Lecture ;
     dc:title "Algorithms before computers: Patterns, recipes, and rules" ;
-    dc:creator :person:DastonL ;
     bibo:authorList (
         :person:DastonL
     ) ;
@@ -1125,7 +1051,6 @@
 :reading:Day2014
     a :Reading, bibo:Book ;
     dc:title "Indexing It All: The Subject in the Age of Documentation, Information, and Data" ;
-    dc:creator :person:DayR ;
     bibo:authorList (
         :person:DayR
     ) ;
@@ -1137,7 +1062,6 @@
     owl:sameAs <https://doi.org/10.7551/mitpress/15559.001.0001> ;
     dc:title "Neo-Documentation and the End of Information: A Copernican Revolution" ;
     bibo:shortTitle "Neo-Documentation and the End of Information" ;
-    dc:creator :person:DayR ;
     bibo:authorList (
         :person:DayR
     ) ;
@@ -1150,7 +1074,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1080/1600910X.2022.2098352> ;
     dc:title "Personalization: a new political arithmetic?" ;
-    dc:creator :person:DayS , :person:LuryC , :person:WardH ;
     bibo:authorList (
         :person:DayS
         :person:LuryC
@@ -1170,7 +1093,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1080/01639374.2014.954297> ;
     dc:title "A history of video game cataloging in U.S. libraries" ;
-    dc:creator :person:DeGroatG ;
     bibo:authorList (
         :person:DeGroatG
     ) ;
@@ -1188,7 +1110,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1057/palgrave.jit.2000070> ;
     dc:title "Sowing the seeds of IS cultivation in public service organisations" ;
-    dc:creator :person:DeMarcoM, :person:SorrentinoM ;
     bibo:authorList (
         :person:DeMarcoM
         :person:SorrentinoM
@@ -1206,7 +1127,6 @@
 :reading:Dennett2002
     a :Reading, bibo:BookSection ;
     dc:title "Brian Cantwell Smith on evolution, objectivity, and intentionality" ;
-    dc:creator :person:DennettD, :person:CantwellSmithB ;
     bibo:authorList (
         :person:DennettD
         :person:CantwellSmithB
@@ -1218,7 +1138,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1086/721167> ;
     dc:title "On Addressability, or What Even Is Computation?" ;
-    dc:creator :person:DhaliwalRS ;
     bibo:authorList (
         :person:DhaliwalRS
     ) ;
@@ -1236,7 +1155,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.70064/mt.v7i2.587> ;
     dc:title "Technics and Contingency: Ontological Productivity in Computation" ;
-    dc:creator :person:DiazA ;
     bibo:authorList (
         :person:DiazA
     ) ;
@@ -1254,7 +1172,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1215/01642472-10613653> ;
     dc:title "Objective Vision: Confusing the Subject of Computer Vision" ;
-    dc:creator :person:DobsonJ ;
     bibo:authorList (
         :person:DobsonJ
     ) ;
@@ -1272,7 +1189,6 @@
     a :Reading , bibo:Book ;
     dc:title "Discounting the Future: The Ascendancy of a Political Technology" ;
     bibo:shortTitle "Discounting the Future" ;
-    dc:creator :person:DoganovaL ;
     bibo:authorList ( :person:DoganovaL ) ;
     dc:date "2024" ;
     dc:publisher :publisher:Zone .
@@ -1281,7 +1197,6 @@
     a :Reading, :ConferencePaper ;
     owl:sameAs <http://doi.org/10.1145/2556288.2557083> ;
     dc:title "Monadic exploration: seeing the whole through its parts" ;
-    dc:creator :person:DorkM, :person:ComberR, :person:DadeRobertsonM ;
     bibo:authorList (
         :person:DorkM
         :person:ComberR
@@ -1296,7 +1211,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1016/j.artint.2007.10.012> ;
     dc:title "Why Heideggerian AI failed and how fixing it would require making it more Heideggerian" ;
-    dc:creator :person:DreyfusH ;
     bibo:authorList (
         :person:DreyfusH
     ) ;
@@ -1315,7 +1229,6 @@
     owl:sameAs <https://doi.org/10.1057/978-1-137-50221-6> ;
     bibo:doi "10.1057/978-1-137-50221-6" ;
     dc:title "Healthcare and Big Data: Digital Specters and Phantom Objects" ;
-    dc:creator :person:EbelingM ;
     bibo:authorList (
         :person:EbelingM
     ) ;
@@ -1325,7 +1238,6 @@
 :reading:Emerson2014
     a :Reading, bibo:Book ;
     dc:title "Reading writing interfaces: From the digital to the bookbound" ;
-    dc:creator :person:EmersonL ;
     bibo:authorList (
         :person:EmersonL
     ) ;
@@ -1336,7 +1248,6 @@
     a :Reading, bibo:Book ;
     dc:title "Chronopoetics: The temporal being and operativity of technological media" ;
     bibo:shortTitle "Chronopoetics" ;
-    dc:creator :person:ErnstW ;
     bibo:authorList (
         :person:ErnstW
     ) ;
@@ -1351,7 +1262,6 @@
     dc:title "In the Background of Our Culture: Rationalism, Ontological Dualism, and Relationality" ;
     bibo:shortTitle "Rationalism, Ontological Dualism, and Relationality" ;
     dc:isPartOf :volume:Escobar2018 ;
-    dc:creator :person:EscobarA ;
     bibo:authorList (
         :person:EscobarA
     ) .
@@ -1362,7 +1272,6 @@
     bibo:doi "10.1215/9780822371816-006" ;
     dc:title "Design for Transitions" ;
     dc:isPartOf :volume:Escobar2018 ;
-    dc:creator :person:EscobarA ;
     bibo:authorList (
         :person:EscobarA
     ) .
@@ -1373,7 +1282,6 @@
     bibo:doi "10.1215/9780822371816-007" ;
     dc:title "Autonomous Design and the Politics of Relationality and the Communal" ;
     dc:isPartOf :volume:Escobar2018 ;
-    dc:creator :person:EscobarA ;
     bibo:authorList (
         :person:EscobarA
     ) .
@@ -1384,7 +1292,6 @@
     bibo:doi "10.1215/9780822371816-001" ;
     dc:title "Introduction" ;
     dc:isPartOf :volume:Escobar2018 ;
-    dc:creator :person:EscobarA ;
     bibo:authorList (
         :person:EscobarA
     ) .
@@ -1393,7 +1300,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1111/jcc4.12180> ;
     dc:title "Explicating Affordances: A Conceptual Framework for Understanding Affordances in Communication Research" ;
-    dc:creator :person:EvansS, :person:PearceK, :person:VitakJ, :person:TreemJ ;
     bibo:authorList (
         :person:EvansS
         :person:PearceK
@@ -1413,7 +1319,6 @@
 :reading:Fairthorne1974
     a :Reading, :ConferencePaper ;
     dc:title "Temporal structure in bibliographic classification" ;
-    dc:creator :person:FairthorneR ;
     bibo:authorList (
         :person:FairthorneR
     ) ;
@@ -1425,7 +1330,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1558/jca.35117> ;
     dc:title "Growing Concerns: Plants and Their Roots in the Past" ;
-    dc:creator :person:FarstadvollS ;
     bibo:authorList (
         :person:FarstadvollS
     ) ;
@@ -1443,7 +1347,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1177/0263276418770243> ;
     dc:title "Digital Aesthetics: The Discrete and the Continuous" ;
-    dc:creator :person:FaziMB ;
     bibo:authorList (
         :person:FaziMB
     ) ;
@@ -1461,7 +1364,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1080/08935696.2015.1076968> ;
     dc:title "Lukács's Theory of Reification and Contemporary Social Movements" ;
-    dc:creator :person:FeenbergA ;
     bibo:authorList (
         :person:FeenbergA
     ) ;
@@ -1480,7 +1382,6 @@
     owl:sameAs <http://doi.org/10.1108/JD-03-2016-0030> ;
     dc:title "Reading databases: slow information interactions beyond the retrieval paradigm" ;
     bibo:shortTitle "Reading databases" ;
-    dc:creator :person:FeinbergM ;
     bibo:authorList (
         :person:FeinbergM
     ) ;
@@ -1498,7 +1399,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1002/asi.23660> ;
     dc:title "Metadata, infrastructure, and computer-mediated communication in historical perspective" ;
-    dc:creator :person:FidlerB, :person:AckerA ;
     bibo:authorList (
         :person:FidlerB
         :person:AckerA
@@ -1517,7 +1417,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.24242/jclis.v3i1.137> ;
     dc:title "Troubled worlds: A course syllabus about information work and the Anthropocene" ;
-    dc:creator :person:FinnM, :person:RosnerD, :person:BlackS, :person:CunninghamN, :person:DewK, :person:HoyJ, :person:McCraneyK, :person:MorganC ;
     bibo:authorList (
         :person:FinnM
         :person:RosnerD
@@ -1541,7 +1440,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1145/3243461> ;
     dc:title "Diversity Computing" ;
-    dc:creator :person:FletcherWatsonS, :person:DeJaegherH, :person:VanDijkJ, :person:FrauenbergerC, :person:MagneeM, :person:YeJ ;
     bibo:authorList (
         :person:FletcherWatsonS
         :person:DeJaegherH
@@ -1565,7 +1463,6 @@
     owl:sameAs <http://doi.org/10.1002/(SICI)1097-4571(199707)48:7%3C614::AID-ASI8%3E3.0.CO;2-W> ;
     dc:title "W[h]ither the web? The extension or replacement of HTML" ;
     bibo:shortTitle "W[h]ither the web?" ;
-    dc:creator :person:FlynnP ;
     bibo:authorList (
         :person:FlynnP
     ) ;
@@ -1582,7 +1479,6 @@
 :reading:Flusser2011
     a :Reading, bibo:Book ;
     dc:title "Does Writing Have a Future?" ;
-    dc:creator :person:FlusserV ;
     bibo:authorList (
         :person:FlusserV
     ) ;
@@ -1594,7 +1490,6 @@
 :reading:FrankWilson2020
     a :Reading , bibo:Book ;
     dc:title "A Sylvan Tomkins Handbook: Foundations for Affect Theory" ;
-    dc:creator :person:FrankA , :person:WilsonE ;
     bibo:authorList (
         :person:FrankA
         :person:WilsonE
@@ -1606,7 +1501,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1353/wsq.2013.0072> ;
     dc:title "The Tyranny of Structurelessness" ;
-    dc:creator :person:FreemanJ ;
     bibo:authorList (
         :person:FreemanJ
     ) ;
@@ -1619,7 +1513,6 @@
     owl:sameAs <http://doi.org/10.1007/978-3-658-14681-8_17> ;
     dc:title "“Data”: The data" ;
     bibo:shortTitle "“Data”" ;
-    dc:creator :person:FurnerJ ;
     bibo:authorList (
         :person:FurnerJ
     ) ;
@@ -1631,7 +1524,6 @@
     a :Reading, :ConferencePaper ;
     owl:sameAs <http://doi.org/10.1145/2661136.2661155> ;
     dc:title "I Throw Itching Powder at Tulips" ;
-    dc:creator :person:GabrielR ;
     bibo:authorList (
         :person:GabrielR
     ) ;
@@ -1643,7 +1535,6 @@
 :reading:Gal2016
     a :Reading, bibo:BookSection ;
     dc:title "Scale-Making: Comparison and Perspective as Ideological Projects" ;
-    dc:creator :person:GalS ;
     bibo:authorList (
         :person:GalS
     ) ;
@@ -1654,7 +1545,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1093/llc/fqq021> ;
     dc:title "How a prototype argues" ;
-    dc:creator :person:GaleyA, :person:RueckerS ;
     bibo:authorList (
         :person:GaleyA
         :person:RueckerS
@@ -1672,7 +1562,6 @@
 :reading:GallowayA2025
     a :Reading, bibo:AcademicArticle ;
     dc:title "Golden age of analog" ;
-    dc:creator :person:GallowayA ;
     bibo:authorList (
         :person:GallowayA
     ) ;
@@ -1688,7 +1577,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1007/s00146-025-02599-x> ;
     dc:title "Human languaging and large language models" ;
-    dc:creator :person:GahrnAndersenR ;
     bibo:authorList (
         :person:GahrnAndersenR
     ) ;
@@ -1702,7 +1590,6 @@
 :reading:Garfinkel1986
     a :Reading, bibo:BookSection ;
     dc:title "On formal structures of practical actions" ;
-    dc:creator :person:GarfinkelH, :person:SacksH ;
     bibo:authorList (
         :person:GarfinkelH
         :person:SacksH
@@ -1714,7 +1601,6 @@
     a :Reading, bibo:Book ;
     owl:sameAs <http://www.worldcat.org/oclc/934409002> ;
     dc:title "Toward a Sociological Theory of Information" ;
-    dc:creator :person:GarfinkelH ;
     bibo:authorList (
         :person:GarfinkelH
     );
@@ -1726,7 +1612,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1109/MAHC.2021.3051686> ;
     dc:title "The “general problem solver” does not exist: Mortimer Taube and the art of AI criticism" ;
-    dc:creator :person:GarveySC ;
     bibo:authorList (
         :person:GarveySC
     ) ;
@@ -1744,7 +1629,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1080/03080188.2021.1890484> ;
     dc:title "The calculus of language: explicit representation of emergent linguistic structure through type-theoretical paradigms" ;
-    dc:creator :person:GastaldiJL, :person:PellissierL ;
     bibo:authorList (
         :person:GastaldiJL
         :person:PellissierL
@@ -1764,7 +1648,6 @@
     owl:sameAs <http://doi.org/10.1109/HICSS.2011.455> ;
     dc:title "Trace Ethnography: Following Coordination through Documentary Practices" ;
     bibo:shortTitle "Trace Ethnography" ;
-    dc:creator :person:GeigerR, :person:RibesD ;
     bibo:authorList (
         :person:GeigerR
         :person:RibesD
@@ -1778,7 +1661,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1162/qss_a_00144> ;
     dc:title "“Garbage in, garbage out” revisited: What do machine learning application papers report about human-labeled training data?" ;
-    dc:creator :person:GeigerR, :person:CopeD, :person:IpJ, :person:LotoshM, :person:ShahA, :person:WangJ, :person:TangR ;
     bibo:authorList (
         :person:GeigerR
         :person:CopeD
@@ -1801,7 +1683,6 @@
 :reading:Genosko2016
     a :Reading, bibo:AcademicArticle ;
     dc:title "A-signifying semiotics" ;
-    dc:creator :person:GenoskoG ;
     bibo:authorList (
         :person:GenoskoG
     ) ;
@@ -1819,7 +1700,6 @@
     skos:editorialNote "FIXME: make this a chapter, not the whole book" ;
     owl:sameAs <http://doi.org/10.4324/9781315740218> ;
     dc:title "The ecological approach to visual perception" ;
-    dc:creator :person:GibsonJ ;
     bibo:authorList (
         :person:GibsonJ
     ) ;
@@ -1833,7 +1713,6 @@
     owl:sameAs <https://doi.org/10.2307/j.ctt183p7m6> ;
     dc:title "Common ground: Democracy and collectivity in an age of individualism" ;
     bibo:shortTitle "Common ground" ;
-    dc:creator :person:GilbertJ ;
     bibo:authorList (
         :person:GilbertJ
     ) ;
@@ -1846,7 +1725,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1086/421161> ;
     dc:title "Family resemblances and family trees: Two cognitive metaphors" ;
-    dc:creator :person:GinzburgC ;
     bibo:authorList (
         :person:GinzburgC
     ) ;
@@ -1864,7 +1742,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1525/aa.1994.96.3.02a00100> ;
     dc:title "Professional vision" ;
-    dc:creator :person:GoodwinC ;
     bibo:authorList (
         :person:GoodwinC
     ) ;
@@ -1883,7 +1760,6 @@
     owl:sameAs <http://doi.org/10.1108/JD-01-2016-0007> ;
     dc:title "Document phenomenology: a framework for holistic analysis" ;
     bibo:shortTitle "Document phenomenology" ;
-    dc:creator :person:GorichanazT, :person:LathamK ;
     bibo:authorList (
         :person:GorichanazT
         :person:LathamK
@@ -1903,7 +1779,6 @@
     owl:sameAs <http://doi.org/10.24242/jclis.v1i1.7> ;
     dc:title "Minting the Obverse: Library and Information Studies as a One-Sided Coin" ;
     bibo:shortTitle "Minting the Obverse" ;
-    dc:creator :person:GorichanazT ;
     bibo:authorList (
         :person:GorichanazT
     ) ;
@@ -1920,7 +1795,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/2053951718786316> ;
     dc:title "Data infrastructure literacy" ;
-    dc:creator :person:GrayJ, :person:GerlitzC, :person:BounegruL ;
     bibo:authorList (
         :person:GrayJ
         :person:GerlitzC
@@ -1940,7 +1814,6 @@
     owl:sameAs <http://doi.org/10.7551/mitpress/11674.001.0001> ;
     dc:title "The promise of access: Technology, inequality, and the political economy of hope" ;
     bibo:shortTitle "The promise of access" ;
-    dc:creator :person:GreeneD ;
     bibo:authorList (
         :person:GreeneD
     ) ;
@@ -1951,7 +1824,6 @@
 :reading:Griesemer2016
     a :Reading, bibo:BookSection ;
     dc:title "Sharing Spaces, Crossing Boundaries" ;
-    dc:creator :person:GriesemerJ ;
     bibo:authorList (
         :person:GriesemerJ
     ) ;
@@ -1961,7 +1833,6 @@
 :reading:Grimmelmann2019
     a :Reading, bibo:AcademicArticle ;
     dc:title "All Smart Contracts Are Ambiguous" ;
-    dc:creator :person:GrimmelmannJ ;
     bibo:authorList (
         :person:GrimmelmannJ
     ) ;
@@ -1976,7 +1847,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1007/s00146-024-02079-8> ;
     dc:title "Stochastic contingency machines feeding on meaning: on the computational determination of social reality in machine learning" ;
-    dc:creator :person:GrossR ;
     bibo:authorList (
         :person:GrossR
     ) ;
@@ -1994,7 +1864,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1080/09502386.2016.1173476> ;
     dc:title "Cultural Studies and Deleuze-Guattari, Part 2: From Affect to Conjunctures" ;
-    dc:creator :person:GrossbergL, :person:BehrenshausenB ;
     bibo:authorList (
         :person:GrossbergL
         :person:BehrenshausenB
@@ -2012,7 +1881,6 @@
 :reading:Gunkel2025
     a :Reading, bibo:AcademicArticle ;
     dc:title "The différance engine: large language models and poststructuralism" ;
-    dc:creator :person:GunkelDJ ;
     bibo:authorList (
         :person:GunkelDJ
     ) ;
@@ -2026,7 +1894,6 @@
 :reading:GuoS2020
     a :Reading, bibo:Book ;
     dc:title "The Evolution of the Chinese Internet: Creative Visibility in the Digital Public" ;
-    dc:creator :person:GuoS ;
     bibo:authorList (
         :person:GuoS
     ) ;
@@ -2038,7 +1905,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1177/01622439241249573> ;
     dc:title "Semantic Web Practices: Infrastructural Politics and the Future of the Web" ;
-    dc:creator :person:HalfordS, :person:WealM, :person:HardcastleF, :person:GibbinsN, :person:PearmanKanzaS, :person:PopeC ;
     bibo:authorList (
         :person:HalfordS
         :person:WealM
@@ -2061,7 +1927,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.70064/mt.v8i2.1116> ;
     dc:title "The Contingency of Process, or Why There Is No Computation-in-itself" ;
-    dc:creator :person:HansenM ;
     bibo:authorList (
         :person:HansenM
     ) ;
@@ -2078,7 +1943,6 @@
 :reading:Haraway2016
     a :Reading, bibo:AcademicArticle ;
     dc:title "Tentacular Thinking: Anthropocene, Capitalocene, Chthulucene" ;
-    dc:creator :person:HarawayD ;
     bibo:authorList (
         :person:HarawayD
     ) ;
@@ -2094,7 +1958,6 @@
     a :Reading, :ConferencePaper ;
     owl:sameAs <http://doi.org/10.1109/IRI.2015.65> ;
     dc:title "Modeling Reusable and Interoperable Faceted Browsing Systems with Category Theory" ;
-    dc:creator :person:HarrisD ;
     bibo:authorList (
         :person:HarrisD
     ) ;
@@ -2108,7 +1971,6 @@
     owl:sameAs <http://doi.org/10.1086/688293> ;
     dc:title "Facts in the machine: Systems of record and the performance of sociotechnical truth" ;
     bibo:shortTitle "Facts in the machine" ;
-    dc:creator :person:HauserE ;
     bibo:authorList (
         :person:HauserE
     ) ;
@@ -2124,7 +1986,6 @@
     owl:sameAs <http://doi.org/10.1086/688293> ;
     dc:title "Cognitive Assemblages: Technical Agency and Human Interactions" ;
     bibo:shortTitle "Cognitive Assemblages" ;
-    dc:creator :person:HaylesN ;
     bibo:authorList (
         :person:HaylesN
     ) ;
@@ -2142,7 +2003,6 @@
     a :Reading , bibo:BookSection ;
     dc:title "Detoxifying cybernetics: from homeostasis to autopoiesis and beyond" ;
     dc:isPartOf :volume:Hui2024 ;
-    dc:creator :person:HaylesN ;
     bibo:authorList (
         :person:HaylesN
     ) ;
@@ -2152,7 +2012,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/0735275117709046> ;
     dc:title "Fuck Nuance" ;
-    dc:creator :person:HealyK ;
     bibo:authorList (
         :person:HealyK
     ) ;
@@ -2170,7 +2029,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1177/13548565221133248> ;
     dc:title "Cynical technical practice: From AI to APIs" ;
-    dc:creator :person:HindS , :person:SeitzT ;
     bibo:authorList (
         :person:HindS
         :person:SeitzT
@@ -2189,7 +2047,6 @@
     owl:sameAs <http://doi.org/10.1002/asi.23250> ;
     dc:title "Classical databases and knowledge organization: A case for boolean retrieval and human decision-making during searches" ;
     bibo:shortTitle "Classical databases and knowledge organization" ;
-    dc:creator :person:HjorlandB ;
     bibo:authorList (
         :person:HjorlandB
     ) ;
@@ -2208,7 +2065,6 @@
     skos:editorialNote "FIXME: Metadata here could definitely be amended/cleaned up... Kind of a confusing case." ,
         "FIXME: This is a web journal, maybe not an \"Academic\" journal?" ;
     dc:title "The flexible personality: For a new cultural critique" ;
-    dc:creator :person:HolmesB ;
     bibo:authorList (
         :person:HolmesB
     ) ;
@@ -2223,7 +2079,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1111/hith.12269> ;
     dc:title "Predictions without futures" ;
-    dc:creator :person:HongS ;
     bibo:authorList (
         :person:HongS
     ) ;
@@ -2240,7 +2095,6 @@
 :reading:Hui2016
     a :Reading, bibo:Book ;
     dc:title "On the Existence of Digital Objects" ;
-    dc:creator :person:HuiY ;
     bibo:authorList (
         :person:HuiY
     ) ;
@@ -2254,7 +2108,6 @@
     a :Reading, bibo:BookSection ;
     dc:title "Organizing Inorganic" ;
     dc:isPartOf :volume:Hui2019 ;
-    dc:creator :person:HuiY ;
     bibo:authorList (
         :person:HuiY
     ) .
@@ -2263,7 +2116,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.5840/philtoday2021652392> ;
     dc:title "Introduction: Philosophy after automation?" ;
-    dc:creator :person:HuiY ;
     bibo:authorList (
         :person:HuiY
     ) ;
@@ -2280,7 +2132,6 @@
 :reading:Hui2023
     a :Reading , bibo:BookSection ;
     dc:title "Paying attention to the birds: Ornithologists and listening" ;
-    dc:creator :person:HuiA ;
     bibo:authorList (
         :person:HuiA
     ) ;
@@ -2291,7 +2142,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1353/sub.2025.a969737> ;
     dc:title "Tendency and Intuition in Simondon's \"Genesis of Technicity\"" ;
-    dc:creator :person:HuiY ;
     bibo:authorList (
         :person:HuiY
     ) ;
@@ -2309,7 +2159,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.7275/R59884XW> ;
     dc:title "Informational Ontology: The Meaning of Gilbert Simondon’s Concept of Individuation" ;
-    dc:creator :person:IliadisA ;
     bibo:authorList (
         :person:IliadisA
     ) ;
@@ -2327,7 +2176,6 @@
     owl:sameAs <https://doi.org/10.2139/ssrn.3326315> ;
     dc:title "The Tower of Babel Problem: Making Data Make Sense with Basic Formal Ontology" ;
     bibo:shortTitle "The Tower of Babel Problem" ;
-    dc:creator :person:IliadisA ;
     bibo:authorList (
         :person:IliadisA
     ) ;
@@ -2342,7 +2190,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1002/asi.24744> ;
     dc:title "One schema to rule them all: How Schema.org models the world of search" ;
-    dc:creator :person:IliadisA, :person:AckerA, :person:StevensW, :person:KavakliS ;
     bibo:authorList (
         :person:IliadisA
         :person:AckerA
@@ -2361,7 +2208,6 @@
     a :Reading, bibo:Book ;
     owl:sameAs <http://www.worldcat.org/oclc/762459510> ;
     dc:title "Lines: A brief history" ;
-    dc:creator :person:IngoldT ;
     bibo:authorList (
         :person:IngoldT
     ) ;
@@ -2372,7 +2218,6 @@
 :reading:Ingold2024
     a :Reading , bibo:AcademicArticle ;
     dc:title "On being tasked with the problem of inhabiting the page" ;
-    dc:creator :person:IngoldT ;
     bibo:authorList (
         :person:IngoldT
     ) ;
@@ -2389,7 +2234,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.28968/cftt.v4i1.243> ;
     dc:title "“Design Thinking”: Defending Silicon Valley at the Apex of Global Labor Hierarchies" ;
-    dc:creator :person:IraniL ;
     bibo:authorList (
         :person:IraniL
     ) ;
@@ -2407,7 +2251,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1177/02632764231225768> ;
     dc:title "The logic of the synthetic supplement in algorithmic societies" ;
-    dc:creator :person:JacobsenB ;
     bibo:authorList ( :person:JacobsenB ) ;
     dc:isPartOf [
         a bibo:Issue ;
@@ -2420,7 +2263,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.6092/issn.1971-8853/15931> ;
     dc:title "The Crisis of Social Categories in the Age of AI" ;
-    dc:creator :person:JohnMathewsJM , :person:CardonD ;
     bibo:authorList (
         :person:JohnMathewsJM
         :person:CardonD
@@ -2439,7 +2281,6 @@
     a :Reading  , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1007/s10551-022-05055-8> ;
     dc:title "From Reality to World. A Critical Perspective on AI Fairness" ;
-    dc:creator :person:JohnMathewsJM , :person:CardonD , :person:BalagueC ;
     bibo:authorList (
         :person:JohnMathewsJM
         :person:CardonD
@@ -2459,7 +2300,6 @@
     a :Reading, bibo:Book ;
     dc:title "Revolutionary mathematics: Artificial intelligence, statistics, and the logic of capitalism" ;
     bibo:shortTitle "Revolutionary mathematics" ;
-    dc:creator :person:JoqueJ ;
     bibo:authorList (
         :person:JoqueJ
     ) ;
@@ -2470,7 +2310,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1007/s00146-007-0125-2> ;
     dc:title "System design of ‘‘Ba’’-like stages for improvisational acts via Leibnizian space–time and Peirce’s existential graph concepts" ;
-    dc:creator :person:KataiO, :person:MinamizonoK, :person:ShioseT, :person:KawakamiH ;
     bibo:authorList (
         :person:KataiO
         :person:MinamizonoK
@@ -2491,7 +2330,6 @@
     a :Reading, bibo:Book ;
     owl:sameAs <http://www.worldcat.org/oclc/43810893> ;
     dc:title "The century of the gene" ;
-    dc:creator :person:KellerE ;
     bibo:authorList (
         :person:KellerE
     ) ;
@@ -2503,7 +2341,6 @@
     owl:sameAs <https://doi.org/10.1145/3290605.3300569> ;
     dc:title "Human-Computer Insurrection: Notes on an Anarchist HCI" ;
     bibo:shortTitle "Human-Computer Insurrection" ;
-    dc:creator :person:KeyesO, :person:HoyJ, :person:DrouhardM ;
     bibo:authorList (
         :person:KeyesO
         :person:HoyJ
@@ -2518,7 +2355,6 @@
     owl:sameAs <https://doi.org/10.5749/9781452968094-001> ;
     dc:title "Introduction: Signifying Nothings" ;
     bibo:shortTitle "Introduction" ;
-    dc:creator :person:KirkwoodJ ;
     bibo:authorList (
         :person:KirkwoodJ
     ) ;
@@ -2530,7 +2366,6 @@
     a :Reading, bibo:BookSection ;
     owl:sameAs <https://doi.org/10.5749/9781452968094-006> ;
     dc:title "The Cinema of Afflictions" ;
-    dc:creator :person:KirkwoodJ ;
     bibo:authorList (
         :person:KirkwoodJ
     ) ;
@@ -2541,7 +2376,6 @@
 :reading:Koch2018
     a :Reading, bibo:BookSection ;
     dc:title "Introduction: Non-knowledge and digital cultures" ;
-    dc:creator :person:KochM ;
     bibo:authorList (
         :person:KochM
     ) ;
@@ -2553,7 +2387,6 @@
     owl:sameAs <http://doi.org/10.1093/acprof:oso/9780190636531.001.0001> ;
     dc:title "The art of interpretation in the age of computation" ;
     bibo:shortTitle "" ;
-    dc:creator :person:KockelmanP ;
     bibo:authorList (
         :person:KockelmanP
     ) ;
@@ -2566,7 +2399,6 @@
     owl:sameAs <https://doi.org/10.7208/chicago/9780226626611.001.0001> ;
     dc:title "How we became our data: A genealogy of the informational person" ;
     bibo:shortTitle "How we became our data" ;
-    dc:creator :person:KoopmanC ;
     bibo:authorList (
         :person:KoopmanC
     ) ;
@@ -2579,7 +2411,6 @@
     owl:sameAs <https://doi.org/10.1177/02632764231162251> ;
     dc:title "From Galton's pride to Du Bois's pursuit: The formats of data-driven inequality" ;
     bibo:shortTitle "The formats of data-driven inequality" ;
-    dc:creator :person:KoopmanC ;
     bibo:authorList ( :person:KoopmanC ) ;
     dc:isPartOf [
         a bibo:Issue ;
@@ -2595,7 +2426,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1177/15705838251336685> ;
     dc:title "The Mercurial Top-Level Ontology of Large Language Models" ;
-    dc:creator :person:KohlerN, :person:NeuhausF ;
     bibo:authorList (
         :person:KohlerN
         :person:NeuhausF
@@ -2615,7 +2445,6 @@
     owl:sameAs <http://doi.org/10.1177/1461444810370951> ;
     dc:title "The limits of peer production: Some reminders from Max Weber for the network society" ;
     bibo:shortTitle "The limits of peer production" ;
-    dc:creator :person:KreissD, :person:FinnM, :person:TurnerF ;
     bibo:authorList (
         :person:KreissD
         :person:FinnM
@@ -2634,7 +2463,6 @@
 :reading:Krippendorff2008
     a :Reading , bibo:AcademicArticle ;
     dc:title "Social organizations as reconstitutable networks of conversations" ;
-    dc:creator :person:KrippendorffK ;
     bibo:authorList (
         :person:KrippendorffK
     ) ;
@@ -2650,7 +2478,6 @@
 :reading:Krippendorff2023
     a :Reading , bibo:AcademicArticle ;
     dc:title "A critical cybernetics" ;
-    dc:creator :person:KrippendorffK ;
     bibo:authorList (
         :person:KrippendorffK
     ) ;
@@ -2666,7 +2493,6 @@
 :reading:Krapp2024
     a :Reading, bibo:Book ;
     dc:title "Computing Legacies: Digital Cultures of Simulation" ;
-    dc:creator :person:KrappP ;
     bibo:authorList (
         :person:KrappP
     ) ;
@@ -2678,7 +2504,6 @@
     a :Reading, bibo:BookSection ;
     owl:sameAs <https://doi.org/10.1007/978-3-032-11631-4_2> ;
     dc:title "From Sensemaking in to Sensemaking as Organizing: The Evolution of Weick’s Thought" ;
-    dc:creator :person:KuikenB ;
     bibo:authorList (
         :person:KuikenB
     ) ;
@@ -2690,7 +2515,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.48550/arXiv.2505.11581> ;
     dc:title "Questioning Representational Optimism in Deep Learning: The Fractured Entangled Representation Hypothesis" ;
-    dc:creator :person:KumarA, :person:CluneJ, :person:LehmanJ, :person:StanleyKO ;
     bibo:authorList (
         :person:KumarA
         :person:CluneJ
@@ -2707,7 +2531,6 @@
 :reading:Labov1973
     a :Reading , bibo:BookSection ;
     dc:title "The boundaries of words and their meanings" ;
-    dc:creator :person:LabovW ;
     bibo:authorList (
         :person:LabovW
     ) ;
@@ -2718,7 +2541,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/0263276415623063> ;
     dc:title "An interview with Philip Mirowski" ;
-    dc:creator :person:LashS, :person:DragosB, :person:MirowskiP ;
     bibo:authorList (
         :person:LashS
         :person:DragosB
@@ -2738,7 +2560,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1111/j.1468-4446.2012.01428.x> ;
     dc:title "‘The whole is always smaller than its parts’ – a digital test of Gabriel Tardes' monads" ;
-    dc:creator :person:LatourB, :person:JensenP, :person:VenuriniT, :person:GrauwinS, :person:BoullierD ;
     bibo:authorList (
         :person:LatourB
         :person:JensenP
@@ -2760,7 +2581,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/0306312712456947> ;
     dc:title "Slippery: Field notes in empirical ontology" ;
-    dc:creator :person:LawJ, :person:LienM ;
     bibo:authorList (
         :person:LawJ
         :person:LienM
@@ -2778,7 +2598,6 @@
 :reading:LeGuin2020
     a :Reading, bibo:Book ;
     dc:title "The carrier bag theory of fiction" ;
-    dc:creator :person:LeGuinU ;
     bibo:authorList (
         :person:LeGuinU
     ) ;
@@ -2790,7 +2609,6 @@
     owl:sameAs <http://doi.org/10.1145/2901790.2901840> ;
     dc:title "Ontological Surprises: A Relational Perspective on Machine Learning" ;
     bibo:shortTitle "Ontological Surprises" ;
-    dc:creator :person:LeahuL ;
     bibo:authorList (
         :person:LeahuL
     ) ;
@@ -2802,7 +2620,6 @@
 :reading:Legg
     a :Reading, bibo:BookSection ;
     dc:title "Peirce and Generative AI" ;
-    dc:creator :person:LeggC ;
     bibo:authorList (
         :person:LeggC
     ) ;
@@ -2812,7 +2629,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1002/asi.24120> ;
     dc:title "Modeling the relationship between scientific and bibliographic classification for music" ;
-    dc:creator :person:LeeD, :person:RobinsonL, :person:BawdenD ;
     bibo:authorList (
         :person:LeeD
         :person:RobinsonL
@@ -2831,14 +2647,12 @@
     a :Reading, bibo:BookSection ;
     owl:sameAs <https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html#CHAPTER_THREE> ;
     dc:title "Technology and Dominance. The Grandeur of Humanity in Light of the Promises of AI" ;
-    dc:creator :person:LeoXIV ;
     bibo:authorList (
         :person:LeoXIV
     ) ;
     dc:isPartOf [
         a bibo:Book ;
         dc:title "Magnifica Humanitas" ;
-        dc:creator :person:LeoXIV ;
         bibo:authorList (
             :person:LeoXIV
         ) ;
@@ -2850,7 +2664,6 @@
 :reading:Levine2015
     a :Reading, bibo:Book ;
     dc:title "Forms: Whole, rhythm, hierarchy, network" ;
-    dc:creator :person:LevineC ;
     bibo:authorList (
         :person:LevineC
     ) ;
@@ -2861,7 +2674,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1086/713551> ;
     dc:title "Wittgenstein in the machine" ;
-    dc:creator :person:LiuL ;
     bibo:authorList (
         :person:LiuL
     ) ;
@@ -2879,7 +2691,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1086/726293> ;
     dc:title "After Turing: How philosophy migrated to the AI lab" ;
-    dc:creator :person:LiuL ;
     bibo:authorList ( :person:LiuL ) ;
     dc:isPartOf [
         a bibo:Issue ;
@@ -2895,7 +2706,6 @@
     a :Reading, bibo:Report ;
     bibo:uri "https://arxiv.org/abs/2607.01776" ;
     dc:title "AI Virtue: What is \"Good\" Knowledge in the Age of Artificial Intelligence?" ;
-    dc:creator :person:LiuA ;
     bibo:authorList (
         :person:LiuA
     ) ;
@@ -2905,7 +2715,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1002/asi.23544> ;
     dc:title "Thesaurus structure, descriptive parameters, and scale" ;
-    dc:creator :person:LoseeR ;
     bibo:authorList (
         :person:LoseeR
     ) ;
@@ -2925,7 +2734,6 @@
     dc:title "Inventive Methods: The Happening of the Social" ;
     dc:date "2014" ;
     dc:publisher :publisher:Routledge ;
-    bibo:editor :person:LuryC, :person:WakefordN ;
     bibo:editorList (
         :person:LuryC
         :person:WakefordN
@@ -2936,7 +2744,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.3384/VS.2001-5992.2024.11.1.38-59> ;
     dc:title "Lessons in relevance from the prototyping of a recommendation app" ;
-    dc:creator :person:LuryC , :person:DayS , :person:SimonA , :person:TironiM , :person:ValderramaM , :person:WarkS ;
     bibo:authorList (
         :person:LuryC
         :person:DayS
@@ -2957,7 +2764,6 @@
 :reading:Lyman1995
     a :Reading, bibo:AcademicArticle ;
     dc:title "What is computer literacy and what is its place in liberal education?" ;
-    dc:creator :person:LymanP ;
     bibo:authorList (
         :person:LymanP
     ) ;
@@ -2974,7 +2780,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1007/BF01305848> ;
     dc:title "On making explicit" ;
-    dc:creator :person:LynchM ;
     bibo:authorList (
         :person:LynchM
     ) ;
@@ -2986,7 +2791,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.5210/fm.v22i12.8097> ;
     dc:title "Stewardship in the “Age of Algorithms”" ;
-    dc:creator :person:CliffL ;
     bibo:authorList (
         :person:CliffL
     ) ;
@@ -3003,7 +2807,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1002/asi.24441> ;
     dc:title "Understanding information: Adding a non‐individualistic lens" ;
-    dc:creator :person:MaY ;
     bibo:authorList (
         :person:MaY
     ) ;
@@ -3019,7 +2822,6 @@
     owl:sameAs <http://www.worldcat.org/oclc/64555493> ;
     dc:title "Transductions: Bodies and Machines at Speed" ;
     bibo:shortTitle "Transductions" ;
-    dc:creator :person:MackenzieA ;
     bibo:authorList (
         :person:MackenzieA
     ) ;
@@ -3029,7 +2831,6 @@
 :reading:Machlup1983
     a :Reading, bibo:BookSection ;
     dc:title "Cultural diversity in studies of information" ;
-    dc:creator :person:MachlupF, :person:MansfieldU ;
     bibo:authorList (
         :person:MachlupF
         :person:MansfieldU
@@ -3042,7 +2843,6 @@
     owl:sameAs <http://www.worldcat.org/oclc/1017932995> ;
     dc:title "Machine learners: archaeology of a data practice" ;
     bibo:shortTitle "Machine learners" ;
-    dc:creator :person:MackenzieA ;
     bibo:authorList (
         :person:MackenzieA
     ) ;
@@ -3054,7 +2854,6 @@
     owl:sameAs <https://doi.org/10.1177/2053951718778310> ;
     dc:title "Personalization and probabilities: Impersonal propensities in online grocery shopping" ;
     bibo:shortTitle "Personalization and probabilities" ;
-    dc:creator :person:MackenzieA ;
     bibo:authorList (
         :person:MackenzieA
     ) ;
@@ -3070,7 +2869,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1080/1600910X.2023.2185874> ;
     dc:title "Some-any: approximating personalization in contemporary ensembles" ;
-    dc:creator :person:MackenzieA ;
     bibo:authorList (
         :person:MackenzieA
     ) ;
@@ -3086,7 +2884,6 @@
     owl:sameAs <http://doi.org/10.1080/01972243.2016.1153010> ;
     dc:title "Big data privacy: The datafication of personal information" ;
     bibo:shortTitle "Big data privacy" ;
-    dc:creator :person:MaiJ ;
     bibo:authorList (
         :person:MaiJ
     ) ;
@@ -3104,7 +2901,6 @@
     a :Reading, bibo:BookSection ;
     owl:sameAs <https://doi.org/10.1515/9781399541091-014> ;
     dc:title "Simondon and Information: A Qualitative Topological Concept" ;
-    dc:creator :person:MalaspinaC ;
     bibo:authorList (
         :person:MalaspinaC
     ) ;
@@ -3115,7 +2911,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1525/rep.2016.135.1.1> ;
     dc:title "Building a Better Description" ;
-    dc:creator :person:MarcusS, :person:LoveH, :person:BestS ;
     bibo:authorList (
         :person:MarcusS
         :person:LoveH
@@ -3135,7 +2930,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1080/00131857.2017.1323624> ;
     dc:title "Page, text and screen in the university: Revisiting the Illich hypothesis" ;
-    dc:creator :person:MarinL , :person:MasscheleinJ , :person:SimonsM ;
     bibo:authorList (
         :person:MarinL
         :person:MasscheleinJ
@@ -3156,7 +2950,6 @@
     owl:sameAs <https://doi.org/10.7551/mitpress/13562.001.0001> , <http://www.worldcat.org/oclc/1353637583> ;
     dc:title "Selling the American People: Advertising, Optimization, and the Origins of Adtech" ;
     bibo:shortTitle "Selling the American People" ;
-    dc:creator :person:McGuiganL ;
     bibo:authorList (
         :person:McGuiganL
     ) ;
@@ -3167,7 +2960,6 @@
     a :Reading, bibo:Book ;
     owl:sameAs <http://www.worldcat.org/oclc/228434618> ;
     dc:title "Verbi-voco-visual Explorations" ;
-    dc:creator :person:McLuhanM, :person:PapanekVJ, :person:BessingerJB, :person:PolanyiK, :person:HollisCC, :person:HoggD, :person:JonesJ ;
     bibo:authorList (
         :person:McLuhanM
         :person:PapanekVJ
@@ -3184,7 +2976,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://dx.doi.org/10.1145/3594737> ;
     dc:title "Data Statements: From Technical Concept to Community Practice" ;
-    dc:creator :person:McMillanMajorA , :person:BenderE , :person:FriedmanB ;
     bibo:authorList (
         :person:McMillanMajorA
         :person:BenderE
@@ -3200,7 +2991,6 @@
 :reading:Mead1968
     a :Reading , bibo:BookSection ;
     dc:title "Cybernetics of cybernetics" ;
-    dc:creator :person:MeadM ;
     bibo:authorList (
         :person:MeadM
     ) ;
@@ -3209,7 +2999,6 @@
 :reading:Medina2011
     a :Reading, bibo:Book ;
     dc:title "Introduction: Political and Technological Visions" ;
-    dc:creator :person:MedinaE ;
     bibo:authorList (
         :person:MedinaE
     ) ;
@@ -3220,7 +3009,6 @@
     a :Reading, :ConferencePaper ;
     owl:sameAs <https://doi.org/10.1145/504216.504236> ;
     dc:title "Hypertext structure as the evenyt of connection" ;
-    dc:creator :person:MilesA ;
     bibo:authorList (
         :person:MilesA
     ) ;
@@ -3233,7 +3021,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.2307/2027123> ;
     dc:title "Biosemantics" ;
-    dc:creator :person:MillikanR ;
     bibo:authorList (
         :person:MillikanR
     ) ;
@@ -3251,7 +3038,6 @@
     a :Reading, bibo:Book ;
     dc:title "The knowledge we have lost in information: The history of information in modern economics" ;
     bibo:shortTitle "The knowledge we have lost in information" ;
-    dc:creator :person:MirowskiP, :person:NikKhahE ;
     bibo:authorList (
         :person:MirowskiP
         :person:NikKhahE
@@ -3264,7 +3050,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1007/s10606-012-9167-1> ;
     dc:title "From Artefacts to Infrastructures" ;
-    dc:creator :person:MonteiroE, :person:PollockN, :person:HansethO, :person:WilliamsR ;
     bibo:authorList (
         :person:MonteiroE
     :person:PollockN
@@ -3286,7 +3071,6 @@
     owl:sameAs <http://doi.org/10.7551/mitpress/12245.001.0001> ;
     dc:title "Power of position: Classification and the biodiversity sciences" ;
     bibo:shortTitle "Power of position" ;
-    dc:creator :person:MontoyaR ;
     bibo:authorList (
         :person:MontoyaR
     ) ;
@@ -3298,7 +3082,6 @@
     a :Reading, bibo:Book ;
     dc:title "On trails: An exploration" ;
     bibo:shortTitle "On trails" ;
-    dc:creator :person:MoorR ;
     bibo:authorList (
         :person:MoorR
     ) ;
@@ -3309,7 +3092,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1353/wsq.2013.0087> ;
     dc:title "Structurelessness, Structure, and Queer Movements" ;
-    dc:creator :person:MooreD ;
     bibo:authorList (
         :person:MooreD
     ) ;
@@ -3320,7 +3102,6 @@
 :reading:Morozov2019
     a :Reading, bibo:AcademicArticle ;
     dc:title "Digital Socialism? The Calculation Debate in the Age of Big Data" ;
-    dc:creator :person:MorozovE ;
     bibo:authorList (
         :person:MorozovE
     ) ;
@@ -3335,7 +3116,6 @@
 :reading:Morozov2022
     a :Reading, bibo:AcademicArticle ;
     dc:title "Critique of techno feudal reason" ;
-    dc:creator :person:MorozovE ;
     bibo:authorList (
         :person:MorozovE
     ) ;
@@ -3350,7 +3130,6 @@
 :reading:Mrazek2002a
     a :Reading, bibo:BookSection ;
     dc:title "Language as Asphalt" ;
-    dc:creator :person:MrazekR ;
     bibo:authorList (
         :person:MrazekR
     ) ;
@@ -3360,7 +3139,6 @@
 :reading:Mrazek2002b
     a :Reading, bibo:BookSection ;
     dc:title "Let Us Become Radio Mechanics" ;
-    dc:creator :person:MrazekR ;
     bibo:authorList (
         :person:MrazekR
     ) ;
@@ -3372,7 +3150,6 @@
     skos:editorialNote "FIXME: Make this a chapter out of the book" ;
     owl:sameAs <https://www.worldcat.org/oclc/1170551908> ;
     dc:title "Being singular plural" ;
-    dc:creator :person:NancyJ ;
     bibo:authorList (
         :person:NancyJ
     ) ;
@@ -3384,7 +3161,6 @@
     a :Reading, bibo:Book ;
     owl:sameAs <http://www.worldcat.org/oclc/23253583> ;
     dc:title "Computing, a human activity" ;
-    dc:creator :person:NaurP ;
     bibo:authorList (
         :person:NaurP
     ) ;
@@ -3395,7 +3171,6 @@
 :reading:Noble2017
     a :Reading, bibo:AcademicArticle ;
     dc:title "Out of the Black Box" ;
-    dc:creator :person:NobleS , :person:RobertsS ;
     bibo:authorList (
         :person:NobleS
         :person:RobertsS
@@ -3411,7 +3186,6 @@
     a :Reading, bibo:Book ;
     owl:sameAs <http://www.worldcat.org/oclc/987591529> ;
     dc:title "Algorithms of Oppression: How Search Engines Reinforce Racism" ;
-    dc:creator :person:NobleS ;
     bibo:authorList (
         :person:NobleS
     ) ;
@@ -3423,7 +3197,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1353/tech.2014.0031> ;
     dc:title "When Technology Became Language: The Origins of the Linguistic Conception of Computer Programming, 1950–1960" ;
-    dc:creator :person:NofreD, :person:PriestleyM, :person:AlbertsG ;
     bibo:authorList (
         :person:NofreD
         :person:PriestleyM
@@ -3441,7 +3214,6 @@
 :reading:Offert2017
     a :Reading , bibo:AcademicArticle ;
     dc:title "Intuition and Epistemology of High-Dimensional Vector Space" ;
-    dc:creator :person:OffertF ;
     bibo:authorList (
       :person:OffertF
     ) ;
@@ -3456,7 +3228,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.48550/arXiv.2405.09788> ;
     dc:title "Synthesizing Proteins on the Graphics Card. Protein Folding and the Limits of Critical AI Studies" ;
-    dc:creator :person:OffertF , :person:KimP , :person:CaiQ ;
     bibo:authorList (
         :person:OffertF
         :person:KimP
@@ -3473,7 +3244,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.48550/arXiv.2411.18833> ;
     dc:title "The Method of Critical AI Studies, A Propaedeutic" ;
-    dc:creator :person:OffertF , :person:DhaliwalRS ;
     bibo:authorList (
         :person:OffertF
         :person:DhaliwalRS
@@ -3490,7 +3260,6 @@
     owl:sameAs <http://www.worldcat.org/oclc/34906105> ;
     dc:title "Talking About Machines: An Ethnography of a Modern Job" ;
     bibo:shortTitle "Talking About Machines" ;
-    dc:creator :person:OrrJ ;
     bibo:authorList (
         :person:OrrJ
     );
@@ -3501,7 +3270,6 @@
 :reading:OverwijkJ2025
     a :Reading, bibo:Book ;
     dc:title "Cybernetic Capitalism: A Critical Theory of the Incommunicable" ;
-    dc:creator :person:OverwijkJ ;
     bibo:authorList (
         :person:OverwijkJ
     ) ;
@@ -3514,7 +3282,6 @@
     owl:sameAs <http://www.worldcat.org/oclc/873479453> ;
     dc:title "The Ontogeny of Information: Developmental Systems and Evolution" ;
     bibo:shortTitle "The Ontogeny of Information" ;
-    dc:creator :person:OyamaS ;
     bibo:authorList (
         :person:OyamaS
     );
@@ -3525,7 +3292,6 @@
 :reading:Packer2018
     a :Reading, bibo:AcademicArticle ;
     dc:title "Text embedding models contain bias. Here's why that matters." ;
-    dc:creator :person:PackerB, :person:HalpernY, :person:GuajardoCespedesM, :person:MitchellM ;
     bibo:authorList (
       :person:PackerB
       :person:HalpernY
@@ -3543,7 +3309,6 @@
     a :Reading, bibo:Book ;
     dc:title "How to See Like a Machine: Images After AI" ;
     bibo:shortTitle "How to See Like a Machine" ;
-    dc:creator :person:PaglenT ;
     bibo:authorList (
         :person:PaglenT
     ) ;
@@ -3554,7 +3319,6 @@
 :reading:Palmer2013
     a :Reading, bibo:AcademicArticle ;
     dc:title "Foundations of data curation: The pedagogy and practice of “purposeful work” with research data" ;
-    dc:creator :person:PalmerC, :person:WeberN, :person:MunozT, :person:RenearA ;
     bibo:authorList (
         :person:PalmerC
         :person:WeberN
@@ -3572,7 +3336,6 @@
     a :Reading, bibo:Book ;
     owl:sameAs <http://doi.org/10.5749/minnesota/9780816695515.001.0001> ;
     dc:title "A Geology of Media" ;
-    dc:creator :person:ParikkaJ ;
     bibo:authorList (
         :person:ParikkaJ
     ) ;
@@ -3585,7 +3348,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/02632764211048548> ;
     dc:title "Interactive computation and artificial epistemologies" ;
-    dc:creator :person:ParisiL ;
     bibo:authorList (
         :person:ParisiL
     ) ;
@@ -3603,7 +3365,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1215/10418385-8955836> ;
     dc:title "How to Make a Class: Hayek’s Neoliberalism and the Origins of Connectionism" ;
-    dc:creator :person:Pasquinelli ;
     bibo:authorList (
         :person:Pasquinelli
     ) ;
@@ -3622,7 +3383,6 @@
     owl:sameAs <http://www.worldcat.org/oclc/1353949626> ;
     dc:title "The Eye of the Master: A Social History of Artificial Intelligence" ;
     bibo:shortTitle "The Eye of the Master" ;
-    dc:creator :person:Pasquinelli ;
     bibo:authorList (
         :person:Pasquinelli
     ) ;
@@ -3634,7 +3394,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1007/s00146-026-03094-7> ;
     dc:title "Machine, organism and language: a comparative epistemology of AI models" ;
-    dc:creator :person:Pasquinelli ;
     bibo:authorList (
         :person:Pasquinelli
     ) ;
@@ -3651,7 +3410,6 @@
     owl:sameAs <http://doi.org/10.1145/2998181.2998331> ;
     dc:title "Data Vision: Learning to See Through Algorithmic Abstraction" ;
     bibo:shortTitle "Data Vision" ;
-    dc:creator :person:PassiS, :person:JacksonS ;
     bibo:authorList (
         :person:PassiS
         :person:JacksonS
@@ -3666,7 +3424,6 @@
     owl:sameAs <https://doi.org/10.1057/s41286-023-00170-x> ;
     dc:title "Intuition as a “trained thing”: sensing, thinking, and speculating in computational cultures" ;
     bibo:shortTitle "Intuition as a “trained thing”" ;
-    dc:creator :person:PedwellC ;
     bibo:authorList (
         :person:PedwellC
     ) ;
@@ -3683,7 +3440,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1108/JD-04-2023-0074> ;
     dc:title "The identity of information science" ;
-    dc:creator :person:PetrasV ;
     bibo:authorList (
         :person:PetrasV
     ) ;
@@ -3698,7 +3454,6 @@
     a :Reading, :ConferencePaper ;
     owl:sameAs <https://doi.org/10.48550/arXiv.2208.02957> ;
     dc:title "Meaning without reference in large language models" ;
-    dc:creator :person:PiantadosiS , :person:HillF ;
     bibo:authorList (
         :person:PiantadosiS
         :person:HillF
@@ -3711,7 +3466,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.48550/arXiv.2505.17080> ;
     dc:title "Not Minds, but Signs: Reframing LLMs through Semiotics" ;
-    dc:creator :person:PiccaD ;
     bibo:authorList (
         :person:PiccaD
     ) ;
@@ -3727,7 +3481,6 @@
     owl:sameAs <http://www.worldcat.org/oclc/832588301> ;
     dc:title "The Mangle of Practice: Time, Agency, and Science" ;
     bibo:shortTitle "The Mangle of Practice" ;
-    dc:creator :person:PickeringA ;
     bibo:authorList (
         :person:PickeringA
     ) ;
@@ -3739,7 +3492,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/1461444816661553> ;
     dc:title "Infrastructure studies meet platform studies in the age of Google and Facebook" ;
-    dc:creator :person:PlantinJ, :person:LagozeC, :person:EdwardsP, :person:SandvigC ;
     bibo:authorList (
         :person:PlantinJ
     :person:LagozeC
@@ -3757,7 +3509,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/20539517211007510> ;
     dc:title "The data archive as factory: Alienation and resistance of data processors" ;
-    dc:creator :person:PlantinJ ;
     bibo:authorList (
         :person:PlantinJ
     ) ;
@@ -3774,7 +3525,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://dx.doi.org/10.1177/20539517211029322> ;
     dc:title "Reading datasets: Strategies for interpreting the politics of data signification" ;
-    dc:creator :person:PoirierL ;
     bibo:authorList (
         :person:PoirierL
     ) ;
@@ -3791,7 +3541,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://dx.doi.org/10.1177/03063127261424496> ;
     dc:title "Re-Formalizing owl:sameas: Iterating Meaning-Making in a Computer Ontology Language" ;
-    dc:creator :person:PoirierL ;
     bibo:authorList (
         :person:PoirierL
     ) ;
@@ -3808,7 +3557,6 @@
     a :Reading, bibo:BookSection ;
     dc:title "Building a collective knowledge management system: knowledge-editing versus knowledge-eliciting techniques" ;
     bibo:shortTitle "Building a collective knowledge management system" ;
-    dc:creator :person:PoitouJ ;
     bibo:authorList (
         :person:PoitouJ
     ) ;
@@ -3820,7 +3568,6 @@
     owl:sameAs <http://www.worldcat.org/oclc/1127536312> ;
     dc:title "Time and trauma: Thinking through Heidegger in the thirties" ;
     bibo:shortTitle "Time and trauma" ;
-    dc:creator :person:PoltR ;
     bibo:authorList (
         :person:PoltR
     ) ;
@@ -3832,7 +3579,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1007/s00146-021-01379-7> ;
     dc:title "Psychoanalyzing artificial intelligence: the case of Replika" ;
-    dc:creator :person:PossatiL ;
     bibo:authorList (
         :person:PossatiL
     ) ;
@@ -3848,7 +3594,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1007/s10699-022-09878-6> ;
     dc:title "From Turing to Peirce. A semiotic interpretation of computation" ;
-    dc:creator :person:PossatiL ;
     bibo:authorList (
         :person:PossatiL
     ) ;
@@ -3865,7 +3610,6 @@
     owl:sameAs <https://doi.org/10.1215/0094033X-12578243> ;
     dc:title "Symbolic Throughput: On the Semiotics of Reasoning in Models and Humans" ;
     bibo:shortTitle "Symbolic Throughput" ;
-    dc:creator :person:PourciauS, :person:WeatherbyL ;
     bibo:authorList (
         :person:PourciauS
         :person:WeatherbyL
@@ -3885,7 +3629,6 @@
     owl:sameAs <https://doi.org/10.1080/030851400360497> ;
     dc:title "Monetized time-space: derivatives – money’s ‘new imaginary’?" ;
     bibo:shortTitle "Monetized time-space" ;
-    dc:creator :person:PrykeM , :person:AllenJ ;
     bibo:authorList (
         :person:PrykeM
         :person:AllenJ
@@ -3904,7 +3647,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/03063127211010972> ;
     dc:title "Managing exactness and vagueness in computer science work: Programming and self-repair in meetings" ;
-    dc:creator :person:PutzO ;
     bibo:authorList (
         :person:PutzO
     ) ;
@@ -3920,7 +3662,6 @@
     skos:editorialNote "FIXME: preprint?" ;
     owl:sameAs <http://doi.org/10.1108/JD-02-2021-0037> ;
     dc:title "The trajectory of linked data in late capitalism" ;
-    dc:creator :person:RadioE, :person:KalwaraJ ;
     bibo:authorList (
         :person:RadioE
         :person:KalwaraJ
@@ -3937,7 +3678,6 @@
     owl:sameAs <http://doi.org/10.1007/BF01305844> ;
     dc:title "A comment on Lucy Suchman's “Do categories have politics?”" ;
     bibo:shortTitle "A comment on Lucy Suchman's “do categories have politics?" ;
-    dc:creator :person:RandallD ;
     bibo:authorList (
         :person:RandallD
     ) ;
@@ -3950,7 +3690,6 @@
     owl:sameAs <http://doi.org/10.2307/j.ctvdf0kpk> ;
     dc:title "The evolution of knowledge: Rethinking science for the Anthropocene" ;
     bibo:shortTitle "The evolution of knowledge" ;
-    dc:creator :person:RennJ ;
     bibo:authorList (
         :person:RennJ
     ) ;
@@ -3963,7 +3702,6 @@
     owl:sameAs <http://doi.org/10.1215/9780822391333> ;
     dc:title "An epistemology of the concrete: Twentieth-century histories of life" ;
     bibo:shortTitle "An epistemology of the concrete" ;
-    dc:creator :person:RheinbergerH ;
     bibo:authorList (
         :person:RheinbergerH
     ) ;
@@ -3975,14 +3713,12 @@
     a :Reading, bibo:BookSection ;
     owl:sameAs <https://doi.org/10.7551/mitpress/15622.003.0006> ;
     dc:title "How to Study an Ecology of Research Infrastructures" ;
-    dc:creator :person:RibesD ;
     bibo:authorList (
         :person:RibesD
     ) ;
     dc:isPartOf [
         a bibo:Book ;
         dc:title "Machineries of Similarity and Difference" ;
-        dc:creator :person:RibesD ;
         bibo:authorList (
             :person:RibesD
         ) ;
@@ -3997,7 +3733,6 @@
     owl:sameAs <http://doi.org/10.1145/2998181.2998344> ;
     dc:title "Notes on the Concept of Data Interoperability: Cases from an Ecology of AIDS Research Infrastructures" ;
     bibo:shortTitle "Notes on the Concept of Data Interoperability" ;
-    dc:creator :person:RibesD ;
     bibo:authorList (
         :person:RibesD
     ) ;
@@ -4009,7 +3744,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1177/0162243918798899> ;
     dc:title "STS, Meet Data Science, Once Again" ;
-    dc:creator :person:RibesD ;
     bibo:authorList (
         :person:RibesD
     ) ;
@@ -4028,7 +3762,6 @@
     owl:sameAs <http://doi.org/10.1080/1369118X.2016.1181195> ;
     dc:title "Scrutinizing an algorithmic technique: the Bayes classifier as interested reading of reality" ;
     bibo:shortTitle "Scrutinizing an algorithmic technique" ;
-    dc:creator :person:RiederB ;
     bibo:authorList (
         :person:RiederB
     ) ;
@@ -4047,7 +3780,6 @@
     owl:sameAs <https://doi.org/10.1177/1354856517736982> ;
     dc:title "From ranking algorithms to ‘ranking cultures’: Investigating the modulation of visibility in YouTube search results" ;
     bibo:shortTitle "From ranking algorithms to ‘ranking cultures’" ;
-    dc:creator :person:RiederB, :person:MatamorosFernandezA, :person:CorominaO ;
     bibo:authorList (
         :person:RiederB
         :person:MatamorosFernandezA
@@ -4068,7 +3800,6 @@
     owl:sameAs <https://doi.org/10.2307/j.ctv12sdvf1> ;
     dc:title "Engines of order: A mechanology of algorithmic techniques" ;
     bibo:shortTitle "Engines of order" ;
-    dc:creator :person:RiederB ;
     bibo:authorList (
         :person:RiederB
     ) ;
@@ -4081,7 +3812,6 @@
     owl:sameAs <https://doi.org/10.6092/issn.1971-8853/15910> ;
     dc:title "Mapping Value(s) in AI: Methodological Directions for Examining Normativity in Complex Technical Systems" ;
     bibo:shortTitle "Mapping Value(s) in AI" ;
-    dc:creator :person:RiederB , :person:GordonG , :person:SilenoG ;
     bibo:authorList (
         :person:RiederB
         :person:GordonG
@@ -4101,7 +3831,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1093/llc/fqac066> ;
     dc:title "Expanding the history of humanities computing: Hugh Kenner’s conversational criticism" ;
-    dc:creator :person:RoachR ;
     bibo:authorList (
         :person:RoachR
     ) ;
@@ -4118,7 +3847,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.48550/arXiv.2608.18041> ;
     dc:title "Language Has Two Parameters: Narrative-Induced Semantic Plasticity and Phase-Sensitive Interpretation" ;
-    dc:creator :person:RobbinsH ;
     bibo:authorList (
         :person:RobbinsH
     ) ;
@@ -4132,7 +3860,6 @@
 :reading:RoblesAnderson2016
     a :Reading, bibo:AcademicArticle ;
     dc:title "“One damn slide after another”: PowerPoint at every occasion for speech" ;
-    dc:creator :person:RoblesAndersonE, :person:SvenssonP ;
     bibo:authorList (
         :person:RoblesAndersonE
         :person:SvenssonP
@@ -4150,7 +3877,6 @@
     a :Reading, bibo:Book ;
     dc:title "Governing the soul: the shaping of the private self" ;
     bibo:shortTitle "Governing the soul" ;
-    dc:creator :person:RoseN ;
     bibo:authorList (
         :person:RoseN
     ) ;
@@ -4163,7 +3889,6 @@
     a :Reading, bibo:Book ;
     dc:title "Who gets what and why: The new economics of matchmaking and market design" ;
     bibo:shortTitle "Who gets what and why" ;
-    dc:creator :person:RothA ;
     bibo:authorList (
         :person:RothA
     ) ;
@@ -4174,7 +3899,6 @@
 :reading:Rotman2008
     a :Reading, bibo:Book ;
     dc:title "Becoming Beside Ourselves: The Alphabet, Ghosts, and Distributed Human Being" ;
-    dc:creator :person:RotmanB ;
     bibo:authorList (
         :person:RotmanB
     ) ;
@@ -4186,7 +3910,6 @@
 :reading:Rouvroy2011
     a :Reading, bibo:BookSection ;
     dc:title "Technology, virtuality and utopia: Governmentality in an age of autonomic computing" ;
-    dc:creator :person:RouvroyA ;
     bibo:authorList (
         :person:RouvroyA
     ) ;
@@ -4196,7 +3919,6 @@
     a :Reading, bibo:Book ;
     owl:sameAs <https://doi.org/10.1017/CBO9781139856553> ;
     dc:title "Open standards and the digital age" ;
-    dc:creator :person:RussellA ;
     bibo:authorList (
         :person:RussellA
     ) ;
@@ -4210,7 +3932,6 @@
     owl:sameAs <https://doi.org/10.1080/07421222.2000.11045652> ;
     dc:title "Conversation Map: An Interface for Very Large-Scale Conversations" ;
     bibo:shortTitle "Conversation Map" ;
-    dc:creator :person:SackW ;
     bibo:authorList (
         :person:SackW
     ) ;
@@ -4228,7 +3949,6 @@
     a :Reading, bibo:Book ;
     owl:sameAs <http://www.worldcat.org/oclc/1111739261> ;
     dc:title "The Software Arts" ;
-    dc:creator :person:SackW ;
     bibo:authorList (
         :person:SackW
     ) ;
@@ -4239,7 +3959,6 @@
 :reading:Sacks1972
     a :Reading, bibo:BookSection ;
     dc:title "On the analyzability of stories by children" ;
-    dc:creator :person:SacksH ;
     bibo:authorList (
         :person:SacksH
     ) ;
@@ -4249,7 +3968,6 @@
 :reading:Sadowski2025
     a :Reading, bibo:Book ;
     dc:title "The Mechanic and the Luddite: A Ruthless Criticism of Technology and Capitalism" ;
-    dc:creator :person:SadowskiJ ;
     bibo:authorList (
         :person:SadowskiJ
     ) ;
@@ -4261,7 +3979,6 @@
     a :Reading, bibo:Book ;
     dc:title "Alien agency: experimental encounters with art in the making" ;
     bibo:shortTitle "Alien agency" ;
-    dc:creator :person:SalterC ;
     bibo:authorList (
         :person:SalterC
     ) ;
@@ -4273,7 +3990,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1177/02632764251322062> ;
     dc:title "The post-choice society: Algorithmic prediction and the decentring of choice" ;
-    dc:creator :person:SchwarzO ;
     bibo:authorList (
         :person:SchwarzO
     ) ;
@@ -4287,7 +4003,6 @@
 :reading:Schmidgen2012
     a :Reading, bibo:AcademicArticle ;
     dc:title "Machine Cinematography" ;
-    dc:creator :person:SchmidgenH ;
     bibo:authorList (
         :person:SchmidgenH
     ) ;
@@ -4303,7 +4018,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1525/hsns.2026.56.4.295> ;
     dc:title "Making Problem Situations, from Psychology to Computing to Design" ;
-    dc:creator :person:SchmidtH ;
     bibo:authorList (
         :person:SchmidtH
     ) ;
@@ -4321,7 +4035,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.4230/TGDK.3.2.3> ;
     dc:title "GraphRAG on Technical Documents - Impact of Knowledge Graph Schema" ;
-    dc:creator :person:ScaffidiH, :person:HodkiewiczM, :person:WoodsC, :person:RoockeN ;
     bibo:authorList (
         :person:ScaffidiH
         :person:HodkiewiczM
@@ -4341,7 +4054,6 @@
     a :Reading, bibo:Book ;
     dc:title "Computing Taste: Algorithms and the Makers of Music Recommendation" ;
     bibo:shortTitle "Computing Taste" ;
-    dc:creator :person:SeaverN ;
     bibo:authorList (
         :person:SeaverN
     ) ;
@@ -4352,7 +4064,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.70064/mt.v10i1.1373> ;
     dc:title "Keep Computer Awake: Mouse Jigglers and the Technicity of Attention" ;
-    dc:creator :person:SeaverN ;
     bibo:authorList (
         :person:SeaverN
     ) ;
@@ -4370,7 +4081,6 @@
     a :Reading, bibo:Book ;
     dc:title "Thumbelina: The culture and technology of Millenials" ;
     bibo:shortTitle "Thumbelina" ;
-    dc:creator :person:SerresM ;
     bibo:authorList (
         :person:SerresM
     ) ;
@@ -4382,7 +4092,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1145/3649468> ;
     dc:title "Envisioning Information Access Systems: What Makes for Good Tools and a Healthy Web?" ;
-    dc:creator :person:ShahC, :person:BenderE ;
     bibo:authorList (
         :person:ShahC
         :person:BenderE
@@ -4400,7 +4109,6 @@
 :reading:Shavit2011
     a :Reading, bibo:BookSection ;
     dc:title "Transforming objects into data: how minute technicalities of recording “species location” entrench a basic challenge for biodiversity" ;
-    dc:creator :person:ShavitA, :person:GriesemerJ ;
     bibo:authorList (
         :person:ShavitA
         :person:GriesemerJ
@@ -4411,7 +4119,6 @@
     a :Reading, :ConferencePaper ;
     dc:title "The Missing Profession: Toward an Institution of Critical Technical Practice" ;
     bibo:shortTitle "The Missing Profession" ;
-    dc:creator :person:ShawR ;
     bibo:authorList (
         :person:ShawR
     ) ;
@@ -4422,7 +4129,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1215/0094033X-12578295> ;
     dc:title "Good Old-Fashioned Reading" ;
-    dc:creator :person:ShoemakerT ;
     bibo:authorList (
         :person:ShoemakerT
     ) ;
@@ -4441,7 +4147,6 @@
     a :Reading, bibo:Book ;
     dc:title "Cultural techniques: Grids, filters, doors, and other articulations of the real" ;
     bibo:shortTitle "Cultural techniques" ;
-    dc:creator :person:SiegertB ;
     bibo:authorList (
         :person:SiegertB
     ) ;
@@ -4453,8 +4158,6 @@
 :reading:Simmel1950
     a :Reading, bibo:Book ;
     dc:title "The Sociology of Georg Simmel" ;
-    dc:creator :person:SimmelG ;
-    bibo:editor :person:WolffK ;
     bibo:translator :person:WolffK ;
     bibo:editorList (
         :person:WolffK
@@ -4469,7 +4172,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/0263276414531052> ;
     dc:title "On Art Exhibitions" ;
-    dc:creator :person:SimmelG ;
     bibo:authorList (
         :person:SimmelG
     ) ;
@@ -4486,7 +4188,6 @@
 :reading:Simondon2016
     a :Reading, bibo:Book ;
     dc:title "On the modes of existence of technical objects" ;
-    dc:creator :person:SimondonG ;
     bibo:authorList (
         :person:SimondonG
     ) ;
@@ -4497,7 +4198,6 @@
     a :Reading, bibo:Book ;
     dc:title "System: The shaping of modern knowledge" ;
     bibo:shortTitle "System" ;
-    dc:creator :person:SiskinC ;
     bibo:authorList (
         :person:SiskinC
     ) ;
@@ -4509,7 +4209,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://dx.doi.org/10.1111/j.1475-682X.1974.tb01159.x> ;
     dc:title "The social construction of documentary reality" ;
-    dc:creator :person:SmithDorothy ;
     bibo:authorList (
         :person:SmithDorothy
     ) ;
@@ -4527,7 +4226,6 @@
     owl:sameAs <http://doi.org/10.3366/edinburgh/9780748641178.003.0008> ;
     dc:title "Deleuze and the Question of Desire: Towards an Immanent Theory of Ethics" ;
     bibo:shortTitle "Deleuze and the Question of Desire" ;
-    dc:creator :person:SmithD ;
     bibo:authorList (
         :person:SmithD
     ) ;
@@ -4539,7 +4237,6 @@
     owl:sameAs <http://doi.org/10.1215/00265667-3630844> ;
     dc:title "What Was “Close Reading”? A Century of Method in Literary Studies" ;
     bibo:shortTitle "What Was “Close Reading”?" ;
-    dc:creator :person:SmithB ;
     bibo:authorList (
         :person:SmithB
     ) ;
@@ -4557,7 +4254,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1353/hyp.2000.0029> ;
     dc:title "Container technologies" ;
-    dc:creator :person:SofiaZ ;
     bibo:authorList (
         :person:SofiaZ
     ) ;
@@ -4575,7 +4271,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1162/OCTO.a.545> ;
     dc:title "Latent spaces: AI, art, and the archive" ;
-    dc:creator :person:SomainiA ;
     bibo:authorList (
         :person:SomainiA
     ) ;
@@ -4592,7 +4287,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.31269/triplec.v22i2.1475> ;
     dc:title "Value and Productive Labour in the Era of Digital Technologies: Revisiting the Digital Labour Debate" ;
-    dc:creator :person:SorensenBB ;
     bibo:authorList (
         :person:SorensenBB
     ) ;
@@ -4610,7 +4304,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1353/wsq.2013.0077> ;
     dc:title "Being Together, After Nonprofitization" ;
-    dc:creator :person:SpadeD ;
     bibo:authorList (
         :person:SpadeD
     ) ;
@@ -4621,7 +4314,6 @@
 :reading:SpencerBrown1969
     a :Reading, bibo:Book ;
     dc:title "Laws of Form" ;
-    dc:creator :person:SpencerBrownG ;
     bibo:authorList (
         :person:SpencerBrownG
     ) ;
@@ -4633,7 +4325,6 @@
     owl:sameAs <http://doi.org/10.1177/030631289019003001> ;
     dc:title "Institutional Ecology, 'Translations' and Boundary Objects: Amateurs and Professionals in Berkeley's Museum of Vertebrate Zoology, 1907-39" ;
     bibo:shortTitle "Institutional Ecology, 'Translations' and Boundary Objects" ;
-    dc:creator :person:StarS, :person:GriesemerJ ;
     bibo:authorList (
         :person:StarS
         :person:GriesemerJ
@@ -4651,7 +4342,6 @@
 :reading:Star1995
     a :Reading, bibo:BookSection ;
     dc:title "The Politics of Formal Representation: Wizards, Gurus, and Organizational Complexity" ;
-    dc:creator :person:StarS ;
     bibo:authorList (
         :person:StarS
     ) ;
@@ -4662,7 +4352,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1017/bjt.2023.3> ;
     dc:title "Artificial intelligence and the conjectural sciences" ;
-    dc:creator :person:StarkL ;
     bibo:authorList (
         :person:StarkL
     ) ;
@@ -4677,7 +4366,6 @@
     a :Reading, bibo:BookSection ;
     owl:sameAs <http://doi.org/10.1215/9781478013037-014> ;
     dc:title "The politics of cable supply from the British Empire to Huawei Marine" ;
-    dc:creator :person:StarosielskiN ;
     bibo:authorList (
         :person:StarosielskiN
     ) ;
@@ -4689,7 +4377,6 @@
     a :Reading, bibo:Book ;
     dc:title "Saussure's linguistics, structuralism, and phenomenology: The <i>Course in General Linguistics</i> after a century" ;
     bibo:shortTitle "Saussure's linguistics, structuralism, and phenomenology" ;
-    dc:creator :person:StawarskaB ;
     bibo:authorList (
         :person:StawarskaB
     ) ;
@@ -4702,7 +4389,6 @@
     owl:sameAs <http://doi.org/10.1177/0959354316630619> ;
     dc:title "On standards and values: Between finite actuality and infinite possibility" ;
     bibo:shortTitle "On standards and values" ;
-    dc:creator :person:StennerP ;
     bibo:authorList (
         :person:StennerP
     ) ;
@@ -4720,7 +4406,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1080/15358593.2021.1934521> ;
     dc:title "The unremarked optimum: whiteness, optimization, and control in the database revolution" ;
-    dc:creator :person:StevensN, :person:HoffmannA, :person:FloriniS ;
     bibo:authorList (
         :person:StevensN
         :person:HoffmannA
@@ -4741,7 +4426,6 @@
     owl:sameAs <http://doi.org/10.1177/1461444814555950> ;
     dc:title "Rethinking the participatory web: A history of HotWired's “new publishing paradigm,” 1994–1997" ;
     bibo:shortTitle "Rethinking the participatory web" ;
-    dc:creator :person:StevensonM ;
     bibo:authorList (
         :person:StevensonM
     ) ;
@@ -4759,7 +4443,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1108/JD-03-2026-0162> ;
     dc:title "Legitimation trumps public librarianship's historic commitments and social purpose" ;
-    dc:creator :person:StevensonS ;
     bibo:authorList (
         :person:StevensonS
     ) ;
@@ -4776,7 +4459,6 @@
     owl:sameAs <https://doi.org/10.1080/24701475.2020.1725854> ;
     dc:title "Legacy systems: Internet histories of the abandoned, discontinued and forgotten" ;
     bibo:shortTitle "Legacy systems" ;
-    dc:creator :person:StevensonM, :person:HelmondA ;
     bibo:authorList (
         :person:StevensonM
         :person:HelmondA
@@ -4794,7 +4476,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.3389/fpsyg.2014.00654> ;
     dc:title "An enquiry concerning the nature of conceptual categories: A case-study on the social dimensions of human cognition" ;
-    dc:creator :person:StewartJ ;
     bibo:authorList (
         :person:StewartJ
     ) ;
@@ -4811,7 +4492,6 @@
     a :Reading, bibo:Book ;
     dc:title "Along the Archival Grain: Epistemic Anxieties and Colonial Common Sense" ;
     bibo:shortTitle "Along the Archival Grain" ;
-    dc:creator :person:StolerAL ;
     bibo:authorList (
         :person:StolerAL
     ) ;
@@ -4822,7 +4502,6 @@
 :reading:Styhre2010
     a :Reading, bibo:AcademicArticle ;
     dc:title "The Concept Of Transduction And Its Use In Organization Studies" ;
-    dc:creator :person:StyhreA ;
     bibo:authorList (
         :person:StyhreA
     ) ;
@@ -4839,7 +4518,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1007/BF00749015> ;
     dc:title "Do categories have politics?" ;
-    dc:creator :person:SuchmanL ;
     bibo:authorList (
         :person:SuchmanL
     ) ;
@@ -4858,7 +4536,6 @@
     owl:sameAs <http://doi.org/10.1007/BF01305852> ;
     dc:title "Speech acts and voices: Response to Winograd et al." ;
     bibo:shortTitle "Speech acts and voices" ;
-    dc:creator :person:SuchmanL ;
     bibo:authorList (
         :person:SuchmanL
     ) ;
@@ -4870,7 +4547,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1177/02632764251407520> ;
     dc:title "Towards an Ecology of Time: Revisiting Simondon's Genetic Method" ;
-    dc:creator :person:SunN ;
     bibo:authorList (
         :person:SunN
     ) ;
@@ -4885,7 +4561,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1109/MAHC.2021.3126649> ;
     dc:title "Russian logics and the culture of impossible: Part I–Recovering intelligentsia logics" ;
-    dc:creator :person:TatarchenkoK, :person:YermakovaA, :person:DeMolL ;
     bibo:authorList (
         :person:TatarchenkoK
         :person:YermakovaA
@@ -4905,7 +4580,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1109/MAHC.2021.3135714> ;
     dc:title "Russian logics and the culture of impossible: Part II–Reinterpreting algorithmic rationality" ;
-    dc:creator :person:TatarchenkoK, :person:YermakovaA, :person:DeMolL ;
     bibo:authorList (
         :person:TatarchenkoK
         :person:YermakovaA
@@ -4926,7 +4600,6 @@
     owl:sameAs <https://doi.org/10.1177/02632764231203185> ;
     dc:title "Why do experts and amateurs diverge in their tastings? A pragmatic analysis of perception" ;
     bibo:shortTitle "Why do experts and amateurs diverge in their tastings?" ;
-    dc:creator :person:TeilG ;
     bibo:authorList (
         :person:TeilG
     ) ;
@@ -4940,7 +4613,6 @@
 :reading:Tenen2017
     a :Reading, bibo:Book ;
     dc:title "Plain text: The poetics of computation" ;
-    dc:creator :person:TenenD ;
     bibo:authorList (
         :person:TenenD
     ) ;
@@ -4950,7 +4622,6 @@
 :reading:Tennis2013
     a :Reading, bibo:AcademicArticle ;
     dc:title "Ethos and ideology of knowledge organization: toward precepts for an engaged knowledge organization" ;
-    dc:creator :person:TennisJ ;
     bibo:authorList (
          :person:TennisJ
     ) ;
@@ -4968,7 +4639,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1002/asi.70132> ;
     dc:title "The ultimate forgery: A semiotic deconstruction of large language models as engines of simulated selfhood" ;
-    dc:creator :person:ThellefsenM, :person:FriedmanA ;
     bibo:authorList (
         :person:ThellefsenM
         :person:FriedmanA
@@ -4986,7 +4656,6 @@
 :reading:Thomas2018
     a :Reading, bibo:Book ;
     dc:title "Becoming-Social in a Networked Age" ;
-    dc:creator :person:ThomasN ;
     bibo:authorList (
         :person:ThomasN
     ) ;
@@ -4998,7 +4667,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1093/jopedu/qhae063> ;
     dc:title "Digital Bildung as semantic emplacement" ;
-    dc:creator :person:ThomasN ;
     bibo:authorList (
         :person:ThomasN
     ) ;
@@ -5016,7 +4684,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1177/2053951720934838> ;
     dc:title "Relational data paradigms: What do we learn by taking the materiality of databases seriously?" ;
-    dc:creator :person:ThomerA, :person:WickettK ;
     bibo:authorList (
         :person:ThomerA
         :person:WickettK
@@ -5034,7 +4701,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1038/s41562-020-0924-8> ;
     dc:title "Cultural influences on word meanings revealed through large-scale semantic alignment" ;
-    dc:creator :person:ThompsonB, :person:RobertsS, :person:LupyanG ;
     bibo:authorList (
         :person:ThompsonB
         :person:RobertsS
@@ -5053,14 +4719,12 @@
     a :Reading , bibo:BookSection ;
     dc:title "Simulation of personality: The interrelationships between affect, memory, thinking, perception, and action" ;
     bibo:shortTitle "Simulation of personality" ;
-    dc:creator :person:TomkinsS ;
     bibo:authorList ( :person:TomkinsS ) ;
     dc:isPartOf [
         a bibo:Book ;
         dc:date "1963" ;
         dc:publisher :publisher:Wiley ;
         dc:title "Computer Simulation of Personality: Frontier of Psychological Theory" ;
-        bibo:editor :person:TomkinsS , :person:MessickS ;
         bibo:editorList (
             :person:TomkinsS
             :person:MessickS
@@ -5072,7 +4736,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1080/1369118X.2023.2255656> ;
     dc:title "Algorithmic futures: the intersection of algorithms and evidentiary work" ;
-    dc:creator :person:TraceC, :person:HodgesJ ;
     bibo:authorList (
         :person:TraceC
         :person:HodgesJ
@@ -5090,7 +4753,6 @@
     a :Reading, bibo:Book ;
     owl:sameAs <http://doi.org/10.1515/9781400873548> ;
     dc:title "The mushroom at the end of the world: On the possibility of life in capitalist ruins" ;
-    dc:creator :person:TsingA ;
     bibo:authorList (
         :person:TsingA
     ) ;
@@ -5102,7 +4764,6 @@
     a :Reading, bibo:BookSection ;
     owl:sameAs <http://doi.org/10.1215/9781478022664-002> ;
     dc:title "The socialty of birds: Reflections on ontological edge effects" ;
-    dc:creator :person:TsingA ;
     bibo:authorList (
         :person:TsingA
     ) ;
@@ -5114,7 +4775,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1353/sub.2025.a969739> ;
     dc:title "On a Simondonian Theory of Signification at the Limits of Language and Information" ;
-    dc:creator :person:TuckwellJ ;
     bibo:authorList (
         :person:TuckwellJ
     ) ;
@@ -5132,7 +4792,6 @@
     a :Reading, bibo:AcademicArticle ;
     # owl:sameAs <http://doi.org/10.1080/24701475.2017.1307540> ;
     dc:title "Can we write a cultural history of the Internet? If so, how?" ;
-    dc:creator :person:TurnerF ;
     bibo:authorList (
         :person:TurnerF
     ) ;
@@ -5146,7 +4805,6 @@
     owl:sameAs <http://www.worldcat.org/oclc/1170487286> ;
     dc:title "Close to the machine: Technophilia and its discontents" ;
     bibo:shortTitle "Close to the machine" ;
-    dc:creator :person:UllmanE ;
     bibo:authorList (
         :person:UllmanE
     ) ;
@@ -5158,7 +4816,6 @@
     owl:sameAs <https://doi.org/10.1145/3593013.3594047> ;
     dc:title "Datafication genealogies beyond algorithmic fairness: Making up racialised subjects" ;
     bibo:shortTitle "Datafication genealogies beyond algorithmic fairness" ;
-    dc:creator :person:ValdiviaA , :person:TazzioliM ;
     bibo:authorList (
         :person:ValdiviaA
         :person:TazzioliM
@@ -5172,7 +4829,6 @@
     owl:sameAs <https://doi.org/10.1080/1369118X.2017.1294194> ;
     dc:title "Platform labor: on the gendered and racialized exploitation of low-income service work in the ‘on-demand’ economy" ;
     bibo:shortTitle "Platform labor" ;
-    dc:creator :person:VanDoornN ;
     bibo:authorList (
          :person:VanDoornN
     ) ;
@@ -5190,7 +4846,6 @@
     a :Reading, bibo:AcademicArticle ;
     dc:title "Doing the sheep good: facilitating engagement in digital humanities and creative arts research" ;
     bibo:shortTitle "Doing the sheep good" ;
-    dc:creator :person:VerhoevenD ;
     bibo:authorList (
         :person:VerhoevenD
     ) ;
@@ -5198,7 +4853,6 @@
         a bibo:Issue ;
         dc:date "2014/01/01" ;
         dc:isPartOf :journal:AdvancingDigitalHumanities ;
-        bibo:editor :person:ArthurP, :person:BodeK ;
         bibo:editorList (
             :person:ArthurP
             :person:BodeK
@@ -5211,7 +4865,6 @@
     a :Reading, bibo:AcademicArticle ;
     dc:title "Democratic Data: A Relational Theory For Data Governance" ;
     bibo:shortTitle "Democratic Data" ;
-    dc:creator :person:ViljoenS ;
     bibo:authorList (
         :person:ViljoenS
     ) ;
@@ -5226,7 +4879,6 @@
 :reading:Vismann2008a
     a :Reading, bibo:BookSection ;
     dc:title "Law's writing lessons" ;
-    dc:creator :person:VismannC ;
     bibo:authorList (
         :person:VismannC
     ) ;
@@ -5236,7 +4888,6 @@
 :reading:Vismann2008b
     a :Reading, bibo:BookSection ;
     dc:title "From translating to legislating" ;
-    dc:creator :person:VismannC ;
     bibo:authorList (
         :person:VismannC
     ) ;
@@ -5246,7 +4897,6 @@
 :reading:Vismann2008c
     a :Reading, bibo:BookSection ;
     dc:title "From documents to records" ;
-    dc:creator :person:VismannC ;
     bibo:authorList (
         :person:VismannC
     ) ;
@@ -5256,7 +4906,6 @@
 :reading:Vogl2022
     a :Reading , bibo:Book ;
     dc:title "Capital and Ressentiment: A Brief Theory of the Present" ;
-    dc:creator :person:VoglJ ;
     bibo:authorList ( :person:VoglJ ) ;
     dc:date "2022" ;
     dc:publisher :publisher:Polity .
@@ -5264,7 +4913,6 @@
 :reading:VonFoerster2002a
     a :Reading, bibo:BookSection ;
     dc:title "Images of Reality" ;
-    dc:creator :person:VonFoersterH, :person:PoerksenB ;
     bibo:authorList (
         :person:VonFoersterH
         :person:PoerksenB
@@ -5275,7 +4923,6 @@
 :reading:VonFoerster2002b
     a :Reading, bibo:BookSection ;
     dc:title "Perspectives in Practice" ;
-    dc:creator :person:VonFoersterH, :person:PoerksenB ;
     bibo:authorList (
         :person:VonFoersterH
         :person:PoerksenB
@@ -5286,7 +4933,6 @@
 :reading:VonFoerster2002c
     a :Reading, bibo:BookSection ;
     dc:title "Cybernetics" ;
-    dc:creator :person:VonFoersterH, :person:PoerksenB ;
     bibo:authorList (
         :person:VonFoersterH
         :person:PoerksenB
@@ -5297,7 +4943,6 @@
 :reading:VonUexkull1982
     a :Reading, bibo:AcademicArticle ;
     dc:title "The theory of meaning" ;
-    dc:creator :person:VonUexkull ;
     bibo:authorList (
         :person:VonUexkull
     ) ;
@@ -5315,7 +4960,6 @@
 :reading:Voss2024
     a :Reading , bibo:Book ;
     dc:title "Systems Ultra: Making Sense of Technology in a Complex World" ;
-    dc:creator :person:VossG ;
     bibo:authorList ( :person:VossG ) ;
     dc:date "2024" ;
     dc:publisher :publisher:Verso .
@@ -5325,7 +4969,6 @@
     owl:sameAs <http://doi.org/10.1145/3064663.3064734> ;
     dc:title "Morse Things: A Design Inquiry into the Gap Between Things and Us" ;
     bibo:shortTitle "Morse Things" ;
-    dc:creator :person:WakkaryR, :person:OogjesD, :person:HauserS, :person:LinH, :person:CaoC, :person:MaL, :person:DuelT ;
     bibo:authorList (
         :person:WakkaryR
         :person:OogjesD
@@ -5344,7 +4987,6 @@
     a :Reading, bibo:BookSection ;
     owl:sameAs <https://doi.org/10.1215/9780822390107-010> ;
     dc:title "The Mangle of Practice or the Empire of Signs: Toward a Dialogue between Science Studies and Soviet Semiotics" ;
-    dc:creator :person:WaldsteinM ;
     bibo:authorList (
         :person:WaldsteinM
     ) ;
@@ -5355,7 +4997,6 @@
     a :Reading , bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1108/JD-03-2023-0057> ;
     dc:title "The spectrum of semantic and syntactic labour" ;
-    dc:creator :person:WarnerJ ;
     bibo:authorList ( :person:WarnerJ ) ;
     dc:isPartOf [
        a bibo:Issue ;
@@ -5368,7 +5009,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1353/sub.2025.a969742> ;
     dc:title "Mutatis mutandis; or, Analogy and Justification in Simondon's System" ;
-    dc:creator :person:WasserA ;
     bibo:authorList (
         :person:WasserA
     ) ;
@@ -5386,7 +5026,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1007/s10746-012-9233-1> ;
     dc:title "‘Information’: Praxeological considerations" ;
-    dc:creator :person:WatsonR, :person:CarlinA ;
     bibo:authorList (
         :person:WatsonR
         :person:CarlinA
@@ -5403,7 +5042,6 @@
 :reading:WeatherbyL2025
     a :Reading, bibo:Book ;
     dc:title "Language Machines: Cultural AI and the End of Remainder Humanism" ;
-    dc:creator :person:WeatherbyL ;
     bibo:authorList (
         :person:WeatherbyL
     ) ;
@@ -5415,7 +5053,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1177/03063127221078314> ;
     dc:title "Cryptography as information control" ;
-    dc:creator :person:WestSM ;
     bibo:authorList (
         :person:WestSM
     ) ;
@@ -5433,7 +5070,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1002/asi.24745> ;
     dc:title "Critical data modeling and the basic representation model" ;
-    dc:creator :person:WickettK ;
     bibo:authorList (
         :person:WickettK
     ) ;
@@ -5449,7 +5085,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1207/s15327051hci0301_2> ;
     dc:title "A Language/Action Perspective on the Design of Cooperative Work" ;
-    dc:creator :person:WinogradT ;
     bibo:authorList (
         :person:WinogradT
     ) ;
@@ -5467,7 +5102,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1007/BF00749016> ;
     dc:title "Categories, disciplines, and social coordination" ;
-    dc:creator :person:WinogradT ;
     bibo:authorList (
         :person:WinogradT
     ) ;
@@ -5484,7 +5118,6 @@
 :reading:WinthropYoung2010
     a :Reading, bibo:BookSection ;
     dc:title "Bubbles and webs: A backdoor stroll through the readings of Uexküll" ;
-    dc:creator :person:WinthropYoungG ;
     bibo:authorList (
         :person:WinthropYoungG
     ) ;
@@ -5494,7 +5127,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1215/17432197-2795741> ;
     dc:title "The <i>Kultur</i> of cultural techniques: Conceptual inertia and the parasitic materialities of ontologization" ;
-    dc:creator :person:WinthropYoungG ;
     bibo:authorList (
         :person:WinthropYoungG
     ) ;
@@ -5512,7 +5144,6 @@
     a :Reading, :ConferencePaper ;
     owl:sameAs <http://doi.org/10.1109/ETHICS.2016.7560055> ;
     dc:title "Principles of anti-discriminatory design" ;
-    dc:creator :person:WittkowerD ;
     bibo:authorList (
         :person:WittkowerD
     ) ;
@@ -5530,7 +5161,6 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <http://doi.org/10.1145/1572626.1572641> ;
     dc:title "Reflections on the Future of iSchools from Inspired Junior Faculty" ;
-    dc:creator :person:WobbrockJ, :person:KoA, :person:KientzJ ;
     bibo:authorList (
         :person:WobbrockJ
     :person:KoA
@@ -5549,7 +5179,6 @@
 :reading:Woodward2023
     a :Reading , bibo:BookSection ;
     dc:title "Raymond Ruyer and the Philosophy of Information" ;
-    dc:creator :person:WoodwardA ;
     bibo:authorList (
         :person:WoodwardA
     ) ;
@@ -5561,7 +5190,6 @@
     owl:sameAs <http://doi.org/10.1163/9789004471542> ;
     dc:title "The weight of the printed word: Text, context and miltancy in <i>Operaismo</i>" ;
     bibo:shortTitle "The weight of the printed word" ;
-    dc:creator :person:WrightS ;
     bibo:authorList (
         :person:WrightS
     ) ;
@@ -5573,7 +5201,6 @@
     a :Reading, bibo:BookSection ;
     owl:sameAs <http://doi.org/10.1215/9781478013037-008> ;
     dc:title "Colonization's logistical media: The ship and the document" ;
-    dc:creator :person:YoungL ;
     bibo:authorList (
         :person:YoungL
     ) ;
