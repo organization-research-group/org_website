@@ -23,14 +23,12 @@
     "html2hscript": "^1.0.6",
     "hyperscript": "^2.0.2",
     "n3": "^2.13.12",
-    "org-n3-utils": "^2.0.1",
     "pretty": "^2.0.0",
     "shacl-content-mapper": "file:../shacl-content-mapper/mapper",
     "tar-stream": "^1.5.4"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@rdfjs/types": "^2.0.1",
     "@stylistic/eslint-plugin": "^5.10.0",
     "@types/d3-time-format": "^2.3.4",
     "@types/hyperscript": "^0.0.7",
@@ -42,10 +40,5 @@
     "eslint": "^10.17.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "typescript-eslint": "^8.77.0"
-  },
-  "overrides": {
-    "org-n3-utils": {
-      "n3": "$n3"
-    }
   }
 }

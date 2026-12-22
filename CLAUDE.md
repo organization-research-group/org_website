@@ -69,7 +69,6 @@ To add a kind of reading, describe it in `org.shapes.ttl` and add it to
 - `bibliography.ts` - Converts readings to CSL and cites them in APA style with Citation.js
 - `meetings.ts` - Lists meetings, and the entities that their schedules lead to
 - `entities.ts` - Lists People, Journals, Conferences, Publishers
-- `rdf.ts` - Finds the part of the graph that some nodes lead to
 - `feed.ts` - Generates JSON Feed output
 
 **Output:** TAR archive containing `index.html`, `archive.html`,

@@ -1,12 +1,5 @@
 // What the site uses of packages that have no types.
 
-declare module 'org-n3-utils' {
-  import type { Quad_Object, Store, Term } from 'n3'
-
-  /** Throws if the list is not well formed. */
-  export function rdfListToArray(store: Store, head: Term): Quad_Object[]
-}
-
 declare module 'html2hscript' {
   /** Writes HTML as the source of calls to `h`. */
   export default function toHyperscript(
