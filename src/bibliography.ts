@@ -4,6 +4,7 @@ import type { Store } from 'n3'
 import {
   ReadingShape,
   type AcademicArticleShape,
+  type BlogPostShape,
   type BookSectionShape,
   type BookShape,
   type ConferencePaperShape,
@@ -29,6 +30,7 @@ export function generate(store: Store) {
 function toCSL(reading: ReadingShape): CSL {
   switch (reading.$shape) {
   case 'AcademicArticleShape': return academicArticle(reading)
+  case 'BlogPostShape': return blogPost(reading)
   case 'BookShape': return book(reading)
   case 'BookSectionShape': return bookSection(reading)
   case 'ConferencePaperShape': return conferencePaper(reading)
@@ -50,6 +52,17 @@ function academicArticle(article: AcademicArticleShape): CSL {
     issued: { raw: issue.date },
     volume: issue.volume,
     issue: issue.issue,
+  }
+}
+
+function blogPost(post: BlogPostShape): CSL {
+  return {
+    ...common(post),
+    type: 'post-weblog',
+    genre: 'Blog post',
+    URL: post.uri,
+    'container-title': post.inBlog.title,
+    issued: { raw: post.date },
   }
 }
 
