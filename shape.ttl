@@ -26,11 +26,11 @@
         sh:path lode:involved ;
         sh:or (
             :AcademicArticleShape
-            :ArticleShape
             :BookShape
             :BookSectionShape
             :ConferencePaperShape
             :LectureShape
+            :ReportShape
             :PersonShape
         )
     ] ;
@@ -51,23 +51,6 @@
         :AuthorList ,
         :InJournalIssue ,
         :PageRange ,
-        :URI ,
-        :DOI ;
-    sh:ignoredProperties ( rdf:type ) ;
-    sh:closed true .
-
-:ArticleShape
-    a sh:NodeShape ;
-    rdfs:label "Some kind of published article" ;
-    sh:targetClass bibo:Article ;
-    sh:property
-        :SameAs ,
-        :Title ,
-        :ShortTitle ,
-        :Datestring ,
-        :Author ,
-        :AuthorList ,
-        :Issuer ,
         :URI ,
         :DOI ;
     sh:ignoredProperties ( rdf:type ) ;
@@ -144,6 +127,23 @@
         :Issued ,
         :Format ,
         :URI ;
+    sh:ignoredProperties ( rdf:type ) ;
+    sh:closed true .
+
+:ReportShape
+    a sh:NodeShape ;
+    rdfs:label "Report" ;
+    sh:targetClass bibo:Report ;
+    sh:property
+        :SameAs ,
+        :Title ,
+        :ShortTitle ,
+        :Author ,
+        :AuthorList ,
+        :Datestring ,
+        :Issuer ,
+        :URI ,
+        :DOI ;
     sh:ignoredProperties ( rdf:type ) ;
     sh:closed true .
 

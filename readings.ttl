@@ -444,7 +444,7 @@
     bibo:pages "1–14" .
 
 :reading:Bendell2018
-    a :Reading, bibo:Article ;
+    a :Reading, bibo:Report ;
     dc:title "Deep Adaptation: A Map for Navigating Climate Tragedy" ;
     dc:date "2018" ;
     dc:creator :person:BendellJ ;
