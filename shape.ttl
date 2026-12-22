@@ -433,7 +433,7 @@
 
 :Publications
     sh:path foaf:publications ;
-    sh:name "publiactions" ;
+    sh:name "publications" ;
     sh:nodeKind sh:IRI .
 
 :SameAs
@@ -491,7 +491,7 @@
 
 :WorkHomepage
     sh:path foaf:workInfoHomepage ;
-    sh:name "homepage" ;
+    sh:name "work homepage" ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI .
 
