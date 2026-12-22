@@ -291,6 +291,7 @@
 :Edition
     sh:path bibo:edition ;
     sh:name "edition" ;
+    sh:maxCount 1 ;
     sh:optional true ;
     sh:datatype xsd:string .
 
@@ -332,6 +333,7 @@
 :InBook
     sh:name "in book" ;
     sh:path dc:isPartOf ;
+    sh:maxCount 1 ;
     sh:or (
         :BookShape
         :EditedVolumeShape
@@ -341,18 +343,21 @@
 :InJournalIssue
     sh:path dc:isPartOf ;
     sh:name "in issue" ;
+    sh:maxCount 1 ;
     sh:node :JournalIssueShape ;
     sh:nodeKind sh:BlankNodeOrIRI .
 
 :InJournal
     sh:path dc:isPartOf ;
     sh:name "in journal" ;
+    sh:maxCount 1 ;
     sh:node :JournalShape ;
     sh:nodeKind sh:IRI .
 
 :InProceedings
     sh:path bibo:reproducedIn ;
     sh:name "in proceedings" ;
+    sh:maxCount 1 ;
     sh:node :ProceedingsShape ;
     sh:nodeKind sh:BlankNodeOrIRI .
 
@@ -422,6 +427,7 @@
 :PresentedAt
     sh:path bibo:presentedAt ;
     sh:name "presented at" ;
+    sh:maxCount 1 ;
     sh:node :ConferenceShape ;
     sh:nodeKind sh:BlankNodeOrIRI .
 
@@ -489,6 +495,7 @@
 :URI
     sh:path bibo:uri ;
     sh:name "uri" ;
+    sh:maxCount 1 ;
     sh:datatype xsd:string .
 
 :Volume
