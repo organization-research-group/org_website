@@ -125,7 +125,6 @@
         :SameAs ,
         :Title ,
         :ShortTitle ,
-        :Author ,
         :AuthorList ,
         [ sh:path bibo:authorList ; sh:minCount 1 ] ,
         :InJournalIssue ,
@@ -145,9 +144,7 @@
         :Title ,
         :ShortTitle ,
         :Edition ,
-        :Author ,
         :AuthorList ,
-        :Editor ,
         :EditorList ,
         :AuthorOrEditor ,
         :Translator ,
@@ -170,7 +167,6 @@
         :SameAs ,
         :Title ,
         :ShortTitle ,
-        :Author ,
         :AuthorList ,
         [ sh:path bibo:authorList ; sh:minCount 1 ] ,
         :Translator ,
@@ -190,7 +186,6 @@
         :SameAs ,
         :Title ,
         :ShortTitle ,
-        :Author ,
         :AuthorList ,
         [ sh:path bibo:authorList ; sh:minCount 1 ] ,
         :PageRange ,
@@ -209,7 +204,6 @@
         :SameAs ,
         :Title ,
         :ShortTitle ,
-        :Author ,
         :AuthorList ,
         :Created ,
         :Issued ,
@@ -227,7 +221,6 @@
         :SameAs ,
         :Title ,
         :ShortTitle ,
-        :Author ,
         :AuthorList ,
         :Datestring ,
         :Issuer ,
@@ -262,7 +255,6 @@
         :Title ,
         :ShortTitle ,
         :Edition ,
-        :Editor ,
         :EditorList ,
         [ sh:path bibo:editorList ; sh:minCount 1 ] ,
         :Datestring ,
@@ -296,7 +288,6 @@
     sh:property
         :Datestring ,
         :InJournal ,
-        :Editor ,
         :EditorList ,
         :Issue ,
         :URI ,
@@ -329,7 +320,6 @@
     sh:property
         :Title ,
         :Datestring ,
-        :Editor ,
         :EditorList ,
         :DOI ,
         :ISBN10 ,
@@ -353,26 +343,20 @@
 
 #-- Properties
 
-:Author
-    sh:path dc:creator ;
-    sh:name "author" ;
-    sh:description "Use bibo:authorList for citation order." ;
-    sh:node :PersonShape ;
-    sh:nodeKind sh:IRI .
-
 :AuthorList
     sh:path bibo:authorList ;
     sh:name "author list" ;
-    sh:description "The same authors as dc:creator, in citation order." ;
+    sh:description "The authors, in citation order." ;
     sh:maxCount 1 ;
     sh:property [
         sh:path ( [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
         sh:minCount 1 ;
-        sh:node :PersonShape
+        sh:node :PersonShape ;
+        sh:nodeKind sh:IRI
     ] .
 
 :AuthorOrEditor
-    sh:path [ sh:alternativePath ( dc:creator bibo:editor ) ] ;
+    sh:path [ sh:alternativePath ( bibo:authorList bibo:editorList ) ] ;
     sh:name "author or editor" ;
     sh:minCount 1 .
 
@@ -402,22 +386,16 @@
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
-:Editor
-    sh:path bibo:editor ;
-    sh:name "editor" ;
-    sh:description "Use bibo:editorList for citation order." ;
-    sh:node :PersonShape ;
-    sh:nodeKind sh:IRI .
-
 :EditorList
     sh:path bibo:editorList ;
     sh:name "editor list" ;
-    sh:description "The same editors as bibo:editor, in citation order." ;
+    sh:description "The editors, in citation order." ;
     sh:maxCount 1 ;
     sh:property [
         sh:path ( [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
         sh:minCount 1 ;
-        sh:node :PersonShape
+        sh:node :PersonShape ;
+        sh:nodeKind sh:IRI
     ] .
 
 :Format
@@ -616,23 +594,3 @@
     sh:name "work homepage" ;
     sh:maxCount 1 ;
     sh:nodeKind sh:IRI .
-
-
-#-- Lists
-
-# The list gives the order of the people that dc:creator or bibo:editor names.
-:AuthorListMatchShape
-    a sh:NodeShape ;
-    sh:targetSubjectsOf dc:creator , bibo:authorList ;
-    sh:property [
-        sh:path ( bibo:authorList [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
-        sh:equals dc:creator
-    ] .
-
-:EditorListMatchShape
-    a sh:NodeShape ;
-    sh:targetSubjectsOf bibo:editor , bibo:editorList ;
-    sh:property [
-        sh:path ( bibo:editorList [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
-        sh:equals bibo:editor
-    ] .
