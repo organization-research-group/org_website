@@ -1,11 +1,10 @@
 import type { Store } from 'n3'
 import { ConferenceShape, JournalShape, PersonShape, PublisherShape } from '../org.shapes.ttl'
 
-type Entry = PersonShape | JournalShape | ConferenceShape | PublisherShape
+export type Entry = PersonShape | JournalShape | ConferenceShape | PublisherShape
 
 export interface Entity {
   uri: string;
-  node: Entry['$node'];
   categoryLabel: string;
   label: string;
   homepage: string | undefined;
@@ -15,17 +14,16 @@ export interface Entity {
 export const shapes = [PersonShape, JournalShape, ConferenceShape, PublisherShape]
 
 export function generate(store: Store) {
-  const entities: Record<string, Entity> = {}
+  return shapes.flatMap((shape): readonly Entry[] => shape.all(store))
+    .filter(({ $node }) => $node.termType === 'NamedNode')
+    .map(toEntity)
+}
 
-  shapes.flatMap((shape): readonly Entry[] => shape.all(store)).forEach(entry => {
-    entities[entry.$node.value] = {
-      uri: 'directory.html#' + entry.$node.value.split('#')[1],
-      node: entry.$node,
-      ...describe(entry),
-    }
-  })
-
-  return entities
+export function toEntity(entry: Entry): Entity {
+  return {
+    uri: 'directory.html#' + entry.$node.value.split('#')[1],
+    ...describe(entry),
+  }
 }
 
 function describe(entry: Entry) {

@@ -1,26 +1,23 @@
 import type { Store } from 'n3'
-import { MeetingShape, type BookShape } from '../org.shapes.ttl'
-import { shapes } from './entities.ts'
+import { MeetingShape, type BookShape, type NoteShape, type ReadingShape } from '../org.shapes.ttl'
+import { shapes, toEntity, type Entity, type Entry } from './entities.ts'
 
-type ScheduleItem = NonNullable<MeetingShape['schedule']>[number]
+type Schedule = readonly (ReadingShape | NoteShape)[]
 
 // Any object that a schedule leads to. A book has both lists.
 interface Mapped extends Partial<Pick<BookShape, 'authorList' | 'editorList'>> {
-  $node: MeetingShape['$node'];
-  $shape?: string;
+  $shape: string | null;
 }
 
 // Something in the directory that the schedule of a meeting leads to
-export interface MeetingEntity {
-  id: string;
-  roles: Set<string>;
+export interface MeetingEntity extends Entity {
+  roles: string[];
 }
 
 export interface Meeting {
   uri: string;
-  node: MeetingShape['$node'];
   date: Date;
-  schedule: readonly ScheduleItem[];
+  schedule: Schedule;
   links: readonly string[];
   entities: MeetingEntity[];
 }
@@ -31,7 +28,6 @@ export function generate(store: Store): Meeting[] {
 
     return {
       uri: 'archive.html#' + $node.value.split('#')[1],
-      node: $node,
       date,
       schedule,
       links: postedLinks,
@@ -44,35 +40,30 @@ export function generate(store: Store): Meeting[] {
 
 // The path from a reading to an entity depends on the kind of reading, so
 // this looks through every property of whatever the schedule leads to.
-function getEntities(schedule: readonly ScheduleItem[]) {
+function getEntities(schedule: Schedule): MeetingEntity[] {
   const reached = new Set<Mapped>(schedule)
-      , entities = new Map<string, MeetingEntity>()
 
   // This also visits what is added on the way
   for (const object of reached) {
     Object.values(object).flat().filter(isMapped).forEach(value => reached.add(value))
   }
 
-  const add = ({ $node }: Mapped, role?: string) => {
-    const entity = entities.get($node.value) ?? { id: $node.value, roles: new Set() }
+  const objects = [...reached]
+      , authors = new Set<Entry>(objects.flatMap(({ authorList = []}) => authorList))
+      , editors = new Set<Entry>(objects.flatMap(({ editorList = []}) => editorList))
+      , entries = shapes.flatMap(({ name }) => objects.filter(
+        (object): object is Entry => object.$shape === name))
 
-    if (role) entity.roles.add(role)
-
-    entities.set($node.value, entity)
-  }
-
-  // Authors and then editors, in the order of their lists
-  reached.forEach(({ authorList = []}) => authorList.forEach(author => add(author, 'author')))
-  reached.forEach(({ editorList = []}) => editorList.forEach(editor => add(editor, 'editor')))
-
-  // Then everything else that is in the directory
-  shapes.forEach(({ name }) => {
-    reached.forEach(object => { if (object.$shape === name) add(object) })
-  })
-
-  return [...entities.values()]
+  // Authors come first, and then editors, in the order of their lists
+  return [...new Set([...authors, ...editors, ...entries])].map(entry => ({
+    ...toEntity(entry),
+    roles: [
+      ...authors.has(entry) ? ['author'] : [],
+      ...editors.has(entry) ? ['editor'] : [],
+    ],
+  }))
 }
 
 function isMapped(value: unknown): value is Mapped {
-  return typeof value === 'object' && value !== null && '$node' in value
+  return typeof value === 'object' && value !== null && '$shape' in value
 }

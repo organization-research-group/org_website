@@ -1,36 +1,29 @@
 import { Cite, type CSL, type CSLName } from '@citation-js/core'
 import '@citation-js/plugin-csl'
-import type { Store } from 'n3'
-import {
+import type {
+  AcademicArticleShape,
+  BlogPostShape,
+  BookSectionShape,
+  BookShape,
+  ConferencePaperShape,
+  LectureShape,
+  PersonShape,
   ReadingShape,
-  type AcademicArticleShape,
-  type BlogPostShape,
-  type BookSectionShape,
-  type BookShape,
-  type ConferencePaperShape,
-  type LectureShape,
-  type PersonShape,
-  type ReportShape,
+  ReportShape,
 } from '../org.shapes.ttl'
 
-export function generate(store: Store) {
-  const citations: Record<string, string> = {}
-
-  ReadingShape.all(store).forEach(reading => {
-    // With asEntryArray, each entry is a pair of its id and its HTML
-    const [ entry ] = new Cite(toCSL(reading)).format('bibliography', {
-      asEntryArray: true,
-      format: 'html',
-      lang: 'en-US',
-      template: 'apa',
-    })
-
-    const [ , html ] = entry
-
-    citations[reading.$node.value] = html
+export function cite(reading: ReadingShape) {
+  // With asEntryArray, each entry is a pair of its id and its HTML
+  const [ entry ] = new Cite(toCSL(reading)).format('bibliography', {
+    asEntryArray: true,
+    format: 'html',
+    lang: 'en-US',
+    template: 'apa',
   })
 
-  return citations
+  const [ , html ] = entry
+
+  return html
 }
 
 function toCSL(reading: ReadingShape): CSL {

@@ -1,38 +1,30 @@
 import { timeFormat } from "d3-time-format";
 import h from "hyperscript";
 import pretty from "pretty";
+import { cite } from "./bibliography.ts";
 import type { Entity } from "./entities.ts";
-import type { Meeting } from "./meetings.ts";
+import type { Meeting, MeetingEntity } from "./meetings.ts";
 
 export interface Grist {
-  bibliography: Record<string, string>;
   meetings: Meeting[];
-  entities: Record<string, Entity>;
-}
-
-interface EntityLink {
-  fragment: string | undefined;
-  roles: Set<string>;
-  label: string;
+  entities: Entity[];
 }
 
 function zeroPad(num: number) {
   return num.toString().padStart(2, "0");
 }
 
-function renderEntity(val: EntityLink[], key: string) {
-  if (!val.length) return "";
-
+function renderEntities(entities: MeetingEntity[], categoryLabel: string) {
   return h("div", [
-    h("h4", key),
+    h("h4", categoryLabel),
     h(
       "ul",
-      val.map(({ fragment, roles, label }) =>
+      entities.map(({ uri, roles, label }) =>
         h("li", [
-          h("a", { href: `directory.html#${fragment}` }, label),
-          roles.size === 0
+          h("a", { href: uri }, label),
+          roles.length === 0
             ? null
-            : h("span.entity-role", [" (", [...roles].join(", "), ")"]),
+            : h("span.entity-role", [" (", roles.join(", "), ")"]),
         ]),
       ),
     ),
@@ -51,62 +43,45 @@ function renderLinks(links: readonly string[]) {
   ]);
 }
 
-export function renderMeeting({ bibliography, entities }: Grist) {
-  return (meeting: Meeting) => {
-    const scheduleHTML = meeting.schedule.map((item) => {
-      if (item.$shape === "NoteShape") {
-        return `<div>${item.description}</div>`;
-      }
+export function renderMeeting(meeting: Meeting) {
+  const scheduleHTML = meeting.schedule.map((item) => {
+    if (item.$shape === "NoteShape") return `<div>${item.description}</div>`;
 
-      // Make the address at the end clickable
-      return bibliography[item.$node.value].replace(
-        /(https?:\/\/\S+)<\/div>/,
-        '<a href="$1">$1</a></div>',
-      );
-    });
-
-    const entityLinks = meeting.entities.map(({ id, roles }) => {
-      const entity = entities[id];
-
-      return {
-        roles,
-        categoryLabel: entity.categoryLabel,
-        label: entity.label,
-        fragment: id.split("#")[1],
-      };
-    });
-
-    const linksByCategory = Map.groupBy(
-      entityLinks,
-      (link) => link.categoryLabel,
+    // Make the address at the end clickable
+    return cite(item).replace(
+      /(https?:\/\/\S+)<\/div>/,
+      '<a href="$1">$1</a></div>',
     );
+  });
 
-    const entitiesHTML = [...linksByCategory].map(([categoryLabel, links]) =>
-      renderEntity(links, categoryLabel),
-    );
+  const entitiesByCategory = Map.groupBy(
+    meeting.entities,
+    ({ categoryLabel }) => categoryLabel,
+  );
 
-    const linksHTML = renderLinks(meeting.links);
+  const entitiesHTML = [...entitiesByCategory].map(([categoryLabel, entities]) =>
+    renderEntities(entities, categoryLabel),
+  );
 
-    return h(
-      "div.meeting",
-      {
-        id: meeting.node.value.split("#")[1],
-      },
-      [
-        h("h3.meeting--date", timeFormat("%A, %B %e, %Y")(meeting.date)),
+  return h(
+    "div.meeting",
+    {
+      id: meeting.uri.split("#")[1],
+    },
+    [
+      h("h3.meeting--date", timeFormat("%A, %B %e, %Y")(meeting.date)),
 
-        h(".meeting--schedule", { innerHTML: scheduleHTML.join("") }),
+      h(".meeting--schedule", { innerHTML: scheduleHTML.join("") }),
 
-        h(".meeting--links", linksHTML),
+      h(".meeting--links", renderLinks(meeting.links)),
 
-        h(".meeting--entities", entitiesHTML),
-      ],
-    );
-  };
+      h(".meeting--entities", entitiesHTML),
+    ],
+  );
 }
 
 export function renderMain(grist: Grist) {
-  const meetings = grist.meetings.slice(0, 6).map(renderMeeting(grist));
+  const meetings = grist.meetings.slice(0, 6).map(renderMeeting);
 
   return renderPage(
     h("div", [
@@ -167,29 +142,27 @@ export function renderDirectory(grist: Grist) {
   const weeksByEntity: Record<string, string[]> = {};
 
   grist.meetings.forEach((meeting) => {
-    meeting.entities.forEach(({ id }) => {
-      (weeksByEntity[id] ??= []).push(meeting.uri);
+    meeting.entities.forEach(({ uri }) => {
+      (weeksByEntity[uri] ??= []).push(meeting.uri);
     });
   });
 
   const entitiesByType = Map.groupBy(
-    Object.values(grist.entities).filter(
-      ({ node }) => node.termType === "NamedNode",
-    ),
+    grist.entities,
     ({ categoryLabel }) => categoryLabel,
   );
 
   const renderType = (categoryLabel: string) =>
     (entitiesByType.get(categoryLabel) ?? [])
       .toSorted((a, b) => (a.uri < b.uri ? -1 : 1))
-      .map(({ uri, node, label, homepage }) =>
+      .map(({ uri, label, homepage }) =>
         h("div#" + uri.split("#")[1], [
           h("h3", label),
           homepage && h("a.external", { href: homepage }, "Homepage"),
           h(
             "ul",
             // FIXME: weeks should always be populated
-            (weeksByEntity[node.value] ?? []).map((week) =>
+            (weeksByEntity[uri] ?? []).map((week) =>
               h("li", [h("a", { href: week }, week.split(":")[1])]),
             ),
           ),
@@ -214,7 +187,7 @@ export function renderDirectory(grist: Grist) {
 }
 
 export function renderArchive(grist: Grist) {
-  const meetings = grist.meetings.map(renderMeeting(grist));
+  const meetings = grist.meetings.map(renderMeeting);
 
   return renderPage(h("section", meetings));
 }

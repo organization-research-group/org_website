@@ -55,9 +55,9 @@ make add_meeting           # Interactive Python script to add a new meeting
 - `org.shapes.ttl` - SHACL shapes: what each kind of entry has, and what it has to have
 
 **Shapes:** The code imports `org.shapes.ttl` through shacl-content-mapper, which
-gives it a type and a runtime object for each shape. `ReadingShape.all(store)`
-returns every reading as a typed object, and throws if one does not fit. Jena
-checks what the mapper does not, such as `sh:closed`.
+gives it a type and a runtime object for each shape. `MeetingShape.all(store)`
+returns every meeting as a typed object, with its readings, and throws if one
+does not fit. Jena checks what the mapper does not, such as `sh:closed`.
 
 To add a kind of reading, describe it in `org.shapes.ttl` and add it to
 `:ReadingShape`. TypeScript then asks for its citation in `src/bibliography.ts`.
@@ -66,7 +66,7 @@ To add a kind of reading, describe it in `org.shapes.ttl` and add it to
 
 - `index.ts` - Entry point; loads RDF, orchestrates generation, outputs TAR to stdout
 - `html.ts` - Renders HTML pages using hyperscript
-- `bibliography.ts` - Converts readings to CSL and cites them in APA style with Citation.js
+- `bibliography.ts` - Converts a reading to CSL and cites it in APA style with Citation.js
 - `meetings.ts` - Lists meetings, and the entities that their schedules lead to
 - `entities.ts` - Lists People, Journals, Conferences, Publishers
 - `feed.ts` - Generates JSON Feed output
@@ -77,8 +77,8 @@ To add a kind of reading, describe it in `org.shapes.ttl` and add it to
 ## Data Flow
 
 1. N3 parser loads `graph.ttl` into in-memory store
-2. The shapes map the graph to typed objects, which modules turn into citations, meetings and entities
-3. HTML rendered with hyperscript, pretty-printed
+2. The shapes map the graph to typed objects, which modules turn into meetings and entities
+3. HTML rendered with hyperscript, citing each reading, and pretty-printed
 4. Pages bundled into TAR archive, static assets appended by Makefile
 
 ## Dev Server (Sprite)
