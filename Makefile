@@ -16,17 +16,9 @@ SITE_SCRIPTS := $(wildcard src/*.ts) org.shapes.ttl
 
 GRAPH_FILES := conferences.ttl journals.ttl meetings.ttl people.ttl proceedings.ttl publishers.ttl readings.ttl volumes.ttl
 
-platform=$(shell uname -s)
-ifeq ($(platform), Darwin)
-	TAR := gtar
-else
-	TAR := tar
-endif
-
-
 .PHONY: all
 all: $(SITE_TARBALL)
-	$(TAR) xf $< -C dist
+	tar xf $< -C dist
 
 .PHONY: clean
 clean:
@@ -34,9 +26,9 @@ clean:
 
 .PHONY: upload
 upload: $(SITE_TARBALL)
-	$(TAR) xf $< -C dist
-	chmod g+w $(addprefix dist/,$(shell $(TAR) tf $<))
-	scp $(addprefix dist/,$(shell $(TAR) tf $<)) $(UPLOAD_HOST):$(UPLOAD_PATH)
+	tar xf $< -C dist
+	chmod g+w $(addprefix dist/,$(shell tar tf $<))
+	scp $(addprefix dist/,$(shell tar tf $<)) $(UPLOAD_HOST):$(UPLOAD_PATH)
 
 graph.ttl: $(GRAPH_FILES)
 	riot --formatted=ttl --set ttl:indentStyle=long $^ > $@
@@ -48,8 +40,7 @@ node_modules: package.json
 	npm ci
 
 $(SITE_TARBALL): $(STATIC_DEPS) $(SITE_SCRIPTS) node_modules | dist
-	$(NODE) . > $@
-	$(TAR) --owner=0 --group=0 -r -f $@ $(STATIC_DEPS)
+	$(NODE) . $(addprefix --static-file=,$(STATIC_DEPS)) > $@
 
 
 #--- Utilities

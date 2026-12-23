@@ -36,7 +36,6 @@ make add_meeting           # Interactive Python script to add a new meeting
 - shacl-content-mapper, checked out beside this repository and built. It is not on
   npm yet.
 - Apache Jena (`riot` and `shacl`)
-- GNU tar, as `gtar` on macOS
 
 ## Architecture
 
@@ -79,7 +78,7 @@ To add a kind of reading, describe it in `org.shapes.ttl` and add it to
 1. N3 parser loads `graph.ttl` into in-memory store
 2. The shapes map the graph to typed objects, which modules turn into meetings and entities
 3. HTML rendered with hyperscript, citing each reading, and pretty-printed
-4. Pages bundled into TAR archive, static assets appended by Makefile
+4. Pages and static files bundled into TAR archive
 
 ## Dev Server (Sprite)
 
