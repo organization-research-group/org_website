@@ -84,6 +84,13 @@
     dc:publisher :publisher:ACM ;
     bibo:isbn13 "978-1-4503-4031-1" .
 
+:proceedings:DIS2017
+    a bibo:Proceedings ;
+    dc:title "Proceedings of the 2017 Conference on Designing Interactive Systems" ;
+    dc:date "2017" ;
+    dc:publisher :publisher:ACM ;
+    bibo:isbn13 "978-1-4503-4922-2" .
+
 :proceedings:FACCT23
     a bibo:Proceedings ;
     dc:title "FAccT '23: Proceedings of the 2023 ACM Conference on Fairness, Accountability, and Transparency" ;

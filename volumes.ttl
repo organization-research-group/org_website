@@ -142,6 +142,21 @@
         :person:BenfordS
     ) .
 
+:volume:Bowker1997
+    a bibo:EditedBook ;
+    owl:sameAs <http://www.worldcat.org/oclc/36112053> ;
+    dc:title "Social science, technical systems, and cooperative work: beyond the great divide" ;
+    dc:date "1997" ;
+    dc:publisher :publisher:LEA ;
+    bibo:editor :person:BowkerG, :person:StarS, :person:TurnerW, :person:GasserL ;
+    bibo:editorList (
+        :person:BowkerG
+        :person:StarS
+        :person:TurnerW
+        :person:GasserL
+    ) ;
+    bibo:isbn13 "978-0-8058-2402-5", "978-0-8058-2403-2" .
+
 :volume:Bowker2015
     a bibo:EditedBook ;
     dc:date "2015" ;
@@ -295,7 +310,7 @@
     a bibo:Book ;
     dc:title "Recursivity and Contingency" ;
     dc:date "2019" ;
-    dc:publisher :publisher:RL ;
+    dc:publisher :publisher:RowmanLittlefield ;
     dc:creator :person:HuiY ;
     bibo:authorList (
         :person:HuiY
@@ -335,6 +350,18 @@
         :person:BielbyJ
     ) ;
     bibo:isbn13 "978-3-658-14679-5", "978-3-658-14681-8" .
+
+:volume:Kirkwood2022
+    a bibo:Book ;
+    dc:title "Endless Intervals: Cinema, Psychology, and Semiotechnics around 1900" ;
+    bibo:shortTitle "Endless Intervals" ;
+    dc:creator :person:KirkwoodJ ;
+    bibo:authorList (
+        :person:KirkwoodJ
+    ) ;
+    dc:date "2022" ;
+    dc:publisher :publisher:UMP ;
+    bibo:isbn13 "9781517912543", "9781517912536" .
 
 :volume:Kuiken2026
     a bibo:Book ;
@@ -431,11 +458,14 @@
     bibo:doi "10.1215/9781478022664" .
 
 :volume:Vismann2008
-    # FIXME: No author/editor?
     a bibo:Book ;
     bibo:isbn13 "9780804751506" ;
     dc:date "2008" ;
     dc:title "Files: Law and Media Technology" ;
+    dc:creator :person:VismannC ;
+    bibo:authorList (
+        :person:VismannC
+    ) ;
     dc:publisher :publisher:SUP ;
     bibo:translator :person:WinthropYoungG .
 

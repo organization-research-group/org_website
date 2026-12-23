@@ -1,6 +1,7 @@
 @prefix : <http://orgorgorgorgorg.org/shape#> .
 @prefix org: <http://orgorgorgorgorg.org/graph#> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
 @prefix address: <http://schemas.talis.com/2005/address/schema#> .
 @prefix bibo: <http://purl.org/ontology/bibo/> .
@@ -16,72 +17,139 @@
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+# Any entry can have a skos:editorialNote that says what is still to be settled
+# about it.
+
 #-- Shapes for general schedule
+
+:GroupShape
+    a sh:NodeShape ;
+    rdfs:label "Group" ;
+    sh:targetSubjectsOf org:meeting ;
+    sh:property [
+        sh:path org:meeting ;
+        sh:name "meeting" ;
+        sh:class org:Meeting ;
+        sh:nodeKind sh:IRI
+    ] .
 
 :MeetingShape
     a sh:NodeShape ;
     rdfs:label "ORG meeting" ;
+    rdfs:comment "Some entries mark dates when the group didn't meet." ;
     sh:targetClass org:Meeting ;
+    sh:class org:Meeting ;
+    sh:property [
+        sh:path ( lode:atTime time:hasBeginning time:inXSDDateTimeStamp ) ;
+        sh:name "date" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:dateTimeStamp
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath org:meeting ] ;
+        sh:name "group" ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:nodeKind sh:IRI
+    ] ;
+    sh:property [
+        sh:path org:schedule ;
+        sh:name "schedule" ;
+        sh:maxCount 1 ;
+        sh:property [
+            sh:path ( [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+            sh:minCount 1 ;
+            sh:or (
+                :ReadingShape
+                # A note has no class, and is told from a reading by having no name.
+                [ sh:node :NoteShape ; sh:nodeKind sh:BlankNode ]
+            )
+        ]
+    ] ;
+    sh:property [
+        sh:path org:postedLinks ;
+        sh:name "posted links" ;
+        sh:maxCount 1 ;
+        sh:property [
+            sh:path ( [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+            sh:minCount 1 ;
+            sh:nodeKind sh:IRI
+        ]
+    ] ;
     sh:property [
         sh:path lode:involved ;
-        sh:or (
-            :AcademicArticleShape
-            :ArticleShape
-            :BookShape
-            :BookSectionShape
-            :ConferencePaperShape
-            :LectureShape
-            :PersonShape
-        )
+        sh:description "The set of readings on the schedule. Use org:schedule for notes and reading order." ;
+        sh:node :ReadingShape
     ] ;
-    sh:ignoredProperties ( rdf:type lode:atTime org:schedule org:postedLinks ) ;
+    # The path to the date is not a predicate of the meeting, so sh:closed does not count it.
+    sh:ignoredProperties ( rdf:type skos:editorialNote lode:atTime ) ;
     sh:closed true .
 
+# A schedule entry that is not a reading, such as "No meeting.".
+:NoteShape
+    a sh:NodeShape ;
+    rdfs:label "Note in a schedule" ;
+    sh:property [
+        sh:path dc:description ;
+        sh:description "Schedule notes may contain HTML." ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string
+    ] .
+
 #-- Shapes for types of readings
+
+# Whatever ORG can read. A new kind of reading is added here.
+:ReadingShape
+    a sh:NodeShape ;
+    rdfs:label "Reading" ;
+    sh:targetClass org:Reading ;
+    sh:class org:Reading ;
+    sh:or (
+        :AcademicArticleShape
+        :BookShape
+        :BookSectionShape
+        :ConferencePaperShape
+        :LectureShape
+        :ReportShape
+    ) .
 
 :AcademicArticleShape
     a sh:NodeShape ;
     rdfs:label "Academic article" ;
+    rdfs:comment "The publication date belongs to the journal issue." ;
     sh:targetClass bibo:AcademicArticle ;
+    sh:class bibo:AcademicArticle ;
     sh:property
         :SameAs ,
         :Title ,
         :ShortTitle ,
         :Author ,
+        :AuthorList ,
+        [ sh:path bibo:authorList ; sh:minCount 1 ] ,
         :InJournalIssue ,
         :PageRange ,
         :URI ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
-    sh:closed true .
-
-:ArticleShape
-    a sh:NodeShape ;
-    rdfs:label "Some kind of published article" ;
-    sh:targetClass bibo:Article ;
-    sh:property
-        :SameAs ,
-        :Title ,
-        :ShortTitle ,
-        :Datestring ,
-        :Author ,
-        :Issuer ,
-        :URI ,
-        :DOI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :BookShape
     a sh:NodeShape ;
     rdfs:label "Book" ;
     sh:targetClass bibo:Book ;
+    sh:class bibo:Book ;
     sh:property
         :SameAs ,
         :Title ,
         :ShortTitle ,
         :Edition ,
         :Author ,
+        :AuthorList ,
         :Editor ,
+        :EditorList ,
+        :AuthorOrEditor ,
         :Translator ,
         :Datestring ,
         :Publisher ,
@@ -89,55 +157,83 @@
         :ISBN13 ,
         :URI ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :BookSectionShape
     a sh:NodeShape ;
     rdfs:label "Book section" ;
+    rdfs:comment "The publication date, editors and publisher belong to the book." ;
     sh:targetClass bibo:BookSection ;
+    sh:class bibo:BookSection ;
     sh:property
         :SameAs ,
         :Title ,
         :ShortTitle ,
         :Author ,
+        :AuthorList ,
+        [ sh:path bibo:authorList ; sh:minCount 1 ] ,
         :Translator ,
         :PageRange ,
         :InBook ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :ConferencePaperShape
     a sh:NodeShape ;
     rdfs:label "Conference paper" ;
+    rdfs:comment "The publication date belongs to the proceedings. The conference has its own dates." ;
     sh:targetClass org:ConferencePaper ;
+    sh:class org:ConferencePaper ;
     sh:property
         :SameAs ,
         :Title ,
         :ShortTitle ,
         :Author ,
+        :AuthorList ,
+        [ sh:path bibo:authorList ; sh:minCount 1 ] ,
         :PageRange ,
         :InProceedings ,
         :PresentedAt ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :LectureShape
     a sh:NodeShape ;
     rdfs:label "Lecture" ;
     sh:targetClass org:Lecture ;
+    sh:class org:Lecture ;
     sh:property
         :SameAs ,
         :Title ,
         :ShortTitle ,
         :Author ,
+        :AuthorList ,
         :Created ,
         :Issued ,
         :Format ,
         :URI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
+    sh:closed true .
+
+:ReportShape
+    a sh:NodeShape ;
+    rdfs:label "Report" ;
+    sh:targetClass bibo:Report ;
+    sh:class bibo:Report ;
+    sh:property
+        :SameAs ,
+        :Title ,
+        :ShortTitle ,
+        :Author ,
+        :AuthorList ,
+        :Datestring ,
+        :Issuer ,
+        :URI ,
+        :DOI ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 #-- Auxiliary node shapes
@@ -145,64 +241,74 @@
 :ConferenceShape
     a sh:NodeShape ;
     rdfs:label "Conference shape" ;
+    rdfs:comment "Each edition of a conference has its own entry." ;
     sh:targetClass bibo:Conference ;
+    sh:class bibo:Conference ;
     sh:property
         :Title ,
         :Place ,
         :Datestring ,
         :Homepage ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :EditedVolumeShape
     a sh:NodeShape ;
     rdfs:label "Edited volume" ;
     sh:targetClass bibo:EditedBook ;
+    sh:class bibo:EditedBook ;
     sh:property
         :SameAs ,
         :Title ,
         :ShortTitle ,
         :Edition ,
         :Editor ,
+        :EditorList ,
+        [ sh:path bibo:editorList ; sh:minCount 1 ] ,
         :Datestring ,
         :Publisher ,
         :ISBN10 ,
         :ISBN13 ,
         :URI ,
         :DOI ;
-    sh:ignoredProperties ( rdf:type bibo:authorList bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :JournalShape
     a sh:NodeShape ;
     rdfs:label "A journal, with published volumes and issues" ;
+    rdfs:comment "Includes preprint servers such as arXiv." ;
     sh:targetClass bibo:Journal ;
+    sh:class bibo:Journal ;
     sh:property
         :Title ,
         :ShortTitle ,
         :Homepage ,
         :ISSN ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :JournalIssueShape
     a sh:NodeShape ;
     rdfs:label "A journal issue" ;
     sh:targetClass bibo:Issue ;
+    sh:class bibo:Issue ;
     sh:property
         :Datestring ,
         :InJournal ,
         :Editor ,
+        :EditorList ,
         :Issue ,
         :URI ,
         :Volume ;
-    sh:ignoredProperties ( rdf:type bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :PersonShape
     a sh:NodeShape ;
     rdfs:label "A person" ;
     sh:targetClass foaf:Person ;
+    sh:class foaf:Person ;
     sh:property
         :SameAs ,
         :GivenName ,
@@ -212,33 +318,36 @@
         :Homepage ,
         :Page ,
         :WorkHomepage ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :ProceedingsShape
     a sh:NodeShape ;
     rdfs:label "Conference proceedings" ;
     sh:targetClass bibo:Proceedings ;
+    sh:class bibo:Proceedings ;
     sh:property
         :Title ,
         :Datestring ,
         :Editor ,
+        :EditorList ,
         :DOI ,
         :ISBN10 ,
         :ISBN13 ,
         :URI ,
         :Publisher ;
-    sh:ignoredProperties ( rdf:type bibo:editorList ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 :PublisherShape
     a sh:NodeShape ;
     rdfs:label "Publisher shape" ;
     sh:targetClass org:Publisher ;
+    sh:class org:Publisher ;
     sh:property
         :SingleName ,
         :Place ;
-    sh:ignoredProperties ( rdf:type ) ;
+    sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
     sh:closed true .
 
 
@@ -247,44 +356,73 @@
 :Author
     sh:path dc:creator ;
     sh:name "author" ;
+    sh:description "Use bibo:authorList for citation order." ;
     sh:node :PersonShape ;
     sh:nodeKind sh:IRI .
+
+:AuthorList
+    sh:path bibo:authorList ;
+    sh:name "author list" ;
+    sh:description "The same authors as dc:creator, in citation order." ;
+    sh:maxCount 1 ;
+    sh:property [
+        sh:path ( [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+        sh:minCount 1 ;
+        sh:node :PersonShape
+    ] .
+
+:AuthorOrEditor
+    sh:path [ sh:alternativePath ( dc:creator bibo:editor ) ] ;
+    sh:name "author or editor" ;
+    sh:minCount 1 .
 
 :Created
     sh:path dc:created ;
     sh:name "creation date" ;
+    sh:description "When the lecture was delivered." ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
 :Datestring
     sh:path dc:date ;
     sh:name "date" ;
+    sh:description "Dates can include seasons (Spring 2004) and ranges (July 5–10, 2020)." ;
+    sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
 :DOI
     sh:path bibo:doi ;
     sh:name "DOI" ;
-    sh:optional true ;
     sh:datatype xsd:string .
 
 :Edition
     sh:path bibo:edition ;
     sh:name "edition" ;
-    sh:optional true ;
+    sh:maxCount 1 ;
     sh:datatype xsd:string .
 
 :Editor
     sh:path bibo:editor ;
     sh:name "editor" ;
-    sh:optional true ;
+    sh:description "Use bibo:editorList for citation order." ;
     sh:node :PersonShape ;
     sh:nodeKind sh:IRI .
+
+:EditorList
+    sh:path bibo:editorList ;
+    sh:name "editor list" ;
+    sh:description "The same editors as bibo:editor, in citation order." ;
+    sh:maxCount 1 ;
+    sh:property [
+        sh:path ( [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+        sh:minCount 1 ;
+        sh:node :PersonShape
+    ] .
 
 :Format
     sh:path dc:format ;
     sh:name "format" ;
-    sh:optional true ;
     sh:datatype xsd:string .
 
 :GivenName
@@ -296,12 +434,13 @@
 :Homepage
     sh:path foaf:homepage ;
     sh:name "homepage" ;
-    sh:optional true ;
     sh:nodeKind sh:IRI .
 
 :InBook
     sh:name "in book" ;
     sh:path dc:isPartOf ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
     sh:or (
         :BookShape
         :EditedVolumeShape
@@ -311,18 +450,24 @@
 :InJournalIssue
     sh:path dc:isPartOf ;
     sh:name "in issue" ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
     sh:node :JournalIssueShape ;
     sh:nodeKind sh:BlankNodeOrIRI .
 
 :InJournal
     sh:path dc:isPartOf ;
     sh:name "in journal" ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
     sh:node :JournalShape ;
     sh:nodeKind sh:IRI .
 
 :InProceedings
     sh:path bibo:reproducedIn ;
     sh:name "in proceedings" ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
     sh:node :ProceedingsShape ;
     sh:nodeKind sh:BlankNodeOrIRI .
 
@@ -345,28 +490,26 @@
     sh:path bibo:issue ;
     sh:name "issue" ;
     sh:maxCount 1 ;
-    sh:optional true ;
     sh:datatype xsd:string .
 
 :Issued
     sh:path dc:issued ;
     sh:name "issued date" ;
+    sh:description "When the lecture was published." ;
     sh:maxCount 1 ;
-    sh:optional true ;
     sh:datatype xsd:string .
 
 :Issuer
     sh:path bibo:issuer ;
     sh:name "issuer" ;
     sh:maxCount 1 ;
-    sh:optional true ;
     sh:node [
         a sh:NodeShape ;
         rdfs:label "Issuing organization" ;
         sh:property
             :SingleName ,
             :URI ;
-        sh:ignoredProperties ( rdf:type ) ;
+        sh:ignoredProperties ( rdf:type skos:editorialNote ) ;
         sh:closed true
     ] ;
     sh:nodeKind sh:BlankNodeOrIRI .
@@ -374,7 +517,6 @@
 :Page
     sh:path foaf:page ;
     sh:name "page" ;
-    sh:optional true ;
     sh:nodeKind sh:IRI .
 
 :PageRange
@@ -392,13 +534,15 @@
 :PresentedAt
     sh:path bibo:presentedAt ;
     sh:name "presented at" ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
     sh:node :ConferenceShape ;
     sh:nodeKind sh:BlankNodeOrIRI .
 
 :Publisher
     sh:path dc:publisher ;
     sh:name "publisher" ;
-    sh:optional true ;
+    sh:minCount 1 ;
     sh:or (
         :PublisherShape
         :JournalShape
@@ -407,20 +551,18 @@
 
 :Publications
     sh:path foaf:publications ;
-    sh:name "publiactions" ;
-    sh:optional true ;
+    sh:name "publications" ;
     sh:nodeKind sh:IRI .
 
 :SameAs
     sh:path owl:sameAs ;
     sh:name "same as" ;
-    sh:optional true ;
+    sh:description "People usually link to ORCID, VIAF, Wikidata or DBLP. Works usually link to a DOI or a WorldCat record." ;
     sh:nodeKind sh:IRI .
 
 :ShortTitle
     sh:path bibo:shortTitle ;
     sh:name "short title" ;
-    sh:optional true ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
@@ -433,105 +575,64 @@
 :SuffixName
     sh:path bibo:suffixName ;
     sh:name "suffix name" ;
-    sh:optional true ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
 :Surname
     sh:path foaf:surname ;
     sh:name "surname" ;
+    sh:description "If someone goes by a single name, put it here and omit foaf:givenname." ;
+    sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
 :Title
     sh:path dc:title ;
     sh:name "title" ;
+    sh:minCount 1 ;
     sh:maxCount 1 ;
     sh:datatype xsd:string .
 
 :Translator
     sh:path bibo:translator ;
     sh:name "translator" ;
-    sh:optional true ;
     sh:node :PersonShape ;
     sh:nodeKind sh:IRI .
 
 :URI
     sh:path bibo:uri ;
     sh:name "uri" ;
+    sh:maxCount 1 ;
     sh:datatype xsd:string .
 
 :Volume
     sh:path bibo:volume ;
     sh:name "volume" ;
     sh:maxCount 1 ;
-    sh:optional true ;
     sh:datatype xsd:string .
 
 :WorkHomepage
     sh:path foaf:workInfoHomepage ;
-    sh:name "homepage" ;
+    sh:name "work homepage" ;
     sh:maxCount 1 ;
-    sh:optional true ;
     sh:nodeKind sh:IRI .
 
 
-#-- SPARQL constraints
+#-- Lists
 
+# The list gives the order of the people that dc:creator or bibo:editor names.
 :AuthorListMatchShape
     a sh:NodeShape ;
-    sh:targetClass org:Reading ;
-    :unorderedPredicate dc:creator ;
-    :listPredicate bibo:authorList .
+    sh:targetSubjectsOf dc:creator , bibo:authorList ;
+    sh:property [
+        sh:path ( bibo:authorList [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+        sh:equals dc:creator
+    ] .
 
 :EditorListMatchShape
     a sh:NodeShape ;
-    sh:targetClass org:Reading ;
-    :unorderedPredicate bibo:editor ;
-    :listPredicate bibo:editorList .
-
-:ListMatchConstraintComponent
-	a sh:ConstraintComponent ;
-	rdfs:label "List exact match constraint component" ;
-	sh:parameter [
-		sh:path :unorderedPredicate ;
-		sh:name "unordered predicate" ;
-		sh:description "Unordered object predicate" ;
-	] ;
-	sh:parameter [
-		sh:path :listPredicate ;
-		sh:name "ordered list predicate" ;
-		sh:description "Ordered list predicate" ;
-	] ;
-	sh:labelTemplate "Unordered predicates and list must be an exact match between {?listPredicate} and {?unorderedPredicate}" ;
-	sh:nodeValidator
-        [
-            a sh:SPARQLSelectValidator ;
-            sh:prefixes [
-                sh:declare [
-                    sh:prefix "rdf" ;
-                    sh:namespace "http://www.w3.org/1999/02/22-rdf-syntax-ns#"^^xsd:anyURI
-                ]
-            ] ;
-            sh:message "{?missing} is not in both {?listPredicate} and {?unorderedPredicate}" ;
-            sh:select """
-SELECT ?missing ?listPredicate ?unorderedPredicate
-WHERE {
-    {
-        $this $listPredicate ?head .
-        ?head rdf:rest*/rdf:first ?missing
-        MINUS {
-            $this $unorderedPredicate ?missing
-        }
-    }
-    UNION
-    {
-        $this $unorderedPredicate ?missing
-        MINUS {
-            $this $listPredicate ?head .
-            ?head rdf:rest*/rdf:first ?missing
-        }
-    }
-}
-"""
-        ] .
+    sh:targetSubjectsOf bibo:editor , bibo:editorList ;
+    sh:property [
+        sh:path ( bibo:editorList [ sh:zeroOrMorePath rdf:rest ] rdf:first ) ;
+        sh:equals bibo:editor
+    ] .

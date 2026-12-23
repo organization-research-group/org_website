@@ -123,6 +123,11 @@
     foaf:surname "Arthur" ;
     foaf:homepage <http://www.paularthur.com/> .
 
+:person:AskeyD
+    a foaf:Person ;
+    foaf:givenname "Dale" ;
+    foaf:surname "Askey" .
+
 :person:BaezJ
     a foaf:Person ;
     foaf:givenname "Jillian" ;
@@ -256,12 +261,6 @@
     foaf:givenname "Emily M." ;
     foaf:surname "Bender" ;
     foaf:workInfoHomepage <https://faculty.washington.edu/ebender/> .
-
-:person:BenderEM
-    a foaf:Person ;
-    foaf:givenname "Emily M." ;
-    foaf:surname "Bender" ;
-    foaf:homepage <https://faculty.washington.edu/ebender/> .
 
 :person:BenfordS
     a foaf:Person ;
@@ -542,6 +541,12 @@
     owl:sameAs viaf:61709255, wd:Q4963278 ;
     foaf:givenname "Brian" ;
     foaf:surname "Cantwell Smith" .
+
+:person:CaoC
+    a foaf:Person ;
+    foaf:givenname "Cheng" ;
+    foaf:surname "Cao" ;
+    foaf:page <https://scholar.google.com/citations?user=lGly_v4AAAAJ&hl=en> .
 
 :person:CardonD
     a foaf:Person ;
@@ -920,6 +925,12 @@
     foaf:surname "Drouhard" ;
     foaf:homepage <https://students.washington.edu/mdrouhar/> .
 
+:person:DuelT
+    a foaf:Person ;
+    foaf:givenname "Tijs" ;
+    foaf:surname "Duel" ;
+    foaf:workInfoHomepage <https://www.surrey.ac.uk/people/tijs-duel> .
+
 :person:EbelingM
     a foaf:Person ;
     owl:sameAs viaf:185148389412210711367, orcid:0000-0003-4208-7098 ;
@@ -1129,6 +1140,12 @@
     foaf:surname "Garvey" ;
     foaf:homepage <http://www.shunryugarvey.com/> .
 
+:person:GasserL
+    a foaf:Person ;
+    owl:sameAs viaf:41942005, wd:Q57979952 ;
+    foaf:givenname "Les" ;
+    foaf:surname "Gasser" .
+
 :person:GastaldiJL
     a foaf:Person ;
     owl:sameAs orcid:0000-0003-0494-5266 ;
@@ -1337,6 +1354,12 @@
     foaf:surname "Hauser" ;
     foaf:homepage <https://elliotthauser.com> .
 
+:person:HauserS
+    a foaf:Person ;
+    foaf:givenname "Sabrina" ;
+    foaf:surname "Hauser" ;
+    foaf:homepage <https://www.sabrinahauser.com/> .
+
 :person:HaylesN
     a foaf:Person ;
     owl:sameAs viaf:27082380, wd:Q4953004 ;
@@ -1381,6 +1404,13 @@
     foaf:givenname "Felix" ;
     foaf:surname "Hill" ;
     foaf:homepage <https://fh295.github.io> .
+
+:person:HinchliffeL
+    a foaf:Person ;
+    owl:sameAs viaf:3705717 ;
+    foaf:givenname "Lisa Janicke" ;
+    foaf:surname "Hinchliffe" ;
+    foaf:homepage <https://lisahinchliffe.com/> .
 
 :person:HindS
     a foaf:Person ;
@@ -1869,6 +1899,11 @@
     foaf:surname "Lien" ;
     foaf:workInfoHomepage <https://www.sv.uio.no/sai/english/people/aca/marianel/> .
 
+:person:LinH
+    a foaf:Person ;
+    foaf:givenname "Henry" ;
+    foaf:surname "Lin" .
+
 :person:LiuA
     a foaf:Person ;
     foaf:givenname "Alan" ;
@@ -1954,6 +1989,11 @@
     foaf:givenname "Kalle" ;
     foaf:surname "Lyytinen" ;
     foaf:workInfoHomepage <https://weatherhead.case.edu/faculty/kalle-lyytinen> .
+
+:person:MaL
+    a foaf:Person ;
+    foaf:givenname "Leo" ;
+    foaf:surname "Ma" .
 
 :person:MaY
     a foaf:Person ;
@@ -2252,6 +2292,12 @@
     foaf:surname "Offert" ;
     foaf:homepage <https://zentralwerkstatt.org> .
 
+:person:OogjesD
+    a foaf:Person ;
+    foaf:givenname "Doenja" ;
+    foaf:surname "Oogjes" ;
+    foaf:workInfoHomepage <https://www.tue.nl/en/research/researchers/doenja-oogjes> .
+
 :person:OrrJ
     a foaf:Person ;
     owl:sameAs viaf:115984089 ;
@@ -2416,6 +2462,12 @@
     foaf:givenname "Lindsay" ;
     foaf:surname "Poirier" ;
     foaf:workInfoHomepage <https://www.smith.edu/academics/faculty/lindsay-poirier> .
+
+:person:PoitouJ
+    a foaf:Person ;
+    owl:sameAs viaf:92391114, wd:Q3169660 ;
+    foaf:givenname "Jean-Pierre" ;
+    foaf:surname "Poitou" .
 
 :person:PolanyiK
     a foaf:Person ;
@@ -3193,6 +3245,12 @@
     foaf:surname "Turner" ;
     foaf:homepage <http://fredturner.stanford.edu/> .
 
+:person:TurnerW
+    a foaf:Person ;
+    foaf:givenname "William" ;
+    foaf:surname "Turner" ;
+    foaf:workInfoHomepage <https://web.archive.org/web/20050129115604/http://m17.limsi.fr/Individu/turner/> .
+
 :person:UllmanE
     a foaf:Person ;
     owl:sameAs viaf:72247376, wd:Q5365042 ;
@@ -3316,6 +3374,13 @@
     foaf:givenname "Nina" ;
     foaf:surname "Wakeford" ;
     foaf:homepage <https://www.gold.ac.uk/sociology/staff/wakeford-nina/> .
+
+:person:WakkaryR
+    a foaf:Person ;
+    owl:sameAs viaf:105799003 ;
+    foaf:givenname "Ron" ;
+    foaf:surname "Wakkary" ;
+    foaf:workInfoHomepage <https://www.sfu.ca/siat/people/research-faculty/ron-wakkary.html> .
 
 :person:WaldsteinM
     a foaf:Person ;

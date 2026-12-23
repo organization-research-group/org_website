@@ -1,3 +1,5 @@
+.DELETE_ON_ERROR:
+
 SITE_TARBALL := dist/site.tar
 
 UPLOAD_HOST ?= orgorgorgorgorg.org
@@ -58,5 +60,5 @@ add_missing_entities: graph.ttl
 	bin/missing_entities
 
 .PHONY: check
-check:
-	for f in $(GRAPH_FILES) ; do echo "\n$$f" && shacl v -s shape.ttl -d $$f --text ; done
+check: graph.ttl
+	shacl v -s shape.ttl -d $< --text

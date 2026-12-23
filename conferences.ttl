@@ -70,12 +70,32 @@
     dc:date "June 4-8 2016" ;
     foaf:homepage <http://www.dis2016.org/> .
 
+:conference:DIS2017
+    a bibo:Conference ;
+    dc:title "Designing Interactive Systems 2017" ;
+    address:localityName "Edinburgh, Scotland" ;
+    dc:date "June 10-14, 2017" ;
+    foaf:homepage <http://web.archive.org/web/20170607043040/http://dis2017.org:80/> .
+
+:conference:ETHICS2016
+    a bibo:Conference ;
+    dc:title "IEEE International Symposium on Ethics in Engineering, Science, and Technology, ETHICS 2016" ;
+    address:localityName "Vancouver, BC" ;
+    dc:date "13-14 May 2016" ;
+    foaf:homepage <http://sites.ieee.org/ethics-conference/> .
+
 :conference:FACCT23
     a bibo:Conference ;
     dc:title "FAccT '23: the 2023 ACM Conference on Fairness, Accountability, and Transparency" ;
     address:localityName "Chicago" ;
     dc:date "June 12-15, 2023" ;
     foaf:homepage <https://facctconference.org/2023/> .
+
+:conference:HICSS2011
+    a bibo:Conference ;
+    dc:title "2011 44th Hawaii International Conference on System Sciences" ;
+    address:localityName "Kauai, Hawaii" ;
+    dc:date "January 4-7, 2011" .
 
 :conference:Hypertext1991
     a bibo:Conference ;

@@ -8,20 +8,20 @@
 @prefix lode: <http://linkedevents.org/ontology/> .
 @prefix orcid: <http://orcid.org/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix viaf: <http://viaf.org/viaf/> .
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 :ConferencePaper
-    a rdf:Class ;
-    rdfs:isSubClassOf bibo:Article .
+    a rdfs:Class ;
+    rdfs:subClassOf bibo:Article .
 
 :Lecture
-    a rdf:Class ;
-    rdfs:isSubClassOf bibo:Document .
+    a rdfs:Class ;
+    rdfs:subClassOf bibo:Document .
 
 :reading:Abbate2017
     a :Reading, bibo:AcademicArticle ;
@@ -244,8 +244,8 @@
     bibo:doi "10.1017/9781108593014" .
 
 :reading:Apel1981
-    # FIXME: reprint?
     a :Reading, bibo:Book ;
+    skos:editorialNote "FIXME: reprint?" ;
     dc:title "Charles Peirce: From Pragmatism to Pragmaticism" ;
     dc:creator :person:OttoApelK ;
     bibo:authorList (
@@ -274,6 +274,8 @@
 :reading:Arawjo2020
     a :Reading, :ConferencePaper ;
     owl:sameAs <http://doi.org/10.1145/3313831.3376731> ;
+    dc:title "To Write Code: The Cultural Fabrication of Programming Notation and Practice" ;
+    bibo:shortTitle "To Write Code" ;
     dc:creator :person:ArawjoI ;
     bibo:authorList (
         :person:ArawjoI
@@ -284,10 +286,20 @@
     bibo:doi "10.1145/3313831.3376731" .
 
 :reading:Askey2017
-    a :Reading ;
+    a :Reading, bibo:Report ;
     owl:sameAs <https://doi.org/10.18665/sr.303501> ;
     dc:title "Finding a Way from the Margins to the Middle: Library Information Technology, Leadership, and Culture" ;
-    bibo:doi "https://doi.org/10.18665/sr.303501" .
+    dc:creator :person:AskeyD, :person:HinchliffeL ;
+    bibo:authorList (
+        :person:AskeyD
+        :person:HinchliffeL
+    ) ;
+    dc:date "2017-05-18" ;
+    bibo:issuer [
+        a foaf:Organization ;
+        foaf:name "Ithaka S+R"
+    ] ;
+    bibo:doi "10.18665/sr.303501" .
 
 :reading:Baez2013
     a :Reading, bibo:AcademicArticle ;
@@ -353,8 +365,6 @@
         a bibo:Issue ;
         dc:date "2023" ;
         dc:isPartOf :journal:TCS
-        # bibo:issue "" ;
-        # bibo:volume ""
     ] ;
     bibo:pages "1-16" ;
     bibo:doi "10.1177/02632764221140825" .
@@ -444,7 +454,7 @@
     bibo:pages "1–14" .
 
 :reading:Bendell2018
-    a :Reading, bibo:Article ;
+    a :Reading, bibo:Report ;
     dc:title "Deep Adaptation: A Map for Navigating Climate Tragedy" ;
     dc:date "2018" ;
     dc:creator :person:BendellJ ;
@@ -675,7 +685,7 @@
 
 :reading:Bricken2023
     a :Reading , bibo:AcademicArticle ;
-    dc:title "Towards monosemanticity: decomposing language models with dictionary learnin" ;
+    dc:title "Towards monosemanticity: decomposing language models with dictionary learning" ;
     bibo:shortTitle "Towards monosemanticity" ;
     dc:creator :person:BrickenT , :person:TempletonA , :person:BatsonJ , :person:ChenB , :person:JermynA ;
     bibo:authorList (
@@ -686,6 +696,7 @@
     :person:JermynA
     ) ;
     dc:isPartOf [
+       a bibo:Issue ;
        dc:date "2023" ;
        dc:isPartOf :journal:TCT ;
     ] ;
@@ -772,7 +783,7 @@
 
 :reading:Buneman2008
     a :Reading, :ConferencePaper ;
-    owl:sameAs <http://doi.org/10.1215/17432197-2795741> ;
+    owl:sameAs <http://doi.org/10.1145/1376916.1376918> ;
     dc:title "Curated databases" ;
     dc:creator :person:BunemanP, :person:CheneyJ, :person:TanW, :person:VansummerenS ;
     bibo:authorList (
@@ -784,7 +795,7 @@
     bibo:reproducedIn :proceedings:PODS08 ;
     bibo:presentedAt :conference:PODS08 ;
     bibo:pages "1-12" ;
-    bibo:doi "10.1215/17432197-2795741" .
+    bibo:doi "10.1145/1376916.1376918" .
 
 :reading:Button1994
     a :Reading, bibo:AcademicArticle ;
@@ -1619,6 +1630,7 @@
 :reading:Gabriel2014
     a :Reading, :ConferencePaper ;
     owl:sameAs <http://doi.org/10.1145/2661136.2661155> ;
+    dc:title "I Throw Itching Powder at Tulips" ;
     dc:creator :person:GabrielR ;
     bibo:authorList (
         :person:GabrielR
@@ -1760,10 +1772,7 @@
     bibo:reproducedIn :proceedings:HICSS2011 ;
     bibo:pages "1-10" ;
     bibo:doi "10.1109/HICSS.2011.455" ;
-    bibo:presentedAt [
-        dc:title "2011 44th Hawaii International Conference on System Sciences" ;
-        a bibo:Conference
-    ] .
+    bibo:presentedAt :conference:HICSS2011 .
 
 :reading:Geiger2021
     a :Reading, bibo:AcademicArticle ;
@@ -1806,8 +1815,8 @@
     bibo:uri "http://journals.lub.lu.se/ojs/index.php/pjos/article/view/8822" .
 
 :reading:Gibson1979
-    # FIXME: make this a chapter, not the whole book
     a :Reading, bibo:Book ;
+    skos:editorialNote "FIXME: make this a chapter, not the whole book" ;
     owl:sameAs <http://doi.org/10.4324/9781315740218> ;
     dc:title "The ecological approach to visual perception" ;
     dc:creator :person:GibsonJ ;
@@ -2195,9 +2204,9 @@
     bibo:doi "10.1002/asi.23250" .
 
 :reading:Holmes2002
-    # FIXME: Metadata here could definitely be amended/cleaned up... Kind of a
-    # confusing case.
-    a :Reading, bibo:AcademicArticle ; # FIXME: This is a web journal, maybe not an "Academic" journal?
+    a :Reading, bibo:AcademicArticle ;
+    skos:editorialNote "FIXME: Metadata here could definitely be amended/cleaned up... Kind of a confusing case." ,
+        "FIXME: This is a web journal, maybe not an \"Academic\" journal?" ;
     dc:title "The flexible personality: For a new cultural critique" ;
     dc:creator :person:HolmesB ;
     bibo:authorList (
@@ -2239,7 +2248,7 @@
     dc:publisher :publisher:UMP ;
     bibo:isbn13 "978-1-4529-4993-2" ;
     bibo:uri "https://muse.jhu.edu/book/45372" ;
-    bibo:doi "10.5749/minnesota/9780816695515.001.0001" .
+    bibo:doi "10.5749/minnesota/9780816698905.001.0001" .
 
 :reading:Hui2019ch4
     a :Reading, bibo:BookSection ;
@@ -2506,36 +2515,28 @@
 
 :reading:Kirkwood2022intro
     a :Reading, bibo:BookSection ;
+    owl:sameAs <https://doi.org/10.5749/9781452968094-001> ;
     dc:title "Introduction: Signifying Nothings" ;
     bibo:shortTitle "Introduction" ;
     dc:creator :person:KirkwoodJ ;
     bibo:authorList (
         :person:KirkwoodJ
     ) ;
-    dc:isPartOf [
-        a bibo:Book ;
-        dc:title "Endless Intervals: Cinema, Psychology, and Semiotechnics around 1900" ;
-        bibo:shortTitle "Endless Intervals" ;
-        dc:date "2022" ;
-        dc:publisher :publisher:UMP ;
-        bibo:isbn13 "9781517912543", "9781517912536"
-    ] .
+    dc:isPartOf :volume:Kirkwood2022 ;
+    bibo:pages "1-20" ;
+    bibo:doi "10.5749/9781452968094-001" .
 
 :reading:Kirkwood2022ch5
     a :Reading, bibo:BookSection ;
+    owl:sameAs <https://doi.org/10.5749/9781452968094-006> ;
     dc:title "The Cinema of Afflictions" ;
     dc:creator :person:KirkwoodJ ;
     bibo:authorList (
         :person:KirkwoodJ
     ) ;
-    dc:isPartOf [
-        a bibo:Book ;
-        dc:title "Endless Intervals: Cinema, Psychology, and Semiotechnics around 1900" ;
-        bibo:shortTitle "Endless Intervals" ;
-        dc:date "2022" ;
-        dc:publisher :publisher:UMP ;
-        bibo:isbn13 "9781517912543", "9781517912536"
-    ] .
+    dc:isPartOf :volume:Kirkwood2022 ;
+    bibo:pages "135-168" ;
+    bibo:doi "10.5749/9781452968094-006" .
 
 :reading:Koch2018
     a :Reading, bibo:BookSection ;
@@ -2837,6 +2838,10 @@
     dc:isPartOf [
         a bibo:Book ;
         dc:title "Magnifica Humanitas" ;
+        dc:creator :person:LeoXIV ;
+        bibo:authorList (
+            :person:LeoXIV
+        ) ;
         dc:date "2026" ;
         dc:publisher :publisher:HolySee ;
         bibo:uri "https://www.vatican.va/content/leo-xiv/en/encyclicals/documents/20260515-magnifica-humanitas.html"
@@ -3003,6 +3008,7 @@
         :person:MaY
     ) ;
     dc:isPartOf [
+        a bibo:Issue ;
         dc:date "30 December 2020" ;
         dc:isPartOf :journal:JASIST ;
     ] ;
@@ -3321,7 +3327,7 @@
     dc:isPartOf [
         a bibo:Issue ;
         dc:date "Mar/June 2019" ;
-        dc:isPartOf :journal:NLR ;
+        dc:isPartOf :journal:NewLeftReview ;
         bibo:issue "116/117"
     ] ;
     bibo:uri "https://newleftreview.org/issues/II116/articles/evgeny-morozov-digital-socialism" .
@@ -3344,18 +3350,26 @@
 :reading:Mrazek2002a
     a :Reading, bibo:BookSection ;
     dc:title "Language as Asphalt" ;
+    dc:creator :person:MrazekR ;
+    bibo:authorList (
+        :person:MrazekR
+    ) ;
     dc:isPartOf :volume:Mrazek2002 ;
     bibo:pages "1–42" .
 
 :reading:Mrazek2002b
     a :Reading, bibo:BookSection ;
     dc:title "Let Us Become Radio Mechanics" ;
+    dc:creator :person:MrazekR ;
+    bibo:authorList (
+        :person:MrazekR
+    ) ;
     dc:isPartOf :volume:Mrazek2002 ;
     bibo:pages "161–192" .
 
 :reading:Nancy2000
-    # FIXME: Make this a chapter out of the book
     a :Reading, bibo:Book ;
+    skos:editorialNote "FIXME: Make this a chapter out of the book" ;
     owl:sameAs <https://www.worldcat.org/oclc/1170551908> ;
     dc:title "Being singular plural" ;
     dc:creator :person:NancyJ ;
@@ -3791,9 +3805,15 @@
     bibo:doi "10.1177/03063127261424496" .
 
 :reading:Poitou1997
-    # FIXME: Update the details of this entry.
-    # Added automatically for meeting on 2017-06-30
-    a :Reading .
+    a :Reading, bibo:BookSection ;
+    dc:title "Building a collective knowledge management system: knowledge-editing versus knowledge-eliciting techniques" ;
+    bibo:shortTitle "Building a collective knowledge management system" ;
+    dc:creator :person:PoitouJ ;
+    bibo:authorList (
+        :person:PoitouJ
+    ) ;
+    dc:isPartOf :volume:Bowker1997 ;
+    bibo:pages "235-256" .
 
 :reading:Polt2019
     a :Reading, bibo:Book ;
@@ -3896,8 +3916,8 @@
     bibo:doi "10.1177/03063127211010972" .
 
 :reading:Radio2021
-    #FIXME: preprint?
     a :Reading, bibo:AcademicArticle ;
+    skos:editorialNote "FIXME: preprint?" ;
     owl:sameAs <http://doi.org/10.1108/JD-02-2021-0037> ;
     dc:title "The trajectory of linked data in late capitalism" ;
     dc:creator :person:RadioE, :person:KalwaraJ ;
@@ -3962,6 +3982,10 @@
     dc:isPartOf [
         a bibo:Book ;
         dc:title "Machineries of Similarity and Difference" ;
+        dc:creator :person:RibesD ;
+        bibo:authorList (
+            :person:RibesD
+        ) ;
         dc:date "2026" ;
         dc:publisher :publisher:MIT ;
         bibo:isbn13 "9780262553599", "9780262385091"
@@ -3977,20 +4001,8 @@
     bibo:authorList (
         :person:RibesD
     ) ;
-    bibo:reproducedIn [
-        a bibo:Proceedings ;
-        dc:title "Proceedings of the 2017 ACM Conference on Computer Supported Cooperative Work and Social Computing" ;
-        dc:date "2017" ;
-        dc:publisher :publisher:ACM ;
-        bibo:isbn13 "978-1-4503-4335-0"
-    ] ;
-    bibo:presentedAt [
-        a bibo:Conference ;
-        dc:title "Computer Supported Cooperative Work and Social Computing (CSCW ’17)" ;
-        address:localityName "Portland, OR" ;
-        dc:date "February 25–March 1, 2017" ;
-        foaf:homepage <http://cscw.acm.org/2017/>
-    ] ;
+    bibo:reproducedIn :proceedings:CSCW2017 ;
+    bibo:presentedAt :conference:CSCW2017 ;
     bibo:doi "10.1145/2998181.2998344" .
 
 :reading:Ribes2019
@@ -4370,10 +4382,10 @@
     a :Reading, bibo:AcademicArticle ;
     owl:sameAs <https://doi.org/10.1145/3649468> ;
     dc:title "Envisioning Information Access Systems: What Makes for Good Tools and a Healthy Web?" ;
-    dc:creator :person:ShahC, :person:BenderEM ;
+    dc:creator :person:ShahC, :person:BenderE ;
     bibo:authorList (
         :person:ShahC
-        :person:BenderEM
+        :person:BenderE
     ) ;
     dc:isPartOf [
         a bibo:Issue ;
@@ -5186,6 +5198,7 @@
         a bibo:Issue ;
         dc:date "2014/01/01" ;
         dc:isPartOf :journal:AdvancingDigitalHumanities ;
+        bibo:editor :person:ArthurP, :person:BodeK ;
         bibo:editorList (
             :person:ArthurP
             :person:BodeK
@@ -5300,8 +5313,6 @@
     bibo:uri "https://doi.org/10.1515/semi.1982.42.1.25" .
 
 :reading:Voss2024
-    # FILLME: Update the details of this entry.
-    # Added automatically for meeting on 2024-11-22
     a :Reading , bibo:Book ;
     dc:title "Systems Ultra: Making Sense of Technology in a Complex World" ;
     dc:creator :person:VossG ;
@@ -5310,9 +5321,24 @@
     dc:publisher :publisher:Verso .
 
 :reading:Wakkary2017
-    # FIXME: Update the details of this entry.
-    # Added automatically for meeting on 2017-06-23
-    a :Reading .
+    a :Reading, :ConferencePaper ;
+    owl:sameAs <http://doi.org/10.1145/3064663.3064734> ;
+    dc:title "Morse Things: A Design Inquiry into the Gap Between Things and Us" ;
+    bibo:shortTitle "Morse Things" ;
+    dc:creator :person:WakkaryR, :person:OogjesD, :person:HauserS, :person:LinH, :person:CaoC, :person:MaL, :person:DuelT ;
+    bibo:authorList (
+        :person:WakkaryR
+        :person:OogjesD
+        :person:HauserS
+        :person:LinH
+        :person:CaoC
+        :person:MaL
+        :person:DuelT
+    ) ;
+    bibo:reproducedIn :proceedings:DIS2017 ;
+    bibo:presentedAt :conference:DIS2017 ;
+    bibo:pages "503-514" ;
+    bibo:doi "10.1145/3064663.3064734" .
 
 :reading:Waldstein2008
     a :Reading, bibo:BookSection ;
@@ -5495,16 +5521,9 @@
         dc:title "2016 IEEE International Symposium on Ethics in Engineering, Science, and Technology (ETHICS 2016)" ;
         dc:date "May 2016" ;
         dc:publisher :publisher:IEEE ;
-        bibo:isbn13 "9781509023189" ;
-        bibo:doi "10.1109/ETHICS.2016.7560055"
+        bibo:isbn13 "9781509023189"
     ] ;
-    bibo:presentedAt [
-        a bibo:Conference ;
-        dc:title "IEEE International Symposium on Ethics in Engineering, Science, and Technology, ETHICS 2016" ;
-        address:localityName "Vancouver, BC" ;
-        dc:date "13-14 May 2016" ;
-        foaf:homepage <http://sites.ieee.org/ethics-conference/>
-    ] ;
+    bibo:presentedAt :conference:ETHICS2016 ;
     bibo:doi "10.1109/ETHICS.2016.7560055" .
 
 :reading:Wobbrock2009
