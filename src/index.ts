@@ -10,32 +10,19 @@ import * as meetings from './meetings.ts'
 
 const GRAPH_FILE = path.join(import.meta.dirname, '..', 'graph.ttl')
 
-createWebsiteArchive()
-  .catch(err => {
-    process.stderr.write('Uncaught: ' + err.toString() + '\n' + err.stack + '\n');
-    process.exit(1);
-  })
+const quads = new N3.Parser().parse(fs.readFileSync(GRAPH_FILE, 'utf8'))
+    , store = new N3.Store(quads)
 
-async function createWebsiteArchive() {
-  const store = new N3.Store()
-      , parser = new N3.StreamParser()
-
-  await new Promise((resolve, reject) =>
-    store.import(fs.createReadStream(GRAPH_FILE).pipe(parser))
-      .on('error', reject)
-      .on('end', resolve))
-
-  const grist = {
-    bibliography: bibliography.generate(store),
-    meetings: meetings.generate(store),
-    entities: entities.generate(store),
-  }
-
-  const mill = tar.pack()
-
-  mill.entry({ name: 'index.html' }, '' + renderMain(grist))
-  mill.entry({ name: 'archive.html' }, '' + renderArchive(grist))
-  mill.entry({ name: 'directory.html' }, '' + renderDirectory(grist))
-  mill.entry({ name: 'feed.json' }, '' + renderFeed(grist))
-  mill.pipe(process.stdout);
+const grist = {
+  bibliography: bibliography.generate(store),
+  meetings: meetings.generate(store),
+  entities: entities.generate(store),
 }
+
+const mill = tar.pack()
+
+mill.entry({ name: 'index.html' }, renderMain(grist))
+mill.entry({ name: 'archive.html' }, renderArchive(grist))
+mill.entry({ name: 'directory.html' }, renderDirectory(grist))
+mill.entry({ name: 'feed.json' }, renderFeed(grist))
+mill.pipe(process.stdout)
