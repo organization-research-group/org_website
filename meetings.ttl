@@ -283,7 +283,6 @@
         :meeting:2022-04-08,
         :meeting:2022-04-15,
         :meeting:2022-04-29,
-        :meeting:2022-06-01,
         :meeting:2022-06-03,
         :meeting:2022-06-10,
         :meeting:2022-06-17,
@@ -4149,19 +4148,6 @@
     lode:involved :reading:Morozov2022 ;
     :schedule (
         :reading:Morozov2022
-    ) .
-
-:meeting:2022-06-01
-    a :Meeting ;
-    lode:atTime [
-        a time:Interval ;
-        time:hasBeginning [
-            a time:Instant ;
-            time:inXSDDateTimeStamp "2022-06-01T10:00:00-04:00"^^xsd:dateTimeStamp
-        ]
-    ] ;
-    :schedule (
-        [ dc:description "No meeting." ]
     ) .
 
 :meeting:2022-06-03

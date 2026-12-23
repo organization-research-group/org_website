@@ -1,3 +1,5 @@
+.DELETE_ON_ERROR:
+
 SITE_TARBALL := dist/site.tar
 
 UPLOAD_HOST ?= orgorgorgorgorg.org
