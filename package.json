@@ -20,7 +20,6 @@
     "@citation-js/core": "^0.9.0",
     "@citation-js/plugin-csl": "^0.9.0",
     "d3-time-format": "^2.1.3",
-    "html2hscript": "^1.0.6",
     "hyperscript": "^2.0.2",
     "n3": "^2.13.12",
     "pretty": "^2.0.0",

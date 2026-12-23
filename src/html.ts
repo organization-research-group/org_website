@@ -1,5 +1,4 @@
 import { timeFormat } from "d3-time-format";
-import toHyperscript from "html2hscript";
 import h from "hyperscript";
 import pretty from "pretty";
 import type { Entity } from "./entities.ts";
@@ -53,42 +52,24 @@ function renderLinks(links: readonly string[]) {
 }
 
 export function renderMeeting({ bibliography, entities }: Grist) {
-  return async (meeting: Meeting) => {
-    const renderScheduleItem = async (
-      item: Meeting["schedule"][number],
-    ): Promise<Element> => {
-      let ret;
-
+  return (meeting: Meeting) => {
+    const scheduleHTML = meeting.schedule.map((item) => {
       if (item.$shape === "NoteShape") {
-        ret = `<div>${item.description}</div>`;
-      } else {
-        // Trim start and end tags of bibliography
-        const html = bibliography[item.$node.value]
-          .split("\n")
-          .slice(1, -1)
-          .join("\n");
-
-        // Make the address at the end clickable
-        ret = html.replace(
-          /(https?:\/\/\S+)<\/div>/,
-          '<a href="$1">$1</a></div>',
-        );
+        return `<div>${item.description}</div>`;
       }
 
-      return new Promise((resolve, reject) =>
-        toHyperscript(ret.trim(), (err, tree) => {
-          if (err) {
-            reject(err);
-          }
+      // Trim start and end tags of bibliography
+      const html = bibliography[item.$node.value]
+        .split("\n")
+        .slice(1, -1)
+        .join("\n");
 
-          resolve(eval(tree));
-        }),
+      // Make the address at the end clickable
+      return html.replace(
+        /(https?:\/\/\S+)<\/div>/,
+        '<a href="$1">$1</a></div>',
       );
-    };
-
-    const scheduleHTML = await Promise.all(
-      meeting.schedule.map(renderScheduleItem),
-    );
+    });
 
     const entityLinks = meeting.entities.map(({ id, roles }) => {
       const entity = entities[id];
@@ -120,7 +101,7 @@ export function renderMeeting({ bibliography, entities }: Grist) {
       [
         h("h3.meeting--date", timeFormat("%A, %B %e, %Y")(meeting.date)),
 
-        h(".meeting--schedule", scheduleHTML),
+        h(".meeting--schedule", { innerHTML: scheduleHTML.join("") }),
 
         h(".meeting--links", linksHTML),
 
@@ -130,10 +111,8 @@ export function renderMeeting({ bibliography, entities }: Grist) {
   };
 }
 
-export async function renderMain(grist: Grist) {
-  const meetings = await Promise.all(
-    grist.meetings.slice(0, 6).map(renderMeeting(grist)),
-  );
+export function renderMain(grist: Grist) {
+  const meetings = grist.meetings.slice(0, 6).map(renderMeeting(grist));
 
   return renderPage(
     h("div", [
@@ -240,8 +219,8 @@ export function renderDirectory(grist: Grist) {
   );
 }
 
-export async function renderArchive(grist: Grist) {
-  const meetings = await Promise.all(grist.meetings.map(renderMeeting(grist)));
+export function renderArchive(grist: Grist) {
+  const meetings = grist.meetings.map(renderMeeting(grist));
 
   return renderPage(h("section", meetings));
 }

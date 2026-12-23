@@ -33,9 +33,9 @@ async function createWebsiteArchive() {
 
   const mill = tar.pack()
 
-  mill.entry({ name: 'index.html' }, '' + await renderMain(grist))
-  mill.entry({ name: 'archive.html' }, '' + await renderArchive(grist))
+  mill.entry({ name: 'index.html' }, '' + renderMain(grist))
+  mill.entry({ name: 'archive.html' }, '' + renderArchive(grist))
   mill.entry({ name: 'directory.html' }, '' + renderDirectory(grist))
-  mill.entry({ name: 'feed.json' }, '' + await renderFeed(grist))
+  mill.entry({ name: 'feed.json' }, '' + renderFeed(grist))
   mill.pipe(process.stdout);
 }

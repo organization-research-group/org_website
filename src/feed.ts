@@ -2,9 +2,8 @@ import { renderMeeting, type Grist } from './html.ts'
 
 const BASE_URL = 'https://orgorgorgorgorg.org/'
 
-export async function renderFeed(grist: Grist) {
-  const meetings = await Promise.all(
-    grist.meetings.slice(0, 10).map(renderMeeting(grist)))
+export function renderFeed(grist: Grist) {
+  const meetings = grist.meetings.slice(0, 10).map(renderMeeting(grist))
 
   return JSON.stringify({
     "version": "https://jsonfeed.org/version/1.1",
