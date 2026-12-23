@@ -20,6 +20,9 @@ make graph.ttl        # Regenerate merged graph (requires Apache Jena's riot too
 make check            # Validate RDF data against SHACL shapes
 ```
 
+After editing any `.ttl` file (e.g. adding a meeting), run `make check` and fix
+anything it reports before building or committing.
+
 ## Utility Commands
 
 ```bash
