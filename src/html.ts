@@ -1,4 +1,3 @@
-import { timeFormat } from "d3-time-format";
 import h from "hyperscript";
 import pretty from "pretty";
 import { cite } from "./bibliography.ts";
@@ -69,7 +68,7 @@ export function renderMeeting(meeting: Meeting) {
       id: meeting.uri.split("#")[1],
     },
     [
-      h("h3.meeting--date", timeFormat("%A, %B %e, %Y")(meeting.date)),
+      h("h3.meeting--date", meeting.date.toLocaleDateString("en-US", { dateStyle: "full" })),
 
       h(".meeting--schedule", { innerHTML: scheduleHTML.join("") }),
 
