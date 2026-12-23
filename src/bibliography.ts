@@ -17,11 +17,17 @@ export function generate(store: Store) {
   const citations: Record<string, string> = {}
 
   ReadingShape.all(store).forEach(reading => {
-    citations[reading.$node.value] = new Cite(toCSL(reading)).format('bibliography', {
+    // With asEntryArray, each entry is a pair of its id and its HTML
+    const [ entry ] = new Cite(toCSL(reading)).format('bibliography', {
+      asEntryArray: true,
       format: 'html',
       lang: 'en-US',
       template: 'apa',
     })
+
+    const [ , html ] = entry
+
+    citations[reading.$node.value] = html
   })
 
   return citations

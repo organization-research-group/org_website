@@ -58,14 +58,8 @@ export function renderMeeting({ bibliography, entities }: Grist) {
         return `<div>${item.description}</div>`;
       }
 
-      // Trim start and end tags of bibliography
-      const html = bibliography[item.$node.value]
-        .split("\n")
-        .slice(1, -1)
-        .join("\n");
-
       // Make the address at the end clickable
-      return html.replace(
+      return bibliography[item.$node.value].replace(
         /(https?:\/\/\S+)<\/div>/,
         '<a href="$1">$1</a></div>',
       );
